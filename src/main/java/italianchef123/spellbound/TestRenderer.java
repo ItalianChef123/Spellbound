@@ -1,9 +1,12 @@
 package italianchef123.spellbound;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.*;
 import net.minecraft.util.Identifier;
+import org.joml.Matrix4f;
 
 public class TestRenderer {
     public void initialise() {
@@ -15,6 +18,22 @@ public class TestRenderer {
         Identifier texture = new Identifier("spellbound", "mana_bar.png");
         MinecraftClient client = MinecraftClient.getInstance();
         int height = client.getWindow().getScaledHeight();
+
+        Matrix4f transformationMatrix = drawContext.getMatrices().peek().getPositionMatrix();
+        Tessellator tessellator = Tessellator.getInstance();
+        BufferBuilder buffer = tessellator.getBuffer();
+
+        buffer.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+
+        buffer.vertex(transformationMatrix, 3, height - 5, 0).color(0xFF2834B0).next();
+        buffer.vertex(transformationMatrix, 14, height - 5, 0).color(0xFF2834B0).next();
+        buffer.vertex(transformationMatrix, 3, height - 59, 0).color(0xFF4287F5).next();
+        buffer.vertex(transformationMatrix, 14, height - 59, 0).color(0xFF4287F5).next();
+
+        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+        tessellator.draw();
 
         drawContext.drawTexture(texture, 0, height - 64, 0, 0, 17, 64, 17, 64);
     }
