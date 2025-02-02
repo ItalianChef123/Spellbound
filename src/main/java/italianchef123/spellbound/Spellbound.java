@@ -1,5 +1,6 @@
 package italianchef123.spellbound;
 
+import italianchef123.spellbound.rendering.ManaBarRenderer;
 import net.fabricmc.api.ModInitializer;
 
 import org.slf4j.Logger;
@@ -18,8 +19,8 @@ public class Spellbound implements ModInitializer {
 		// This code runs as soon as Minecraft is in a mod-load-ready state.
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
-		TestRenderer testRenderer = new TestRenderer();
-		testRenderer.initialise();
+		ManaBarRenderer manaBarRenderer = new ManaBarRenderer();
+		manaBarRenderer.initialise();
 		LOGGER.info("Hello Fabric world!");
 	}
 }

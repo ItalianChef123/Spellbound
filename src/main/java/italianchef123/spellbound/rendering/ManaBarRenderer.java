@@ -1,4 +1,4 @@
-package italianchef123.spellbound;
+package italianchef123.spellbound.rendering;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
@@ -8,7 +8,7 @@ import net.minecraft.client.render.*;
 import net.minecraft.util.Identifier;
 import org.joml.Matrix4f;
 
-public class TestRenderer {
+public class ManaBarRenderer {
     public void initialise() {
         System.out.println("Rendering HUD");
         HudRenderCallback.EVENT.register(((drawContext, tickDeltaManager) -> render(drawContext)));
