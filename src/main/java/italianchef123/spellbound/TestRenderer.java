@@ -17,6 +17,7 @@ public class TestRenderer {
     public void render(DrawContext drawContext) {
         Identifier texture = new Identifier("spellbound", "mana_bar.png");
         MinecraftClient client = MinecraftClient.getInstance();
+        int width = client.getWindow().getScaledWidth();
         int height = client.getWindow().getScaledHeight();
 
         Matrix4f transformationMatrix = drawContext.getMatrices().peek().getPositionMatrix();
@@ -25,16 +26,16 @@ public class TestRenderer {
 
         buffer.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
 
-        buffer.vertex(transformationMatrix, 3, height - 5, 0).color(0xFF2834B0).next();
-        buffer.vertex(transformationMatrix, 14, height - 5, 0).color(0xFF2834B0).next();
-        buffer.vertex(transformationMatrix, 3, height - 59, 0).color(0xFF4287F5).next();
-        buffer.vertex(transformationMatrix, 14, height - 59, 0).color(0xFF4287F5).next();
+        buffer.vertex(transformationMatrix, width - 14, height - 5, 0).color(0xFF2834B0).next();
+        buffer.vertex(transformationMatrix, width - 3, height - 5, 0).color(0xFF2834B0).next();
+        buffer.vertex(transformationMatrix, width - 14, height - 59, 0).color(0xFF4287F5).next();
+        buffer.vertex(transformationMatrix, width - 3, height - 59, 0).color(0xFF4287F5).next();
 
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
         tessellator.draw();
 
-        drawContext.drawTexture(texture, 0, height - 64, 0, 0, 17, 64, 17, 64);
+        drawContext.drawTexture(texture, width - 17, height - 64, 0, 0, 17, 64, 17, 64);
     }
 }
