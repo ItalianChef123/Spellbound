@@ -15,7 +15,7 @@ public class ManaBarRenderer {
     }
 
     public void render(DrawContext drawContext) {
-        Identifier texture = new Identifier("spellbound", "mana_bar.png");
+        Identifier texture = new Identifier("spellbound", "mana_bar_flipped.png");
         MinecraftClient client = MinecraftClient.getInstance();
         int width = client.getWindow().getScaledWidth();
         int height = client.getWindow().getScaledHeight();
