@@ -1,5 +1,6 @@
-package italianchef123.spellbound;
+package italianchef123.spellbound.Items;
 
+import italianchef123.spellbound.Spellbound;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;

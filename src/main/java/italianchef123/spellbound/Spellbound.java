@@ -1,5 +1,6 @@
 package italianchef123.spellbound;
 
+import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import net.fabricmc.api.ModInitializer;
 
