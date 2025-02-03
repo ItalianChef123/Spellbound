@@ -22,6 +22,9 @@ public class Spellbound implements ModInitializer {
 		ManaBarRenderer manaBarRenderer = new ManaBarRenderer();
 		manaBarRenderer.initialise();
 		manaBarRenderer.setMana(75);
+
+		ModItems.initialise();
+
 		LOGGER.info("Hello Fabric world!");
 	}
 }
