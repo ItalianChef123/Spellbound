@@ -20,6 +20,11 @@ public class ManaBarRenderer {
         int width = client.getWindow().getScaledWidth();
         int height = client.getWindow().getScaledHeight();
 
+        int maxMana = 100;
+        int mana = 50;
+        float manaFraction = (float) mana / maxMana;
+        float manaBarHeight = manaFraction * 54;
+
         Matrix4f transformationMatrix = drawContext.getMatrices().peek().getPositionMatrix();
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder buffer = tessellator.getBuffer();
@@ -28,8 +33,8 @@ public class ManaBarRenderer {
 
         buffer.vertex(transformationMatrix, width - 14, height - 5, 0).color(0xFF2834B0).next();
         buffer.vertex(transformationMatrix, width - 3, height - 5, 0).color(0xFF2834B0).next();
-        buffer.vertex(transformationMatrix, width - 14, height - 59, 0).color(0xFF4287F5).next();
-        buffer.vertex(transformationMatrix, width - 3, height - 59, 0).color(0xFF4287F5).next();
+        buffer.vertex(transformationMatrix, width - 14, height - 59 + manaBarHeight, 0).color(0xFF4287F5).next();
+        buffer.vertex(transformationMatrix, width - 3, height - 59 + manaBarHeight, 0).color(0xFF4287F5).next();
 
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
