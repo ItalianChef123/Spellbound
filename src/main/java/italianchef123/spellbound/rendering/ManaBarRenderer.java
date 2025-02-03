@@ -9,12 +9,19 @@ import net.minecraft.util.Identifier;
 import org.joml.Matrix4f;
 
 public class ManaBarRenderer {
-    public void initialise() {
-        System.out.println("Rendering HUD");
-        HudRenderCallback.EVENT.register(((drawContext, tickDeltaManager)-> render(drawContext,50)));
+    private int mana = 100;
+
+    public void setMana(int newMana) {
+        this.mana = newMana;
     }
 
-    public void render(DrawContext drawContext, int mana) {
+    public void initialise() {
+        System.out.println("Rendering HUD");
+        HudRenderCallback.EVENT.register(((drawContext, tickDeltaManager)-> render(drawContext)));
+
+    }
+
+    public void render(DrawContext drawContext) {
         Identifier texture = new Identifier("spellbound", "mana_bar_flipped.png");
         MinecraftClient client = MinecraftClient.getInstance();
         int width = client.getWindow().getScaledWidth();
@@ -22,7 +29,7 @@ public class ManaBarRenderer {
 
 
         int maxMana = 100;
-        float manaFraction = (float) mana / maxMana;
+        float manaFraction = (float) (maxMana - mana) / maxMana;
         float manaBarHeight = manaFraction * 54;
 
         Matrix4f transformationMatrix = drawContext.getMatrices().peek().getPositionMatrix();
