@@ -11,17 +11,17 @@ import org.joml.Matrix4f;
 public class ManaBarRenderer {
     public void initialise() {
         System.out.println("Rendering HUD");
-        HudRenderCallback.EVENT.register(((drawContext, tickDeltaManager) -> render(drawContext)));
+        HudRenderCallback.EVENT.register(((drawContext, tickDeltaManager)-> render(drawContext,50)));
     }
 
-    public void render(DrawContext drawContext) {
+    public void render(DrawContext drawContext, int mana) {
         Identifier texture = new Identifier("spellbound", "mana_bar_flipped.png");
         MinecraftClient client = MinecraftClient.getInstance();
         int width = client.getWindow().getScaledWidth();
         int height = client.getWindow().getScaledHeight();
 
+
         int maxMana = 100;
-        int mana = 50;
         float manaFraction = (float) mana / maxMana;
         float manaBarHeight = manaFraction * 54;
 
