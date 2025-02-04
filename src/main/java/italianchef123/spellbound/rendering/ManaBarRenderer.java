@@ -32,6 +32,7 @@ public class ManaBarRenderer {
 
     public void initialise() {
         System.out.println("Rendering HUD");
+        // ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> manaBarRenderer.setMana((float) ( manaBarRenderer.getMana() + 0.05)));
         HudRenderCallback.EVENT.register(((drawContext, tickDeltaManager)-> render(drawContext)));
 
     }
