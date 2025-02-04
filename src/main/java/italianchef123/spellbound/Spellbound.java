@@ -26,6 +26,8 @@ public class Spellbound implements ModInitializer {
 
 		ModItems.initialise();
 
+		ModPotions.initialise();
+
 		LOGGER.info("Hello Fabric world!");
 	}
 }
