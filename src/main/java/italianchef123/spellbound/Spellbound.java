@@ -27,7 +27,7 @@ public class Spellbound implements ModInitializer {
 
 		ModItems.initialise();
 
-		ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> manaBarRenderer.setMana((float) ( manaBarRenderer.getMana() + 0.05)));
+		// ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> manaBarRenderer.setMana((float) ( manaBarRenderer.getMana() + 0.05)));
 
 		LOGGER.info("Hello Fabric world!");
 	}

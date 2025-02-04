@@ -10,13 +10,24 @@ import org.joml.Matrix4f;
 
 public class ManaBarRenderer {
     private float mana = 100.0f;
+    private float maxMana = 100.0f;
 
     public void setMana(float newMana) {
-        this.mana = newMana;
+        if (newMana <= maxMana) {
+            this.mana = newMana;
+        }
     }
 
     public float getMana() {
         return this.mana;
+    }
+
+    public void setMaxMana(float newMaxMana) {
+        this.maxMana = newMaxMana;
+    }
+
+    public float getMaxMana() {
+        return this.maxMana;
     }
 
     public void initialise() {
@@ -31,8 +42,6 @@ public class ManaBarRenderer {
         int width = client.getWindow().getScaledWidth();
         int height = client.getWindow().getScaledHeight();
 
-
-        int maxMana = 100;
         float manaFraction = (maxMana - mana) / maxMana;
         float manaBarHeight = manaFraction * 54;
 
