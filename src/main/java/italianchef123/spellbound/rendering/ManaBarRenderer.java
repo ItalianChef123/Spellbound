@@ -9,10 +9,14 @@ import net.minecraft.util.Identifier;
 import org.joml.Matrix4f;
 
 public class ManaBarRenderer {
-    private int mana = 100;
+    private float mana = 100.0f;
 
-    public void setMana(int newMana) {
+    public void setMana(float newMana) {
         this.mana = newMana;
+    }
+
+    public float getMana() {
+        return this.mana;
     }
 
     public void initialise() {
@@ -29,7 +33,7 @@ public class ManaBarRenderer {
 
 
         int maxMana = 100;
-        float manaFraction = (float) (maxMana - mana) / maxMana;
+        float manaFraction = (maxMana - mana) / maxMana;
         float manaBarHeight = manaFraction * 54;
 
         Matrix4f transformationMatrix = drawContext.getMatrices().peek().getPositionMatrix();

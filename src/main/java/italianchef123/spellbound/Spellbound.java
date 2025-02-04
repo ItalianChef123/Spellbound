@@ -4,6 +4,7 @@ import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,6 +26,8 @@ public class Spellbound implements ModInitializer {
 		manaBarRenderer.setMana(75);
 
 		ModItems.initialise();
+
+		ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> manaBarRenderer.setMana((float) ( manaBarRenderer.getMana() + 0.05)));
 
 		LOGGER.info("Hello Fabric world!");
 	}
