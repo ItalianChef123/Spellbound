@@ -4,7 +4,6 @@ import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import net.fabricmc.api.ModInitializer;
 
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
