@@ -1,0 +1,8 @@
+{
+  "item.minecraft.potion.effect.instant_mana": "Instant Mana Potion",
+  "item.minecraft.splash_potion.effect.instant_mana": "Splash Instant Mana Potion",
+  "item.minecraft.lingering_potion.effect.instant_mana": "Lingering Instant Mana Potions",
+  "item.minecraft.tipped_arrow.effect.instant_mana": "Arrow of Instant Mana",
+
+  "effect.spellbound.instant_mana": "Instant Mana"
+}

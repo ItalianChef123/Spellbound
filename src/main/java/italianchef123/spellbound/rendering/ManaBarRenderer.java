@@ -15,6 +15,8 @@ public class ManaBarRenderer {
     public void setMana(float newMana) {
         if (newMana <= maxMana) {
             this.mana = newMana;
+        } else {
+            this.mana = maxMana;
         }
     }
 
