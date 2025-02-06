@@ -1,8 +1,14 @@
 {
-  "item.minecraft.potion.effect.instant_mana": "Instant Mana Potion",
-  "item.minecraft.splash_potion.effect.instant_mana": "Splash Instant Mana Potion",
-  "item.minecraft.lingering_potion.effect.instant_mana": "Lingering Instant Mana Potions",
+  "item.minecraft.potion.effect.instant_mana": "Potion of Instant Mana",
+  "item.minecraft.splash_potion.effect.instant_mana": "Splash Potion of Instant Mana",
+  "item.minecraft.lingering_potion.effect.instant_mana": "Lingering Potion of Instant Mana",
   "item.minecraft.tipped_arrow.effect.instant_mana": "Arrow of Instant Mana",
 
-  "effect.spellbound.instant_mana": "Instant Mana"
+  "item.minecraft.potion.effect.mana_regeneration": "Potion of Mana Regeneration",
+  "item.minecraft.splash_potion.effect.mana_regeneration": "Splash Potion of Mana Regeneration",
+  "item.minecraft.lingering_potion.effect.mana_regeneration": "Lingering Potion of Mana Regeneration",
+  "item.minecraft.tipped_arrow.effect.mana_regeneration": "Arrow of Mana Regeneration",
+
+  "effect.spellbound.instant_mana": "Instant Mana",
+  "effect.spellbound.mana_regeneration": "Mana Regeneration"
 }
