@@ -3,7 +3,8 @@
 	"package": "italianchef123.spellbound.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-		"ExampleMixin"
+		"ExampleMixin",
+		"ManaComponentMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

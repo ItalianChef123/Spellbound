@@ -9,7 +9,7 @@ import net.minecraft.util.Identifier;
 
 public class ModPotions {
     public static void initialise() {
-        registerPotion("instant_mana", new Potion(new StatusEffectInstance(ModStatusEffects.instantManaEffect, 1, 1)));
+        registerPotion("instant_mana", new Potion(new StatusEffectInstance(ModStatusEffects.instantManaEffect, 0, 1)));
     }
 
     public static void registerPotion(String name, Potion potion) {

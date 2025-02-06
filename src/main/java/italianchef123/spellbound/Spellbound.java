@@ -3,11 +3,16 @@ package italianchef123.spellbound;
 import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.Potions.ModPotions;
 import italianchef123.spellbound.Potions.ModStatusEffects;
+import italianchef123.spellbound.Server.SyncManaPacket;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.server.network.ServerPlayerEntity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 
 public class Spellbound implements ModInitializer {
 	public static final String MOD_ID = "spellbound";
@@ -24,14 +29,23 @@ public class Spellbound implements ModInitializer {
 		// This code runs as soon as Minecraft is in a mod-load-ready state.
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
-		manaBarRenderer.initialise();
-		manaBarRenderer.setMana(75);
 
 		ModItems.initialise();
 
 		ModPotions.initialise();
 
 		ModStatusEffects.initialise();
+
+		manaBarRenderer.initialise();
+
+		ServerPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (server, player, handler, buf, responseSender) -> {
+			SyncManaPacket.receive(null, buf, responseSender);
+		});
+
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			ServerPlayerEntity player = handler.getPlayer();
+			SyncManaPacket.send(player);
+		});
 
 		LOGGER.info("Hello Fabric world!");
 	}

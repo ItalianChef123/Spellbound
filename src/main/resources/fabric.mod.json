@@ -18,6 +18,7 @@
 		"main": [
 			"italianchef123.spellbound.Spellbound"
 		],
+		"client": ["italianchef123.spellbound.SpellboundClient"],
 		"fabric-datagen": [
 			"italianchef123.spellbound.SpellboundDataGenerator"
 		]

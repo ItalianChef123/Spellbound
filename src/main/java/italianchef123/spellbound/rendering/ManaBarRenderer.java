@@ -1,6 +1,7 @@
 package italianchef123.spellbound.rendering;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import italianchef123.spellbound.Server.ManaManager;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -9,20 +10,7 @@ import net.minecraft.util.Identifier;
 import org.joml.Matrix4f;
 
 public class ManaBarRenderer {
-    private float mana = 100.0f;
     private float maxMana = 100.0f;
-
-    public void setMana(float newMana) {
-        if (newMana <= maxMana) {
-            this.mana = newMana;
-        } else {
-            this.mana = maxMana;
-        }
-    }
-
-    public float getMana() {
-        return this.mana;
-    }
 
     public void setMaxMana(float newMaxMana) {
         this.maxMana = newMaxMana;
@@ -35,7 +23,7 @@ public class ManaBarRenderer {
     public void initialise() {
         System.out.println("Rendering HUD");
         // ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> manaBarRenderer.setMana((float) ( manaBarRenderer.getMana() + 0.05)));
-        HudRenderCallback.EVENT.register(((drawContext, tickDeltaManager)-> render(drawContext)));
+        HudRenderCallback.EVENT.register((drawContext, tickDeltaManager)-> render(drawContext));
 
     }
 
@@ -45,6 +33,7 @@ public class ManaBarRenderer {
         int width = client.getWindow().getScaledWidth();
         int height = client.getWindow().getScaledHeight();
 
+        float mana = ManaManager.getMana(client.player);
         float manaFraction = (maxMana - mana) / maxMana;
         float manaBarHeight = manaFraction * 54;
 
