@@ -33,6 +33,12 @@ public class ManaComponentMixin implements ManaAcessor {
 
     @Override
     public void setMana(float mana) {
-        this.mana = Math.max(0, Math.min(mana, 100));
+        if (mana > 100) {
+            this.mana = 100;
+        } else if (mana < 0) {
+            this.mana = 0;
+        } else {
+            this.mana = mana;
+        }
     }
 }
