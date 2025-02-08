@@ -18,5 +18,11 @@
   "item.minecraft.tipped_arrow.effect.strong_mana_regeneration": "Arrow of Mana Regeneration",
 
   "effect.spellbound.instant_mana": "Instant Mana",
-  "effect.spellbound.mana_regeneration": "Mana Regeneration"
+  "effect.spellbound.mana_regeneration": "Mana Regeneration",
+
+  "item.spellbound.basic_wand": "Basic Wand",
+  "item.spellbound.apprentice_wand": "Apprentice Wand",
+  "item.spellbound.arcane_wand": "Arcane Wand",
+  "item.spellbound.runic_wand": "Runic Wand",
+  "item.spellbound.dragon_wand": "Dragon Wand"
 }
