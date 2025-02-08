@@ -16,7 +16,7 @@ public class InstantManaEffect extends InstantStatusEffect {
     @Override
     public void applyInstantEffect(@Nullable Entity source, @Nullable Entity attacker, LivingEntity target, int amplifier, double proximity) {
         if (target instanceof PlayerEntity player) {
-            ManaManager.addMana(player, 10 + amplifier * 5);
+            ManaManager.addMana(player, (amplifier + 1) * 15);
         }
     }
 

@@ -3,11 +3,19 @@
   "item.minecraft.splash_potion.effect.instant_mana": "Splash Potion of Instant Mana",
   "item.minecraft.lingering_potion.effect.instant_mana": "Lingering Potion of Instant Mana",
   "item.minecraft.tipped_arrow.effect.instant_mana": "Arrow of Instant Mana",
+  "item.minecraft.potion.effect.strong_instant_mana": "Potion of Instant Mana",
+  "item.minecraft.splash_potion.effect.strong_instant_mana": "Splash Potion of Instant Mana",
+  "item.minecraft.lingering_potion.effect.strong_instant_mana": "Lingering Potion of Instant Mana",
+  "item.minecraft.tipped_arrow.effect.strong_instant_mana": "Arrow of Instant Mana",
 
   "item.minecraft.potion.effect.mana_regeneration": "Potion of Mana Regeneration",
   "item.minecraft.splash_potion.effect.mana_regeneration": "Splash Potion of Mana Regeneration",
   "item.minecraft.lingering_potion.effect.mana_regeneration": "Lingering Potion of Mana Regeneration",
   "item.minecraft.tipped_arrow.effect.mana_regeneration": "Arrow of Mana Regeneration",
+  "item.minecraft.potion.effect.strong_mana_regeneration": "Potion of Mana Regeneration",
+  "item.minecraft.splash_potion.effect.strong_mana_regeneration": "Splash Potion of Mana Regeneration",
+  "item.minecraft.lingering_potion.effect.strong_mana_regeneration": "Lingering Potion of Mana Regeneration",
+  "item.minecraft.tipped_arrow.effect.strong_mana_regeneration": "Arrow of Mana Regeneration",
 
   "effect.spellbound.instant_mana": "Instant Mana",
   "effect.spellbound.mana_regeneration": "Mana Regeneration"
