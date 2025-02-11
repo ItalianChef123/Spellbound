@@ -14,7 +14,7 @@ public class Wand extends Item {
     }
 
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
-        Spells.fireball.cast(user);
+        Spells.healing.cast(user);
         return TypedActionResult.pass(user.getMainHandStack());
     }
 }
