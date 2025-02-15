@@ -1,6 +1,7 @@
 package italianchef123.spellbound.rendering;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import italianchef123.spellbound.Items.Wand;
 import italianchef123.spellbound.Server.ManaManager;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
@@ -10,15 +11,6 @@ import net.minecraft.util.Identifier;
 import org.joml.Matrix4f;
 
 public class ManaBarRenderer {
-    private float maxMana = 100.0f;
-
-    public void setMaxMana(float newMaxMana) {
-        this.maxMana = newMaxMana;
-    }
-
-    public float getMaxMana() {
-        return this.maxMana;
-    }
 
     public void initialise() {
         System.out.println("Rendering HUD");
@@ -34,6 +26,7 @@ public class ManaBarRenderer {
         int height = client.getWindow().getScaledHeight();
 
         float mana = ManaManager.getMana(client.player);
+        float maxMana = 100.0f;
         float manaFraction = (maxMana - mana) / maxMana;
         float manaBarHeight = manaFraction * 54;
 
@@ -41,18 +34,21 @@ public class ManaBarRenderer {
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder buffer = tessellator.getBuffer();
 
-        buffer.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+        assert client.player != null;
+        if (client.player.getMainHandStack().getItem() instanceof Wand || ManaManager.getMana(client.player) < 100) {
+            buffer.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
 
-        buffer.vertex(transformationMatrix, width - 14, height - 5, 0).color(0xFF2834B0).next();
-        buffer.vertex(transformationMatrix, width - 3, height - 5, 0).color(0xFF2834B0).next();
-        buffer.vertex(transformationMatrix, width - 14, height - 59 + manaBarHeight, 0).color(0xFF4287F5).next();
-        buffer.vertex(transformationMatrix, width - 3, height - 59 + manaBarHeight, 0).color(0xFF4287F5).next();
+            buffer.vertex(transformationMatrix, width - 14, height - 5, 0).color(0xFF2834B0).next();
+            buffer.vertex(transformationMatrix, width - 3, height - 5, 0).color(0xFF2834B0).next();
+            buffer.vertex(transformationMatrix, width - 14, height - 59 + manaBarHeight, 0).color(0xFF4287F5).next();
+            buffer.vertex(transformationMatrix, width - 3, height - 59 + manaBarHeight, 0).color(0xFF4287F5).next();
 
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
-        tessellator.draw();
+            tessellator.draw();
 
-        drawContext.drawTexture(texture, width - 17, height - 64, 0, 0, 17, 64, 17, 64);
+            drawContext.drawTexture(texture, width - 17, height - 64, 0, 0, 17, 64, 17, 64);
+        }
     }
 }
