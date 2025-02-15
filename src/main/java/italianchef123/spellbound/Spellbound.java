@@ -42,7 +42,6 @@ public class Spellbound implements ModInitializer {
 
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			ServerPlayerEntity player = handler.getPlayer();
-			// ManaManager.setMana(player,0);
 			SyncManaPacket.send(player);
 		});
 
