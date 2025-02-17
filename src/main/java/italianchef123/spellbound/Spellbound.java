@@ -4,6 +4,7 @@ import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.Potions.ModPotions;
 import italianchef123.spellbound.Potions.ModStatusEffects;
 import italianchef123.spellbound.Server.SyncManaPacket;
+import italianchef123.spellbound.blocks.ModBlocks;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import net.fabricmc.api.ModInitializer;
 
@@ -37,6 +38,8 @@ public class Spellbound implements ModInitializer {
 		ModStatusEffects.initialise();
 
 		manaBarRenderer.initialise();
+
+		ModBlocks.initialize();
 
 		ServerPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (server, player, handler, buf, responseSender) -> SyncManaPacket.receive(null, buf, responseSender));
 

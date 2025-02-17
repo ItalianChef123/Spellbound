@@ -24,5 +24,7 @@
   "item.spellbound.apprentice_wand": "Apprentice Wand",
   "item.spellbound.arcane_wand": "Arcane Wand",
   "item.spellbound.runic_wand": "Runic Wand",
-  "item.spellbound.dragon_wand": "Dragon Wand"
+  "item.spellbound.dragon_wand": "Dragon Wand",
+
+  "block.spellbound.magic_workbench": "Magic Workbench"
 }
