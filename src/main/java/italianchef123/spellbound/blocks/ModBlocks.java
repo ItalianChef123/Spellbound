@@ -1,6 +1,5 @@
 package italianchef123.spellbound.blocks;
 
-import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.Spellbound;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
