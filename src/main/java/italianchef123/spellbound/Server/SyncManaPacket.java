@@ -15,7 +15,6 @@ public class SyncManaPacket {
             buf.writeFloat(accessor.getMana());
 
             net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, ID, buf);
-            System.out.println("📤 Sent mana sync packet: " + accessor.getMana());
         }
     }
 

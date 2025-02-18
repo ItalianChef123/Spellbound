@@ -1,22 +1,47 @@
 package italianchef123.spellbound;
 
+import italianchef123.spellbound.Items.Wand;
 import italianchef123.spellbound.Server.SyncManaPacket;
 import italianchef123.spellbound.blocks.MagicWorkbenchScreen;
 import italianchef123.spellbound.blocks.ModScreenHandlers;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
+import net.minecraft.client.option.KeyBinding;
+import org.lwjgl.glfw.GLFW;
 
 @Environment(EnvType.CLIENT)
 public class SpellboundClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        ClientPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (client, handler, buf, responseSender) -> {
-            SyncManaPacket.receive(client, buf, responseSender);
-        });
+        ClientPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (client, handler, buf, responseSender) -> SyncManaPacket.receive(client, buf, responseSender));
 
         HandledScreens.register(ModScreenHandlers.MAGIC_WORKBENCH_SCREEN_HANDLER, MagicWorkbenchScreen::new);
+
+        KeyBinding INCREMENT_SPELL = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+            "key.spellbound.increment_spell",
+            GLFW.GLFW_KEY_K,
+            "category.spellbound"
+        ));
+        KeyBinding DECREMENT_SPELL = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+            "key.spellbound.decrement_spell",
+            GLFW.GLFW_KEY_J,
+            "category.spellbound"
+        ));
+
+        ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> {
+            while (INCREMENT_SPELL.wasPressed()) {
+                Wand.incrementIndex();
+            }
+        });
+        ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> {
+            while (DECREMENT_SPELL.wasPressed()) {
+                Wand.decrementIndex();
+            }
+        });
     }
 }
