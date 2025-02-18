@@ -1,38 +1,44 @@
 package italianchef123.spellbound.blocks;
 
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.tooltip.Tooltip;
-import net.minecraft.client.gui.widget.ButtonWidget;
+import com.mojang.blaze3d.systems.RenderSystem;
+import italianchef123.spellbound.Spellbound;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
+import net.minecraft.client.render.GameRenderer;
+import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 
-public class MagicWorkbenchScreen extends Screen {
-    protected MagicWorkbenchScreen() {
-        super(Text.literal("Magic Workbench"));
+public class MagicWorkbenchScreen extends HandledScreen<MagicWorkbenchScreenHandler> {
+    private static final Identifier TEXTURE = new Identifier(Spellbound.MOD_ID, "textures/gui/magic_workbench_gui.png");
+
+    public MagicWorkbenchScreen(MagicWorkbenchScreenHandler handler, PlayerInventory inventory, Text title) {
+        super(handler, inventory, title);
     }
 
-    public ButtonWidget button1;
-    public ButtonWidget button2;
+    @Override
+    protected void drawBackground(DrawContext context, float delta, int mouseX, int mouseY) {
+        RenderSystem.setShader(GameRenderer::getPositionTexProgram);
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderSystem.setShaderTexture(0, TEXTURE);
+        int x = (width - backgroundWidth) / 2;
+        int y = (height - backgroundHeight) / 2;
+
+        context.drawTexture(TEXTURE, x, y, 0, 0, backgroundWidth, backgroundHeight);
+    }
 
     @Override
     protected void init() {
-        button1 = ButtonWidget.builder(Text.literal("Button 1"), button -> {
-                    System.out.println("You clicked button1!");
-                })
-                .dimensions(width / 2 - 205, 20, 200, 20)
-                .tooltip(Tooltip.of(Text.literal("Tooltip of button1")))
-                .build();
-        button2 = ButtonWidget.builder(Text.literal("Button 2"), button -> {
-                    System.out.println("You clicked button 2!");
-                })
-                .dimensions(width / 2 + 5, 20, 200, 20)
-                .tooltip(Tooltip.of(Text.literal("Tooltip of Button2")))
-                .build();
-        addDrawableChild(button1);
-        addDrawableChild(button2);
+        super.init();
     }
 
-
+    @Override
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        renderBackground(context);
+        super.render(context, mouseX, mouseY, delta);
+        drawMouseoverTooltip(context, mouseX, mouseY);
     }
+}
 
 
 

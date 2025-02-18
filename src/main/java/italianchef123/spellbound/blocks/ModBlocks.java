@@ -25,7 +25,7 @@ public class ModBlocks {
 
     public static void initialize() {}
     public static final Block MAGIC_WORKBENCH = register(
-            new Block(AbstractBlock.Settings.create().sounds(BlockSoundGroup.WOOD)),
+            new MagicWorkbenchBlock(AbstractBlock.Settings.create().sounds(BlockSoundGroup.WOOD)),
             "magic_workbench",
             true
     );

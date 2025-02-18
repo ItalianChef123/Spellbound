@@ -8,15 +8,16 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.Rarity;
 
 public class ModItems {
+    public static Wand BASIC_WAND = registerItem("basic_wand", new Wand(new Item.Settings().rarity(Rarity.COMMON)));
+    public static Wand APPRENTICE_WAND = registerItem("apprentice_wand", new Wand(new Item.Settings().rarity(Rarity.UNCOMMON)));
+    public static Wand ARCANE_WAND  = registerItem("arcane_wand", new Wand(new Item.Settings().rarity(Rarity.RARE)));
+    public static Wand RUNIC_WAND = registerItem("runic_wand", new Wand(new Item.Settings().rarity(Rarity.RARE)));
+    public static Wand DRAGON_WAND = registerItem("dragon_wand", new Wand(new Item.Settings().rarity(Rarity.EPIC)));
+
     public static void initialise() {
-        registerItem("basic_wand", new Wand(new Item.Settings().rarity(Rarity.COMMON)));
-        registerItem("apprentice_wand", new Wand(new Item.Settings().rarity(Rarity.UNCOMMON)));
-        registerItem("arcane_wand", new Wand(new Item.Settings().rarity(Rarity.RARE)));
-        registerItem("runic_wand", new Wand(new Item.Settings().rarity(Rarity.RARE)));
-        registerItem("dragon_wand", new Wand(new Item.Settings().rarity(Rarity.EPIC)));
     }
 
-    public static void registerItem(String name, Item item) {
-        Registry.register(Registries.ITEM, Identifier.of(Spellbound.MOD_ID, name), item);
+    public static Wand registerItem(String name, Item item) {
+        return (Wand) Registry.register(Registries.ITEM, Identifier.of(Spellbound.MOD_ID, name), item);
     }
 }
