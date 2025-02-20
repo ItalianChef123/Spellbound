@@ -1,7 +1,7 @@
 package italianchef123.spellbound.blocks;
 
 import italianchef123.spellbound.Spellbound;
-import net.minecraft.block.AbstractBlock;
+import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -25,7 +25,7 @@ public class ModBlocks {
 
     public static void initialize() {}
     public static final Block MAGIC_WORKBENCH = register(
-            new MagicWorkbenchBlock(AbstractBlock.Settings.create().sounds(BlockSoundGroup.WOOD)),
+            new MagicWorkbenchBlock(FabricBlockSettings.create().sounds(BlockSoundGroup.WOOD).luminance(9)),
             "magic_workbench",
             true
     );
