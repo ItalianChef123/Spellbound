@@ -8,11 +8,11 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.Rarity;
 
 public class ModItems {
-    public static Wand BASIC_WAND = registerItem("basic_wand", new Wand(new Item.Settings().rarity(Rarity.COMMON)));
-    public static Wand APPRENTICE_WAND = registerItem("apprentice_wand", new Wand(new Item.Settings().rarity(Rarity.UNCOMMON)));
-    public static Wand ARCANE_WAND  = registerItem("arcane_wand", new Wand(new Item.Settings().rarity(Rarity.RARE)));
-    public static Wand RUNIC_WAND = registerItem("runic_wand", new Wand(new Item.Settings().rarity(Rarity.RARE)));
-    public static Wand DRAGON_WAND = registerItem("dragon_wand", new Wand(new Item.Settings().rarity(Rarity.EPIC)));
+    public static Wand BASIC_WAND = registerItem("basic_wand", new Wand(new Item.Settings().rarity(Rarity.COMMON).maxCount(1)));
+    public static Wand APPRENTICE_WAND = registerItem("apprentice_wand", new Wand(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1)));
+    public static Wand ARCANE_WAND  = registerItem("arcane_wand", new Wand(new Item.Settings().rarity(Rarity.RARE).maxCount(1)));
+    public static Wand RUNIC_WAND = registerItem("runic_wand", new Wand(new Item.Settings().rarity(Rarity.RARE).maxCount(1)));
+    public static Wand DRAGON_WAND = registerItem("dragon_wand", new Wand(new Item.Settings().rarity(Rarity.EPIC).maxCount(1)));
 
     public static void initialise() {
     }

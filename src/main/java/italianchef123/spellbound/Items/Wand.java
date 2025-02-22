@@ -2,39 +2,94 @@ package italianchef123.spellbound.Items;
 
 import italianchef123.spellbound.Spells.Spell;
 import italianchef123.spellbound.Spells.Spells;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.nbt.NbtInt;
+import net.minecraft.nbt.NbtList;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class Wand extends Item {
-    List<Spell> spells = Arrays.asList(Spells.fireball, Spells.healing, Spells.swiftStep);
-    private static Integer index = 0;
+    public static List<Spell> allSpells = Arrays.asList(Spells.fireball, Spells.healing, Spells.swiftStep);
+
     public Wand(Settings settings) {
         super(settings);
     }
 
-    public static void incrementIndex() {
-        index++;
-        if (index > 2) {
-            index = 0;
+    public static void incrementIndex(ItemStack stack) {
+        NbtCompound nbt = stack.getOrCreateNbt();
+        int newIndex = nbt.getInt("spell_index") + 1;
+        if (newIndex > getSpells(stack).size() - 1) {
+            newIndex = 0;
         }
+        nbt.put("spell_index", NbtInt.of(newIndex));
     }
 
-    public static void decrementIndex() {
-        index --;
-        if (index < 0) {
-            index = 2;
+    public static void decrementIndex(ItemStack stack) {
+        NbtCompound nbt = stack.getOrCreateNbt();
+        int newIndex = nbt.getInt("spell_index") - 1;
+        if (newIndex < 0) {
+            newIndex = getSpells(stack).size() - 1;
         }
+        nbt.put("spell_index", NbtInt.of(newIndex));
     }
 
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
-        this.spells.get(index).cast(user);
+        assert MinecraftClient.getInstance().player != null;
+        getSpells(MinecraftClient.getInstance().player.getMainHandStack()).get(getIndex(MinecraftClient.getInstance().player.getMainHandStack())).cast(user);
         return TypedActionResult.pass(user.getMainHandStack());
+    }
+
+    public static void setSpells(ItemStack stack, List<Spell> spells) {
+        NbtCompound nbt = stack.getOrCreateNbt();
+        NbtList spellList = new NbtList();
+
+        for (Spell spell: spells) {
+            spellList.add(NbtInt.of(allSpells.indexOf(spell)));
+        }
+
+        nbt.put("stored_spells", spellList);
+    }
+
+    public static List<Spell> getSpells(ItemStack stack) {
+        List<Spell> spells = new ArrayList<>();
+        NbtCompound nbt = stack.getNbt();
+
+        if (nbt != null && nbt.contains("stored_spells", NbtElement.LIST_TYPE)) {
+            NbtList spellList = nbt.getList("stored_spells", NbtElement.INT_TYPE);
+            for (int i = 0; i < spellList.size(); i++) {
+                spells.add(allSpells.get(spellList.getInt(i)));
+            }
+        }
+        return spells;
+    }
+
+    public static void setIndex(ItemStack stack) {
+        NbtCompound nbt = stack.getOrCreateNbt();
+        nbt.put("spell_index", NbtInt.of(0));
+    }
+
+    public static Integer getIndex(ItemStack stack) {
+        NbtCompound nbt = stack.getOrCreateNbt();
+        return nbt.getInt("spell_index");
+    }
+    //TODO: Make sure you remove once you've added functionality for the spell workbench, e.g. adding and removing spells
+    @Override
+    public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
+        if (!world.isClient && entity instanceof PlayerEntity) {
+            if (!stack.hasNbt()) {
+                setSpells(stack, allSpells);
+            }
+        }
     }
 }
