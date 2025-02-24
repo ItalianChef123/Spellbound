@@ -3,7 +3,6 @@ package italianchef123.spellbound.rendering;
 import com.mojang.blaze3d.systems.RenderSystem;
 import italianchef123.spellbound.Items.Wand;
 import italianchef123.spellbound.Server.ManaManager;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.*;
@@ -14,12 +13,9 @@ public class ManaBarRenderer {
 
     public void initialise() {
         System.out.println("Rendering HUD");
-        // ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> manaBarRenderer.setMana((float) ( manaBarRenderer.getMana() + 0.05)));
-        HudRenderCallback.EVENT.register((drawContext, tickDeltaManager)-> render(drawContext));
-
     }
 
-    public void render(DrawContext drawContext) {
+    public static void render(DrawContext drawContext) {
         Identifier texture = new Identifier("spellbound", "mana_bar_flipped.png");
         MinecraftClient client = MinecraftClient.getInstance();
         int width = client.getWindow().getScaledWidth();

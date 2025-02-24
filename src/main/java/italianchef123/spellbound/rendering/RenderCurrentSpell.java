@@ -1,4 +1,4 @@
-package italianchef123.spellbound.Spells;
+package italianchef123.spellbound.rendering;
 
 import italianchef123.spellbound.Items.Wand;
 import net.minecraft.client.MinecraftClient;

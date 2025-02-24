@@ -4,7 +4,7 @@ import net.minecraft.entity.player.PlayerEntity;
 
 public class Spell {
     int manaCost;
-    String name;
+    public String name;
     public Spell(int manaCost, String name) {
         this.manaCost = manaCost;
         this.name = name;
