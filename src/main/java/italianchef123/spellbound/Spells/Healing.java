@@ -5,7 +5,7 @@ import net.minecraft.entity.player.PlayerEntity;
 
 public class Healing extends Spell{
     public Healing(int manaCost, String name) {
-        super(manaCost, name);
+        super(manaCost, name, 1);
     }
 
     @Override

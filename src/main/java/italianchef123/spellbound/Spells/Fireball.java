@@ -7,7 +7,7 @@ import net.minecraft.util.math.Vec3d;
 
 public class Fireball extends Spell{
     public Fireball(int manaCost, String name) {
-        super(manaCost, name);
+        super(manaCost, name, 1);
     }
 
     @Override

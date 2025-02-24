@@ -7,7 +7,7 @@ import net.minecraft.entity.player.PlayerEntity;
 
 public class SwiftStep extends Spell{
     public SwiftStep(int manaCost, String name) {
-        super(manaCost, name);
+        super(manaCost, name, 1);
     }
 
     @Override

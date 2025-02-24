@@ -21,9 +21,11 @@ import java.util.List;
 
 public class Wand extends Item {
     public static List<Spell> allSpells = Arrays.asList(Spells.fireball, Spells.healing, Spells.swiftStep);
+    public Integer powerLevel;
 
-    public Wand(Settings settings) {
+    public Wand(Settings settings, Integer powerLevel) {
         super(settings);
+        this.powerLevel = powerLevel;
     }
 
     public static void incrementIndex(ItemStack stack) {
@@ -46,7 +48,10 @@ public class Wand extends Item {
 
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         assert MinecraftClient.getInstance().player != null;
-        getSpells(MinecraftClient.getInstance().player.getMainHandStack()).get(getIndex(MinecraftClient.getInstance().player.getMainHandStack())).cast(user);
+        Spell currentSpell = getSpells(MinecraftClient.getInstance().player.getMainHandStack()).get(getIndex(MinecraftClient.getInstance().player.getMainHandStack()));
+        if (currentSpell.powerLevel >= this.powerLevel) {
+            currentSpell.cast(user);
+        }
         return TypedActionResult.pass(user.getMainHandStack());
     }
 
