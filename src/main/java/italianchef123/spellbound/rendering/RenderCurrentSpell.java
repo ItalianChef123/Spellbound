@@ -1,8 +1,10 @@
 package italianchef123.spellbound.rendering;
 
+import italianchef123.spellbound.Items.Scroll;
 import italianchef123.spellbound.Items.Wand;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.item.ItemStack;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 
@@ -12,9 +14,15 @@ public class RenderCurrentSpell {
     public void renderCurrentSpell(DrawContext context) {
         MinecraftClient client = MinecraftClient.getInstance();
         assert client.player != null;
-        if (client.player.getMainHandStack().getItem() instanceof Wand) {
-            if (client.player.getMainHandStack().hasNbt() && client.player.getMainHandStack().getOrCreateNbt().contains("stored_spells")) {
-                MutableText text = Text.literal(Wand.getSpells(client.player.getMainHandStack()).get(Wand.getIndex(client.player.getMainHandStack())).name);
+        ItemStack stack = client.player.getMainHandStack();
+        if (stack.getItem() instanceof Wand || stack.getItem() instanceof Scroll) {
+            if (stack.getItem() instanceof Wand) {
+                MutableText text = null;
+                if (stack.hasNbt() && stack.getOrCreateNbt().contains("stored_spells")) {
+                    text = Text.literal(Wand.getSpells(client.player.getMainHandStack()).get(Wand.getIndex(client.player.getMainHandStack())).name);
+                } else if (stack.getItem() instanceof Scroll scroll) {
+                    text = Text.literal(scroll.getStoredSpell().name);
+                }
                 int scaledWidth = context.getScaledWindowWidth();
                 int scaledHeight = context.getScaledWindowHeight();
 
