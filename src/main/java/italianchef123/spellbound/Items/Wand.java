@@ -20,7 +20,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Wand extends Item {
-    public static List<Spell> allSpells = Arrays.asList(Spells.fireball, Spells.healing, Spells.swiftStep);
+    public static List<Spell> allSpells = Arrays.asList(Spells.fireball, Spells.healing, Spells.swiftStep, Spells.graveDigger);
     public Integer powerLevel;
 
     public Wand(Settings settings, Integer powerLevel) {
@@ -49,7 +49,7 @@ public class Wand extends Item {
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         assert MinecraftClient.getInstance().player != null;
         Spell currentSpell = getSpells(MinecraftClient.getInstance().player.getMainHandStack()).get(getIndex(MinecraftClient.getInstance().player.getMainHandStack()));
-        if (currentSpell.powerLevel >= this.powerLevel) {
+        if (currentSpell.powerLevel <= this.powerLevel) {
             currentSpell.cast(user);
         }
         return TypedActionResult.pass(user.getMainHandStack());
@@ -77,11 +77,6 @@ public class Wand extends Item {
             }
         }
         return spells;
-    }
-
-    public static void setIndex(ItemStack stack) {
-        NbtCompound nbt = stack.getOrCreateNbt();
-        nbt.put("spell_index", NbtInt.of(0));
     }
 
     public static Integer getIndex(ItemStack stack) {

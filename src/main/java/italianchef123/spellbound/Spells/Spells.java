@@ -4,4 +4,5 @@ public class Spells {
     public static Fireball fireball = new Fireball(50, "Fireball");
     public static Healing healing = new Healing(25, "Healing");
     public static SwiftStep swiftStep = new SwiftStep(50, "Swift Step");
+    public static GraveDigger graveDigger = new GraveDigger(50, "Grave Digger", 1);
 }
