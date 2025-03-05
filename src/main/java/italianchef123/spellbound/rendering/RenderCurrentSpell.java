@@ -23,6 +23,9 @@ public class RenderCurrentSpell {
                 } else if (stack.getItem() instanceof Scroll scroll) {
                     text = Text.literal(scroll.getStoredSpell().name);
                 }
+                if (text == null) {
+                    text = Text.literal("Empty");
+                }
                 int scaledWidth = context.getScaledWindowWidth();
                 int scaledHeight = context.getScaledWindowHeight();
 
