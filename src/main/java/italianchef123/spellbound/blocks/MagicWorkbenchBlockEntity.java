@@ -9,7 +9,7 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventories;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.PacketByteBuf;
+import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -18,7 +18,7 @@ import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
-public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory, ImplementedInventory {
+public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory<BlockPos>, ImplementedInventory {
     private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(2, ItemStack.EMPTY);
 
     private static final int INPUT_SLOT = 0;
@@ -62,21 +62,22 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
 
     @Override
     public void readNbt(NbtCompound nbt) {
-        super.readNbt(nbt);
-        Inventories.readNbt(nbt, inventory);
+        RegistryWrapper.WrapperLookup registries = null;
+        readNbt(nbt, registries);
+    }
+
+    @Override
+    public void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
+        super.readNbt(nbt, registries);
+        Inventories.readNbt(nbt, inventory, registries);
         progress = nbt.getInt("magic_workbench.progress");
     }
 
     @Override
-    protected void writeNbt(NbtCompound nbt) {
-        super.writeNbt(nbt);
-        Inventories.writeNbt(nbt, inventory);
+    protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
+        super.writeNbt(nbt, registries);
+        Inventories.writeNbt(nbt, inventory, registries);
         nbt.putInt("magic_workbench.progress", progress);
-    }
-
-    @Override
-    public void writeScreenOpeningData(ServerPlayerEntity serverPlayerEntity, PacketByteBuf packetByteBuf) {
-        packetByteBuf.writeBlockPos(this.pos);
     }
 
     @Override
@@ -90,6 +91,11 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
             this.setStack(INPUT_SLOT, ItemStack.EMPTY);
             this.setStack(OUTPUT_SLOT, new ItemStack(ModItems.RUNIC_WAND));
         }
-        return new MagicWorkbenchScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
+        return new MagicWorkbenchScreenHandler(syncId, playerInventory, this.pos);
+    }
+
+    @Override
+    public BlockPos  getScreenOpeningData(ServerPlayerEntity serverPlayerEntity) {
+        return this.pos;
     }
 }

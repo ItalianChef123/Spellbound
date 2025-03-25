@@ -16,13 +16,12 @@ import java.util.List;
  * A simple {@code SidedInventory} implementation with only default methods + an item list getter.
  *
  * <h2>Reading and writing to tags</h2>
- * Use {@link Inventories#writeNbt(NbtCompound, DefaultedList)} and {@link Inventories#readNbt(NbtCompound, DefaultedList)}
+ * Use  and
  * on {@linkplain #getItems() the item list}.
  *
  * License: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>
  * @author Juuz
  */
-@FunctionalInterface
 public interface ImplementedInventory extends SidedInventory {
     /**
      * Gets the item list of this inventory.
@@ -39,7 +38,7 @@ public interface ImplementedInventory extends SidedInventory {
      * @return a new inventory
      */
     static ImplementedInventory of(DefaultedList<ItemStack> items) {
-        return () -> items;
+        return (ImplementedInventory) items;
     }
 
     /**
@@ -210,4 +209,6 @@ public interface ImplementedInventory extends SidedInventory {
     default boolean canPlayerUse(PlayerEntity player) {
         return true;
     }
+
+    void readNbt(NbtCompound nbt);
 }

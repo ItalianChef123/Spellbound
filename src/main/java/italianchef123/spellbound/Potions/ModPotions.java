@@ -9,10 +9,10 @@ import net.minecraft.util.Identifier;
 
 public class ModPotions {
     public static void initialise() {
-        registerPotion("instant_mana", new Potion(new StatusEffectInstance(ModStatusEffects.instantManaEffect, 0, 0)));
-        registerPotion("mana_regeneration", new Potion(new StatusEffectInstance(ModStatusEffects.manaRegenerationEffect, 600, 0)));
-        registerPotion("strong_instant_mana", new Potion(new StatusEffectInstance(ModStatusEffects.instantManaEffect, 0, 1)));
-        registerPotion("strong_mana_regeneration", new Potion(new StatusEffectInstance(ModStatusEffects.manaRegenerationEffect, 600, 1)));
+        registerPotion("instant_mana", new Potion( "instant_mana", new StatusEffectInstance(ModStatusEffects.instantManaEffect, 0, 0)));
+        registerPotion("mana_regeneration", new Potion("mana_regeneration", new StatusEffectInstance(ModStatusEffects.manaRegenerationEffect, 600, 0)));
+        registerPotion("strong_instant_mana", new Potion("strong_instant_mana", new StatusEffectInstance(ModStatusEffects.instantManaEffect, 0, 1)));
+        registerPotion("strong_mana_regeneration", new Potion("strong_mana_regeneration", new StatusEffectInstance(ModStatusEffects.manaRegenerationEffect, 600, 1)));
     }
 
     public static void registerPotion(String name, Potion potion) {

@@ -16,31 +16,31 @@ public class RenderCurrentSpell {
         assert client.player != null;
         ItemStack stack = client.player.getMainHandStack();
         if (stack.getItem() instanceof Wand || stack.getItem() instanceof Scroll) {
+            MutableText text;
             if (stack.getItem() instanceof Wand) {
-                MutableText text = null;
-                if (stack.hasNbt() && stack.getOrCreateNbt().contains("stored_spells")) {
+                try {
                     text = Text.literal(Wand.getSpells(client.player.getMainHandStack()).get(Wand.getIndex(client.player.getMainHandStack())).name);
-                } else if (stack.getItem() instanceof Scroll scroll) {
-                    text = Text.literal(scroll.getStoredSpell().name);
+                } catch (IndexOutOfBoundsException exception) {
+                    text = Text.literal("");
                 }
-                if (text == null) {
-                    text = Text.literal("Empty");
-                }
-                int scaledWidth = context.getScaledWindowWidth();
-                int scaledHeight = context.getScaledWindowHeight();
-
-                int i = client.textRenderer.getWidth(text);
-                int j = (scaledWidth - i) / 2;
-                int k = scaledHeight - 59;
-
-                assert client.interactionManager != null;
-                if (client.interactionManager.hasStatusBars()) {
-                    k += 14;
-                }
-
-                context.fill(j - 2, k - 2, j + i + 2, k + 9 + 2, client.options.getTextBackgroundColor(0));
-                context.drawTextWithShadow(client.textRenderer, text, j, k, 16777215);
+            } else {
+                Scroll scroll = (Scroll) stack.getItem();
+                text = Text.literal(scroll.getStoredSpell().name);
             }
+            int scaledWidth = context.getScaledWindowWidth();
+            int scaledHeight = context.getScaledWindowHeight();
+
+            int i = client.textRenderer.getWidth(text);
+            int j = (scaledWidth - i) / 2;
+            int k = scaledHeight - 59;
+
+            assert client.interactionManager != null;
+            if (client.interactionManager.hasStatusBars()) {
+                k += 14;
+            }
+
+            context.fill(j - 2, k - 2, j + i + 2, k + 9 + 2, client.options.getTextBackgroundColor(0));
+            context.drawTextWithShadow(client.textRenderer, text, j, k, 16777215);
         }
     }
 }

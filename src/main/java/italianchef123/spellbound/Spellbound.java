@@ -3,16 +3,17 @@ package italianchef123.spellbound;
 import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.Potions.ModPotions;
 import italianchef123.spellbound.Potions.ModStatusEffects;
-import italianchef123.spellbound.Server.SyncManaPacket;
+import italianchef123.spellbound.Server.ManaAcessor;
+import italianchef123.spellbound.Server.ManaPayload;
+import italianchef123.spellbound.Server.ModPayloads;
 import italianchef123.spellbound.blocks.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
 import italianchef123.spellbound.blocks.ModScreenHandlers;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import net.fabricmc.api.ModInitializer;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.client.MinecraftClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -43,17 +44,18 @@ public class Spellbound implements ModInitializer {
 
 		ModBlocks.initialize();
 
-		ServerPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (server, player, handler, buf, responseSender) -> SyncManaPacket.receive(null, buf, responseSender));
-
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-			ServerPlayerEntity player = handler.getPlayer();
-			SyncManaPacket.send(player);
-		});
-
 		ModCommands.initialise();
 
 		ModBlockEntities.registerBlockEntities();
 		ModScreenHandlers.registerScreenHandlers();
+
+		ModPayloads.registerPayloads();
+
+		ServerPlayNetworking.registerGlobalReceiver(ManaPayload.ID, (payload, context) -> MinecraftClient.getInstance().execute(() -> {
+            if (MinecraftClient.getInstance().player instanceof ManaAcessor accessor) {
+                accessor.setMana(payload.mana());
+            }
+        }));
 
 		LOGGER.info("Hello Fabric world!");
 	}

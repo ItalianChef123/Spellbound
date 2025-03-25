@@ -1,7 +1,8 @@
 package italianchef123.spellbound;
 
 import italianchef123.spellbound.Items.Wand;
-import italianchef123.spellbound.Server.SyncManaPacket;
+import italianchef123.spellbound.Server.ManaAcessor;
+import italianchef123.spellbound.Server.ManaPayload;
 import italianchef123.spellbound.blocks.MagicWorkbenchScreen;
 import italianchef123.spellbound.blocks.ModScreenHandlers;
 import net.fabricmc.api.ClientModInitializer;
@@ -10,6 +11,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.option.KeyBinding;
 import org.lwjgl.glfw.GLFW;
@@ -18,8 +20,6 @@ import org.lwjgl.glfw.GLFW;
 public class SpellboundClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        ClientPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (client, handler, buf, responseSender) -> SyncManaPacket.receive(client, buf, responseSender));
-
         HandledScreens.register(ModScreenHandlers.MAGIC_WORKBENCH_SCREEN_HANDLER, MagicWorkbenchScreen::new);
 
         KeyBinding INCREMENT_SPELL = KeyBindingHelper.registerKeyBinding(new KeyBinding(
@@ -45,5 +45,11 @@ public class SpellboundClient implements ClientModInitializer {
                 Wand.decrementIndex(minecraftClient.player.getMainHandStack());
             }
         });
+
+        ClientPlayNetworking.registerGlobalReceiver(ManaPayload.ID, (payload, context) -> MinecraftClient.getInstance().execute(() -> {
+            if (context.player() instanceof ManaAcessor accessor) {
+                accessor.setMana(payload.mana());
+            }
+        }));
     }
 }
