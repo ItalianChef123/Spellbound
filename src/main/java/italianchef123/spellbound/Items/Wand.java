@@ -29,21 +29,25 @@ public class Wand extends Item {
     }
 
     public static void incrementIndex(ItemStack stack) {
-        NbtCompound nbt = stack.getOrCreateNbt();
-        int newIndex = nbt.getInt("spell_index") + 1;
-        if (newIndex > getSpells(stack).size() - 1) {
-            newIndex = 0;
+        if (stack.getItem() instanceof Wand) {
+            NbtCompound nbt = stack.getOrCreateNbt();
+            int newIndex = nbt.getInt("spell_index") + 1;
+            if (newIndex > getSpells(stack).size() - 1) {
+                newIndex = 0;
+            }
+            nbt.put("spell_index", NbtInt.of(newIndex));
         }
-        nbt.put("spell_index", NbtInt.of(newIndex));
     }
 
     public static void decrementIndex(ItemStack stack) {
-        NbtCompound nbt = stack.getOrCreateNbt();
-        int newIndex = nbt.getInt("spell_index") - 1;
-        if (newIndex < 0) {
-            newIndex = getSpells(stack).size() - 1;
+        if (stack.getItem() instanceof Wand) {
+            NbtCompound nbt = stack.getOrCreateNbt();
+            int newIndex = nbt.getInt("spell_index") - 1;
+            if (newIndex < 0) {
+                newIndex = getSpells(stack).size() - 1;
+            }
+            nbt.put("spell_index", NbtInt.of(newIndex));
         }
-        nbt.put("spell_index", NbtInt.of(newIndex));
     }
 
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
