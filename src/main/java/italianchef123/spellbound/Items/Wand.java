@@ -30,21 +30,25 @@ public class Wand extends Item {
     }
 
     public static void incrementIndex(ItemStack stack) {
-        int spellIndex = stack.get(ModDataComponents.SPELL_INDEX);
-        int newIndex = spellIndex + 1;
-        if (newIndex > getSpells(stack).size() - 1) {
-            newIndex = 0;
+        Integer spellIndex = stack.get(ModDataComponents.SPELL_INDEX);
+        if (spellIndex != null) {
+            int newIndex = spellIndex + 1;
+            if (newIndex > getSpells(stack).size() - 1) {
+                newIndex = 0;
+            }
+            stack.set(ModDataComponents.SPELL_INDEX, newIndex);
         }
-        stack.set(ModDataComponents.SPELL_INDEX, newIndex);
     }
 
     public static void decrementIndex(ItemStack stack) {
-        int spellIndex = stack.get(ModDataComponents.SPELL_INDEX);
-        int newIndex = spellIndex - 1;
-        if (newIndex < 0) {
-            newIndex = getSpells(stack).size() - 1;
+        Integer spellIndex = stack.get(ModDataComponents.SPELL_INDEX);
+        if (spellIndex != null) {
+            int newIndex = spellIndex - 1;
+            if (newIndex < 0) {
+                newIndex = getSpells(stack).size() - 1;
+            }
+            stack.set(ModDataComponents.SPELL_INDEX, newIndex);
         }
-        stack.set(ModDataComponents.SPELL_INDEX, newIndex);
     }
 
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
