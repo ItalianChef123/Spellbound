@@ -4,6 +4,7 @@ import italianchef123.spellbound.Items.Scroll;
 import italianchef123.spellbound.Items.Wand;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
@@ -11,7 +12,7 @@ import net.minecraft.text.Text;
 public class RenderCurrentSpell {
     public RenderCurrentSpell() {}
 
-    public void renderCurrentSpell(DrawContext context) {
+    public static void renderCurrentSpell(DrawContext context, RenderTickCounter tickCounter) {
         MinecraftClient client = MinecraftClient.getInstance();
         assert client.player != null;
         ItemStack stack = client.player.getMainHandStack();

@@ -70,7 +70,7 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
     public void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         super.readNbt(nbt, registries);
         Inventories.readNbt(nbt, inventory, registries);
-        progress = nbt.getInt("magic_workbench.progress");
+        if (nbt.getInt("magic_workbench.progress").isPresent()) {progress = nbt.getInt("magic_workbench.progress").get();}
     }
 
     @Override

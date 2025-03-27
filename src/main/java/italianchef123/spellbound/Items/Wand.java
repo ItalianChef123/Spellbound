@@ -5,12 +5,15 @@ import italianchef123.spellbound.Spells.Spell;
 import italianchef123.spellbound.Spells.Spells;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.world.World;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -95,9 +98,10 @@ public class Wand extends Item {
     public static Integer getIndex(ItemStack stack) {
         return stack.get(ModDataComponents.SPELL_INDEX);
     }
+
     //TODO: Make sure you remove once you've added functionality for the spell workbench, e.g. adding and removing spells
     @Override
-    public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
+    public void inventoryTick(ItemStack stack, ServerWorld world, Entity entity, @Nullable EquipmentSlot slot) {
         if (!world.isClient && entity instanceof PlayerEntity) {
             List<String> emptyList = new ArrayList<>();
             if (Objects.equals(stack.get(ModDataComponents.STORED_SPELLS), emptyList)){

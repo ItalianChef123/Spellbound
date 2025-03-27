@@ -19,7 +19,8 @@ public class MagicWorkbenchScreen extends HandledScreen<MagicWorkbenchScreenHand
     @Override
     protected void drawBackground(DrawContext context, float delta, int mouseX, int mouseY) {
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
-        RenderSystem.setShaderTexture(0, TEXTURE);
+        assert client != null;
+        RenderSystem.setShaderTexture(0, client.getTextureManager().getTexture(TEXTURE).getGlTexture());
 
         int x = (width - backgroundWidth) / 2;
         int y = (height - backgroundHeight) / 2;

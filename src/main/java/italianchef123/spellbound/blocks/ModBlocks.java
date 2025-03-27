@@ -33,5 +33,5 @@ public class ModBlocks {
 
     public static void initialize() {}
     public static final Block MAGIC_WORKBENCH = register(
-        "magic_workbench", MagicWorkbenchBlock::new, AbstractBlock.Settings.create().sounds(BlockSoundGroup.WOOD).luminance(value -> 9), true);
+        "magic_workbench", MagicWorkbenchBlock::new, AbstractBlock.Settings.create().sounds(BlockSoundGroup.WOOD).luminance(value -> 9).requiresTool().hardness(25), true);
 }

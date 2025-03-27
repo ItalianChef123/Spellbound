@@ -22,7 +22,7 @@ public class ManaComponentMixin implements ManaAcessor {
     @Inject(method = "readCustomDataFromNbt", at = @At("HEAD"))
     private void loadManaData(NbtCompound nbt, CallbackInfo ci) {
         if (nbt.contains("mana")) {
-            this.mana = nbt.getFloat("mana");
+            this.mana = nbt.getFloat("mana").get();
         }
     }
 
