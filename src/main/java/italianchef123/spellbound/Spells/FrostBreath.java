@@ -1,5 +1,6 @@
 package italianchef123.spellbound.Spells;
 
+import italianchef123.spellbound.Server.ManaManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.damage.DamageSources;
 import net.minecraft.entity.damage.DamageTypes;
@@ -20,24 +21,26 @@ public class FrostBreath extends Spell {
 
     @Override
     public void cast(PlayerEntity player) {
-        if (!player.getWorld().isClient) {
-            Box box = new Box(player.getPos(), player.getPos()).expand(5);
-            List<Entity> entitiesNearby = player.getWorld().getOtherEntities(null, box, entity -> entity != null && entity.isAlive());
+        if (ManaManager.getMana(player) >= manaCost) {
+            if (!player.getWorld().isClient) {
+                Box box = new Box(player.getPos(), player.getPos()).expand(5);
+                List<Entity> entitiesNearby = player.getWorld().getOtherEntities(null, box, entity -> entity != null && entity.isAlive());
 
-            for (Entity entity : entitiesNearby) {
-                Vec3d targetPos = entity.getPos();
-                Vec3d relativePos = targetPos.subtract(player.getPos()).normalize();
-                Vec3d direction = player.getRotationVec(1.0F).normalize();
-                double dotProduct = direction.dotProduct(relativePos);
-                double angle = Math.acos(dotProduct) * (180 / Math.PI);
-                int coneAngle = 35;
+                for (Entity entity : entitiesNearby) {
+                    Vec3d targetPos = entity.getPos();
+                    Vec3d relativePos = targetPos.subtract(player.getPos()).normalize();
+                    Vec3d direction = player.getRotationVec(1.0F).normalize();
+                    double dotProduct = direction.dotProduct(relativePos);
+                    double angle = Math.acos(dotProduct) * (180 / Math.PI);
+                    int coneAngle = 35;
 
-                if (angle <= coneAngle) {
-                    int currentFrozenTicks = entity.getFrozenTicks();
+                    if (angle <= coneAngle) {
+                        int currentFrozenTicks = entity.getFrozenTicks();
 
-                    entity.setFrozenTicks(currentFrozenTicks + 20);
+                        entity.setFrozenTicks(currentFrozenTicks + 20);
 
-                    entity.damage(new DamageSources(Objects.requireNonNull(player.getServer()).getRegistryManager()).create(DamageTypes.FREEZE), 0.1f);
+                        entity.damage(new DamageSources(Objects.requireNonNull(player.getServer()).getRegistryManager()).create(DamageTypes.FREEZE), 0.1f);
+                    }
                 }
             }
         }
