@@ -3,6 +3,7 @@ package italianchef123.spellbound;
 import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.Potions.ModPotions;
 import italianchef123.spellbound.Potions.ModStatusEffects;
+import italianchef123.spellbound.Server.SpellboundTickHandler;
 import italianchef123.spellbound.Server.SyncManaPacket;
 import italianchef123.spellbound.blocks.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
@@ -54,6 +55,8 @@ public class Spellbound implements ModInitializer {
 
 		ModBlockEntities.registerBlockEntities();
 		ModScreenHandlers.registerScreenHandlers();
+
+		SpellboundTickHandler.initialise();
 
 		LOGGER.info("Hello Fabric world!");
 	}

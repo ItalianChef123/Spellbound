@@ -6,4 +6,5 @@ public class Spells {
     public static SwiftStep swiftStep = new SwiftStep(50, "Swift Step");
     public static GraveDigger graveDigger = new GraveDigger(50, "Grave Digger", 1);
     public static FrostBreath frostBreath = new FrostBreath(1, "Frost Breath", 1);
+    public static Telekinesis telekinesis = new Telekinesis(1, "Telekinesis", 1);
 }

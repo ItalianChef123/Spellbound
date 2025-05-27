@@ -20,7 +20,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Wand extends Item {
-    public static List<Spell> allSpells = Arrays.asList(Spells.fireball, Spells.healing, Spells.swiftStep, Spells.graveDigger, Spells.frostBreath);
+    public static List<Spell> allSpells = Arrays.asList(Spells.fireball, Spells.healing, Spells.swiftStep, Spells.graveDigger, Spells.frostBreath, Spells.telekinesis);
     public Integer powerLevel;
 
     public Wand(Settings settings, Integer powerLevel) {
