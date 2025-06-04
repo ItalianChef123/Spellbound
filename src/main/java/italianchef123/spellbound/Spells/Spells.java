@@ -7,5 +7,5 @@ public class Spells {
     public static GraveDigger graveDigger = new GraveDigger(50, "Grave Digger", 1);
     public static FrostBreath frostBreath = new FrostBreath(1, "Frost Breath", 1);
     public static Telekinesis telekinesis = new Telekinesis(1, "Telekinesis", 1);
-    public static FireBreath fireBreath = new FireBreath(20, "Fire Breath", 1);
+    public static FireBreath fireBreath = new FireBreath(1, "Fire Breath", 1);
 }

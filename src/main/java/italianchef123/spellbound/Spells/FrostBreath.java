@@ -22,15 +22,19 @@ public class FrostBreath extends Spell {
     @Override
     public void cast(PlayerEntity player) {
         if (ManaManager.getMana(player) >= manaCost) {
+            Vec3d origin = player.getPos().add(0, player.getStandingEyeHeight(), 0);
+            Vec3d direction = player.getRotationVec(1.0F);
+            spawnConeParticles(player.getWorld(), origin, direction, 35.0F, 54);
+
             if (!player.getWorld().isClient) {
                 Box box = new Box(player.getPos(), player.getPos()).expand(5);
                 List<Entity> entitiesNearby = player.getWorld().getOtherEntities(null, box, entity -> entity != null && entity.isAlive());
-
+                ManaManager.addMana(player, -manaCost);
                 for (Entity entity : entitiesNearby) {
                     Vec3d targetPos = entity.getPos();
                     Vec3d relativePos = targetPos.subtract(player.getPos()).normalize();
-                    Vec3d direction = player.getRotationVec(1.0F).normalize();
-                    double dotProduct = direction.dotProduct(relativePos);
+                    Vec3d damageDirection = player.getRotationVec(1.0F).normalize();
+                    double dotProduct = damageDirection.dotProduct(relativePos);
                     double angle = Math.acos(dotProduct) * (180 / Math.PI);
                     int coneAngle = 35;
 
@@ -44,10 +48,6 @@ public class FrostBreath extends Spell {
                 }
             }
         }
-
-        Vec3d origin = player.getPos().add(0, player.getStandingEyeHeight(), 0);
-        Vec3d direction = player.getRotationVec(1.0F);
-        spawnConeParticles(player.getWorld(), origin, direction, 35.0F, 54);
     }
 
     private void spawnConeParticles(World world, Vec3d origin, Vec3d direction, float coneAngleDegrees, int count) {
