@@ -9,6 +9,7 @@ import italianchef123.spellbound.blocks.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
 import italianchef123.spellbound.blocks.ModScreenHandlers;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
+import italianchef123.spellbound.world.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -57,6 +58,8 @@ public class Spellbound implements ModInitializer {
 		ModScreenHandlers.registerScreenHandlers();
 
 		SpellboundTickHandler.initialise();
+
+        ModWorldGeneration.generateModWorldGen();
 
 		LOGGER.info("Hello Fabric world!");
 	}
