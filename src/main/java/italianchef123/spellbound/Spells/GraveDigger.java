@@ -1,7 +1,6 @@
 package italianchef123.spellbound.Spells;
 
 import net.minecraft.block.Blocks;
-import net.minecraft.entity.passive.SheepEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.util.hit.EntityHitResult;
@@ -30,7 +29,7 @@ public class GraveDigger extends Spell {
     @Override
     public void cast(PlayerEntity player) {
         EntityHitResult hitResult = getEntityLookingAt(player);
-        if (hitResult != null && hitResult.getEntity() instanceof SheepEntity) {
+        if (hitResult != null && hitResult.getEntity() instanceof PlayerEntity) {
             Vec3d pos = hitResult.getEntity().getPos();
             hitResult.getEntity().teleport(pos.x, pos.y - 3, pos.z);
             player.getWorld().setBlockState(hitResult.getEntity().getBlockPos().add(0, 3, 0), Blocks.COARSE_DIRT.getDefaultState());
