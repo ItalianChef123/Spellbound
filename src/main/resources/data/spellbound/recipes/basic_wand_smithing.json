@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "spellbound:mana_flower"
+  },
+  "base": {
+    "item": "minecraft:stick"
+  },
+  "result": {
+    "item": "spellbound:basic_wand"
+  },
+  "template": {
+    "item": "spellbound:mana_flower"
+  }
+}

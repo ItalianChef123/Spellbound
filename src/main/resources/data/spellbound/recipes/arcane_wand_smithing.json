@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft:amethyst_shard"
+  },
+  "base": {
+    "item": "spellbound:apprentice_wand"
+  },
+  "result": {
+    "item": "spellbound:arcane_wand"
+  },
+  "template": {
+    "item": "spellbound:mana_flower"
+  }
+}

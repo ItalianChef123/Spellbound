@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft:diamond"
+  },
+  "base": {
+    "item": "spellbound:arcane_wand"
+  },
+  "result": {
+    "item": "spellbound:runic_wand"
+  },
+  "template": {
+    "item": "spellbound:mana_flower"
+  }
+}
