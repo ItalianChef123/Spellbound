@@ -1,8 +1,12 @@
 package italianchef123.spellbound.blocks;
 
+import italianchef123.spellbound.Potions.ModStatusEffects;
 import italianchef123.spellbound.Spellbound;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.FlowerBlock;
+import net.minecraft.block.FlowerPotBlock;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
@@ -29,4 +33,12 @@ public class ModBlocks {
             "magic_workbench",
             true
     );
+
+    public static final Block MANA_FLOWER = register(
+        new FlowerBlock(ModStatusEffects.manaRegenerationEffect, 10,
+            FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "mana_flower", true
+    );
+
+    public static final Block POTTED_MANA_FLOWER = register(new FlowerPotBlock(MANA_FLOWER, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
+        "potted_mana_flower", false);
 }
