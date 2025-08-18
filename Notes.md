@@ -3,7 +3,7 @@
 
 ## Biomes that would include the flowers
 
-### Definate
+### Definite
 - Jungle (datura flower - makes Flying ointments)
 
 - Swamps (marsh marigold -
