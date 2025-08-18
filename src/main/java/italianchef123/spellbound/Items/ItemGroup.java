@@ -1,0 +1,35 @@
+package italianchef123.spellbound.Items;
+
+import italianchef123.spellbound.Spellbound;
+import italianchef123.spellbound.blocks.ModBlocks;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
+
+public class ItemGroup {
+    public static final RegistryKey<net.minecraft.item.ItemGroup> SPELLBOUND_ITEM_GROUP_KEY = RegistryKey.of(Registries.ITEM_GROUP.getKey(), new Identifier(Spellbound.MOD_ID, "item_group"));
+    public static final net.minecraft.item.ItemGroup SPELLBOUND_ITEM_GROUP = FabricItemGroup.builder()
+        .icon(() -> new ItemStack(ModItems.DRAGON_WAND))
+        .displayName(Text.translatable("itemGroup.spellbound"))
+        .build();
+
+    public static void initialise() {
+        Registry.register(Registries.ITEM_GROUP, SPELLBOUND_ITEM_GROUP_KEY, SPELLBOUND_ITEM_GROUP);
+
+        ItemGroupEvents.modifyEntriesEvent(SPELLBOUND_ITEM_GROUP_KEY).register(itemGroup -> {
+            itemGroup.add(ModItems.BASIC_WAND);
+            itemGroup.add(ModItems.APPRENTICE_WAND);
+            itemGroup.add(ModItems.ARCANE_WAND);
+            itemGroup.add(ModItems.RUNIC_WAND);
+            itemGroup.add(ModItems.DRAGON_WAND);
+            itemGroup.add(ModItems.FIREBALL_SCROLL);
+            itemGroup.add(ModBlocks.MANA_FLOWER);
+            itemGroup.add(ModBlocks.MAGIC_WORKBENCH);
+        });
+    }
+}

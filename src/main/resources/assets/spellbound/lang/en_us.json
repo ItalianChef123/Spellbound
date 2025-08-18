@@ -34,5 +34,7 @@
   "category.spellbound": "Spellbound",
 
   "key.spellbound.increment_spell": "Next Spell",
-  "key.spellbound.decrement_spell": "Previous Spell"
+  "key.spellbound.decrement_spell": "Previous Spell",
+
+  "itemGroup.spellbound": "Spellbound"
 }

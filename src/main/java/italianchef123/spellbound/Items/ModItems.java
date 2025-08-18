@@ -23,4 +23,5 @@ public class ModItems {
     public static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(Spellbound.MOD_ID, name), item);
     }
+
 }
