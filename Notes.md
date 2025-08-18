@@ -4,9 +4,11 @@
 ## Biomes that would include the flowers
 
 ### Definate
-- Jungle (datura flower)
+- Jungle (datura flower - makes Flying ointments)
 
-- Swamps
+- Swamps (marsh marigold -
+  contians ranunculin toxic compound found in the buttercup family that cuases skin irritation and can be harmful if consumed.
+  This plan was used in traditional medicine for its healing properties)
 
 - Mangrove Swamps
 
