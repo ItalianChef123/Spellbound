@@ -2,7 +2,6 @@ package italianchef123.spellbound.Spells;
 
 import italianchef123.spellbound.Server.ManaManager;
 import italianchef123.spellbound.Server.SpellboundTickHandler;
-import italianchef123.spellbound.Spellbound;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.FallingBlockEntity;
@@ -23,11 +22,9 @@ public class Telekinesis extends Spell {
         if (raycastResult.getType() == HitResult.Type.BLOCK) {
             BlockPos blockPos = BlockPos.ofFloored(raycastResult.getPos());
             BlockState block = player.getWorld().getBlockState(blockPos);
-            Spellbound.LOGGER.info("First check passed");
 
-            if (!block.isAir() && !block.getBlock().equals(Blocks.BEDROCK)) {
+            if (!block.isAir() && !block.getBlock().equals(Blocks.BEDROCK) && !block.isTransparent(player.getWorld(), blockPos) && !block.getBlock().equals(Blocks.SPAWNER)) {
                 float hardness = block.getHardness(player.getWorld(), blockPos);
-                Spellbound.LOGGER.info("Second check passed");
 
                 if (hardness >= 0 && ManaManager.getMana(player) >= 1 + hardness * 5) {
                     FallingBlockEntity throwableBlock = FallingBlockEntity.spawnFromBlock(player.getWorld(), blockPos, block);
@@ -39,7 +36,6 @@ public class Telekinesis extends Spell {
 
                     ManaManager.addMana(player, -(hardness * 5));
                     ManaManager.addMana(player, -manaCost);
-                    Spellbound.LOGGER.info("Third check passed");
                 }
             }
         }
