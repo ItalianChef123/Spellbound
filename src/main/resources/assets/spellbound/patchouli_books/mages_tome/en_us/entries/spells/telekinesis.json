@@ -1,0 +1,12 @@
+{
+  "name": "Telekinesis",
+  "icon": "minecraft:writable_book",
+  "category": "spellbound:spells",
+  "advancement": "spellbound:unlock_telekinesis",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Telekinesis"
+    }
+  ]
+}

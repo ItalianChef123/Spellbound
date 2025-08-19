@@ -1,0 +1,12 @@
+{
+  "name": "Fireball",
+  "icon": "minecraft:writable_book",
+  "category": "spellbound:spells",
+  "advancement": "spellbound:unlock_fireball",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Big Fire"
+    }
+  ]
+}

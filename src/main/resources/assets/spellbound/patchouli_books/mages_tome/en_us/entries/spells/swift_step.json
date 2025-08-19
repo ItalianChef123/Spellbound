@@ -1,0 +1,12 @@
+{
+  "name": "Swift Step",
+  "icon": "minecraft:writable_book",
+  "category": "spellbound:spells",
+  "advancement": "spellbound:unlock_swift_step",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Swift Step"
+    }
+  ]
+}

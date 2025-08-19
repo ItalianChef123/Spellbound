@@ -1,0 +1,12 @@
+{
+  "name": "Frost Breath",
+  "icon": "minecraft:writable_book",
+  "category": "spellbound:spells",
+  "advancement": "spellbound:unlock_frost_breath",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Frost Breath"
+    }
+  ]
+}

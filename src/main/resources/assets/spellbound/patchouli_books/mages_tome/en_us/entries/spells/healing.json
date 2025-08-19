@@ -1,0 +1,12 @@
+{
+  "name": "Healing",
+  "icon": "minecraft:writable_book",
+  "category": "spellbound:spells",
+  "advancement": "spellbound:unlock_healing",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Healing"
+    }
+  ]
+}

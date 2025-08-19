@@ -1,5 +1,6 @@
 package italianchef123.spellbound;
 
+import italianchef123.spellbound.datagen.ModAdvancementGenerator;
 import italianchef123.spellbound.datagen.ModRecipeGenerator;
 import italianchef123.spellbound.datagen.ModWorldGenerator;
 import italianchef123.spellbound.world.feature.ModConfiguredFeatures;
@@ -15,6 +16,7 @@ public class SpellboundDataGenerator implements DataGeneratorEntrypoint {
         FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
         pack.addProvider(ModRecipeGenerator::new);
         pack.addProvider(ModWorldGenerator::new);
+        pack.addProvider(ModAdvancementGenerator::new);
 	}
 
     @Override
