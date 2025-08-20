@@ -1,7 +1,6 @@
 package italianchef123.spellbound.Items;
 
 import italianchef123.spellbound.Spellbound;
-import italianchef123.spellbound.Spells.Spells;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -15,7 +14,7 @@ public class ModItems {
     public static Wand RUNIC_WAND = (Wand) registerItem("runic_wand", new Wand(new Item.Settings().rarity(Rarity.RARE).maxCount(1), 4));
     public static Wand DRAGON_WAND = (Wand) registerItem("dragon_wand", new Wand(new Item.Settings().rarity(Rarity.EPIC).maxCount(1), 5));
 
-    public static Scroll FIREBALL_SCROLL = (Scroll) registerItem("fireball_scroll", new Scroll(new Item.Settings().rarity(Rarity.COMMON), Spells.fireball));
+    public static Scroll SCROLL = (Scroll) registerItem("scroll", new Scroll(new Item.Settings().rarity(Rarity.COMMON).maxCount(64)));
 
     public static void initialise() {
     }

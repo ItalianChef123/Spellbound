@@ -6,6 +6,7 @@ import italianchef123.spellbound.Potions.ModPotions;
 import italianchef123.spellbound.Potions.ModStatusEffects;
 import italianchef123.spellbound.Server.SpellboundTickHandler;
 import italianchef123.spellbound.Server.SyncManaPacket;
+import italianchef123.spellbound.Spells.Spells;
 import italianchef123.spellbound.blocks.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
 import italianchef123.spellbound.blocks.ModScreenHandlers;
@@ -63,6 +64,8 @@ public class Spellbound implements ModInitializer {
         ModWorldGeneration.generateModWorldGen();
 
         ItemGroup.initialise();
+
+        Spells.initialise();
 
 		LOGGER.info("Hello Fabric world!");
 	}

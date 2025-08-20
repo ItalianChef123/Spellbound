@@ -8,8 +8,8 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 
 public class GraveDigger extends Spell {
-    public GraveDigger(int manaCost, String name, Integer powerLevel) {
-        super(manaCost, name, powerLevel);
+    public GraveDigger(int manaCost, String id, Integer powerLevel) {
+        super(manaCost, id, powerLevel);
     }
 
     private EntityHitResult getEntityLookingAt(PlayerEntity player) {

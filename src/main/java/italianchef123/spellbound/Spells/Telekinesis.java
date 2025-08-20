@@ -11,8 +11,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
 public class Telekinesis extends Spell {
-    public Telekinesis(int manaCost, String name, Integer powerLevel) {
-        super(manaCost, name, powerLevel);
+    public Telekinesis(int manaCost, String id, Integer powerLevel) {
+        super(manaCost, id, powerLevel);
     }
 
     @Override

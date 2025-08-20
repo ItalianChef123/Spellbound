@@ -4,11 +4,11 @@ import net.minecraft.entity.player.PlayerEntity;
 
 public class Spell {
     int manaCost;
-    public String name;
+    public String id;
     public Integer powerLevel;
-    public Spell(int manaCost, String name, Integer powerLevel) {
+    public Spell(int manaCost, String id, Integer powerLevel) {
         this.manaCost = manaCost;
-        this.name = name;
+        this.id = id;
         this.powerLevel = powerLevel;
     }
 

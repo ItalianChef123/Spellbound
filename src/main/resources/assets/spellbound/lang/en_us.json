@@ -26,7 +26,7 @@
   "item.spellbound.runic_wand": "Runic Wand",
   "item.spellbound.dragon_wand": "Dragon Wand",
 
-  "item.spellbound.fireball_scroll": "Fireball Scroll",
+  "item.spellbound.scroll": "Scroll",
 
   "block.spellbound.magic_workbench": "Magic Workbench",
   "block.spellbound.mana_flower": "Mana Flower",
@@ -36,5 +36,7 @@
   "key.spellbound.increment_spell": "Next Spell",
   "key.spellbound.decrement_spell": "Previous Spell",
 
-  "itemGroup.spellbound": "Spellbound"
+  "itemGroup.spellbound": "Spellbound",
+
+  "tooltip.spellbound.scroll.contains": "Contains: %s"
 }

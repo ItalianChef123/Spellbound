@@ -1,7 +1,7 @@
 package italianchef123.spellbound.Items;
 
 import italianchef123.spellbound.Spells.Spell;
-import italianchef123.spellbound.Spells.Spells;
+import italianchef123.spellbound.Spells.SpellRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -16,11 +16,14 @@ import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class Wand extends Item {
-    public static List<Spell> allSpells = Arrays.asList(Spells.fireball, Spells.healing, Spells.swiftStep, Spells.graveDigger, Spells.frostBreath, Spells.telekinesis, Spells.fireBreath);
+
+    public static List<Spell> getAllSpellsList() {
+        return new ArrayList<>(SpellRegistry.getAllSpells().values());
+    }
+
     public Integer powerLevel;
 
     public Wand(Settings settings, Integer powerLevel) {
@@ -52,11 +55,14 @@ public class Wand extends Item {
 
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         assert MinecraftClient.getInstance().player != null;
-        Spell currentSpell = getSpells(MinecraftClient.getInstance().player.getMainHandStack()).get(getIndex(MinecraftClient.getInstance().player.getMainHandStack()));
-        if (currentSpell.powerLevel <= this.powerLevel) {
-            currentSpell.cast(user);
+        if (!getSpells(MinecraftClient.getInstance().player.getMainHandStack()).isEmpty()) {
+            Spell currentSpell = getSpells(MinecraftClient.getInstance().player.getMainHandStack()).get(getIndex(MinecraftClient.getInstance().player.getMainHandStack()));
+            if (currentSpell.powerLevel <= this.powerLevel) {
+                currentSpell.cast(user);
+            }
+            return TypedActionResult.pass(user.getMainHandStack());
         }
-        return TypedActionResult.pass(user.getMainHandStack());
+        return TypedActionResult.fail(user.getMainHandStack());
     }
 
     public static void setSpells(ItemStack stack, List<Spell> spells) {
@@ -64,7 +70,7 @@ public class Wand extends Item {
         NbtList spellList = new NbtList();
 
         for (Spell spell: spells) {
-            spellList.add(NbtInt.of(allSpells.indexOf(spell)));
+            spellList.add(NbtInt.of(getAllSpellsList().indexOf(spell)));
         }
 
         nbt.put("stored_spells", spellList);
@@ -77,7 +83,7 @@ public class Wand extends Item {
         if (nbt != null && nbt.contains("stored_spells", NbtElement.LIST_TYPE)) {
             NbtList spellList = nbt.getList("stored_spells", NbtElement.INT_TYPE);
             for (int i = 0; i < spellList.size(); i++) {
-                spells.add(allSpells.get(spellList.getInt(i)));
+                spells.add(getAllSpellsList().get(spellList.getInt(i)));
             }
         }
         return spells;
@@ -92,7 +98,7 @@ public class Wand extends Item {
     public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
         if (!world.isClient && entity instanceof PlayerEntity) {
             if (!stack.hasNbt()) {
-                setSpells(stack, allSpells);
+                setSpells(stack, getAllSpellsList());
             }
         }
     }

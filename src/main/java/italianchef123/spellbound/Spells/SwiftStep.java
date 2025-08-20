@@ -6,8 +6,8 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 
 public class SwiftStep extends Spell{
-    public SwiftStep(int manaCost, String name, int powerLevel) {
-        super(manaCost, name, powerLevel);
+    public SwiftStep(int manaCost, String id, int powerLevel) {
+        super(manaCost, id, powerLevel);
     }
 
     @Override

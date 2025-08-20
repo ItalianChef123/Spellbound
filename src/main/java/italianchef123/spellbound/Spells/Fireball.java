@@ -6,8 +6,8 @@ import net.minecraft.entity.projectile.FireballEntity;
 import net.minecraft.util.math.Vec3d;
 
 public class Fireball extends Spell{
-    public Fireball(int manaCost, String name, int powerLevel) {
-        super(manaCost, name, powerLevel);
+    public Fireball(int manaCost, String id, int powerLevel) {
+        super(manaCost, id, powerLevel);
     }
 
     @Override

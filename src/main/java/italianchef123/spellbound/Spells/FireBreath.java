@@ -15,8 +15,8 @@ import java.util.List;
 import java.util.Objects;
 
 public class FireBreath extends Spell {
-    public FireBreath(int manaCost, String name, Integer powerLevel) {
-        super(manaCost, name, powerLevel);
+    public FireBreath(int manaCost, String id, Integer powerLevel) {
+        super(manaCost, id, powerLevel);
     }
 
     @Override

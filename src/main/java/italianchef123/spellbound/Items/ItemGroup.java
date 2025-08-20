@@ -27,7 +27,7 @@ public class ItemGroup {
             itemGroup.add(ModItems.ARCANE_WAND);
             itemGroup.add(ModItems.RUNIC_WAND);
             itemGroup.add(ModItems.DRAGON_WAND);
-            itemGroup.add(ModItems.FIREBALL_SCROLL);
+            itemGroup.add(ModItems.SCROLL);
             itemGroup.add(ModBlocks.MANA_FLOWER);
             itemGroup.add(ModBlocks.MAGIC_WORKBENCH);
         });
