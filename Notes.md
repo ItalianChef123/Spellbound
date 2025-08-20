@@ -7,119 +7,138 @@
 Germander Speedwell - related to speed (haven't chosen a biome yet)
 chrysanthemum flower - related to fire (haven't chosen biome yet)
 
-# Spellbound Flowers
+## Biomes
 
-#Biomes
+### Overworld
 
-1. Overworld
+1. badlands
 
-2. badlands
+2. bamboo_jungle
 
-3. bamboo_jungle
+3. beach
 
-4. beach
+4. birch_forest
 
-5. birch_forest
+5. cherry_grove
 
-6. cherry_grove
+6. dark_forest
 
-7. dark_forest
+7. desert - Desert Rose or Desert Rose Crystal
 
-8. desert - Desert Rose or Desert Rose Crystal
+8. eroded_badlands
 
-9. eroded_badlands
+9. flower_forest
 
-10. flower_forest
+10. forest
 
-11. forest
+11. frozen_river
 
-12. frozen_river
+12. grove
 
-13. grove
+13. ice_spikes - Snowdrops flower - related to cold spells 
 
-14. ice_spikes - Snowdrops flower - related to cold spells 
+14. jagged_peaks
 
-15. jagged_peaks
+15. jungle - datura flower
 
-16. jungle - datura flower
+16. lush_caves
 
-17. lush_caves
+17. mangrove_swamp - marsh marigold
 
-18. mangrove_swamp - marsh marigold
+18. meadow
 
-19. meadow
+19. mushroom_fields
 
-20. mushroom_fields
+20. old_growth_birch_forest
 
-21. old_growth_birch_forest
+21. old_growth_pine_taiga
 
-22. old_growth_pine_taiga
+22. old_growth_spruce_taiga
 
-23. old_growth_spruce_taiga
+23. plains
 
-24. plains
+24. river
 
-25. river
+25. savanna
 
-26. savanna
+26. savanna_plateau
 
-27. savanna_plateau
+27. snowy_beach
 
-28. snowy_beach
+28. snowy_plains
 
-29. snowy_plains
+29. snowy_slopes
 
-30. snowy_slopes
+30. snowy_taiga
 
-31. snowy_taiga
+31. sparse_jungle
 
-32. sparse_jungle
+32. stony_peaks
 
-33. stony_peaks
+33. stony_shore
 
-34. stony_shore
+34. sunflower_plains
 
-35. sunflower_plains
+35. swamp - marsh marigold
 
-36. swamp - marsh marigold
+36. taiga
 
-37. taiga
+37. windswept_forest
 
-38. windswept_forest
+38. windswept_gravelly_hills
 
-39. windswept_gravelly_hills
+39. windswept_hills
 
-40. windswept_hills
+40. windswept_savanna
 
-41. windswept_savanna
+41. wooded_badlands
 
-42. wooded_badlands
+42. ocean
 
-43. ocean
-44. cold_ocean
-45. deep_cold_ocean
-46. deep_frozen_ocean
-47. deep_lukewarm_ocean
-48. deep_ocean
-49. frozen_ocean
-50. lukewarm_ocean
-51. warm_ocean
+43. cold_ocean
 
-Nether
-52. basalt_deltas
-53. crimson_forest
-54. nether_wastes
-55. soul_sand_valley
-56. warped_forest
+44. deep_cold_ocean
 
-End
-57. the_end
-58. end_barrens
-59. end_highlands
-60. end_midlands
-61. small_end_islands
-62. the_void
+45. deep_frozen_ocean
 
-Underground / Special
-62. deep_dark
-63. dripstone_caves
+46. deep_lukewarm_ocean
+
+47. deep_ocean
+
+48. frozen_ocean
+
+49. lukewarm_ocean
+
+50. warm_ocean
+
+### Nether
+
+1. basalt_deltas
+
+2. crimson_forest
+
+3. nether_wastes
+
+4. soul_sand_valley
+
+5. warped_forest
+
+### End
+
+1. the_end
+
+2. end_barrens
+
+3. end_highlands
+
+4. end_midlands
+
+5. small_end_islands
+
+6. the_void
+
+### Underground / Special
+
+1. deep_dark
+
+2. dripstone_caves
