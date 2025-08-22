@@ -1,4 +1,4 @@
-package italianchef123.spellbound;
+package italianchef123.spellbound.util;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;

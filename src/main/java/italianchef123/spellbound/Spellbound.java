@@ -11,6 +11,8 @@ import italianchef123.spellbound.blocks.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
 import italianchef123.spellbound.blocks.ModScreenHandlers;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
+import italianchef123.spellbound.util.ModCommands;
+import italianchef123.spellbound.util.ModLootTableModifiers;
 import italianchef123.spellbound.world.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 
@@ -66,6 +68,8 @@ public class Spellbound implements ModInitializer {
         ItemGroup.initialise();
 
         Spells.initialise();
+
+        ModLootTableModifiers.modifyLootTables();
 
 		LOGGER.info("Hello Fabric world!");
 	}
