@@ -19,9 +19,9 @@ public class RenderCurrentSpell {
             if (stack.getItem() instanceof Wand) {
                 MutableText text = null;
                 if (stack.hasNbt() && stack.getOrCreateNbt().contains("stored_spells") && !Wand.getSpells(client.player.getMainHandStack()).isEmpty()) {
-                    text = Text.literal(Wand.getSpells(client.player.getMainHandStack()).get(Wand.getIndex(client.player.getMainHandStack())).id);
+                    text = Text.literal(Wand.getSpells(client.player.getMainHandStack()).get(Wand.getIndex(client.player.getMainHandStack())).name);
                 } else if (stack.getItem() instanceof Scroll scroll) {
-                    text = Text.literal(scroll.getStoredSpell(stack).id);
+                    text = Text.literal(scroll.getStoredSpell(stack).name);
                 }
                 if (text == null) {
                     text = Text.literal("Empty");

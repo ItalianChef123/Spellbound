@@ -15,8 +15,8 @@ import java.util.List;
 import java.util.Objects;
 
 public class FrostBreath extends Spell {
-    public FrostBreath(int manaCost, String id, Integer powerLevel) {
-        super(manaCost, id, powerLevel);
+    public FrostBreath(int manaCost, String id, String name, Integer powerLevel) {
+        super(manaCost, id, name, powerLevel);
     }
 
     @Override

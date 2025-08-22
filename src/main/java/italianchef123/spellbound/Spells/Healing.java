@@ -4,8 +4,8 @@ import italianchef123.spellbound.Server.ManaManager;
 import net.minecraft.entity.player.PlayerEntity;
 
 public class Healing extends Spell{
-    public Healing(int manaCost, String id, int powerLevel) {
-        super(manaCost, id, powerLevel);
+    public Healing(int manaCost, String id, String name, Integer powerLevel) {
+        super(manaCost, id, name, powerLevel);
     }
 
     @Override

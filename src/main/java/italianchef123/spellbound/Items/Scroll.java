@@ -53,7 +53,7 @@ public class Scroll extends Item {
         Spell spell = getStoredSpell(stack);
 
         if (spell != null) {
-            tooltip.add(Text.translatable("tooltip.spellbound.scroll.contains", spell.id));
+            tooltip.add(Text.translatable("tooltip.spellbound.scroll.contains", spell.name));
         }
 
         super.appendTooltip(stack, world, tooltip, context);

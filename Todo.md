@@ -8,3 +8,4 @@
 - [ ] Add potions to level up max mana
 - [ ] Add uses for vanilla flowers
 - [ ] Add potions to level up mana regen
+- [x] Separate name from id in Spells

@@ -5,10 +5,12 @@ import net.minecraft.entity.player.PlayerEntity;
 public class Spell {
     int manaCost;
     public String id;
+    public String name;
     public Integer powerLevel;
-    public Spell(int manaCost, String id, Integer powerLevel) {
+    public Spell(int manaCost, String id, String name, Integer powerLevel) {
         this.manaCost = manaCost;
         this.id = id;
+        this.name = name;
         this.powerLevel = powerLevel;
     }
 
