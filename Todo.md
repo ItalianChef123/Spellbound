@@ -4,3 +4,7 @@
 - [ ] Add Mana Crystal
 - [ ] Change Mana Potion Recipes
 - [ ] Add Greenhouse
+- [ ] Add natural mana regeneration
+- [ ] Add potions to level up max mana
+- [ ] Add uses for vanilla flowers
+- [ ] Add potions to level up mana regen
