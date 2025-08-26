@@ -1,5 +1,6 @@
-package italianchef123.spellbound.blocks;
+package italianchef123.spellbound.blocks.screenhandlers;
 
+import italianchef123.spellbound.blocks.entity.GreenhouseBlockEntity;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -11,22 +12,22 @@ import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 
-public class MagicWorkbenchScreenHandler extends ScreenHandler {
+public class GreenhouseScreenHandler extends ScreenHandler {
     private final Inventory inventory;
     private final PropertyDelegate propertyDelegate;
-    public final MagicWorkbenchBlockEntity blockEntity;
+    public final GreenhouseBlockEntity blockEntity;
 
-    public MagicWorkbenchScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
+    public GreenhouseScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
         this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()), new ArrayPropertyDelegate(2));
     }
 
-    public MagicWorkbenchScreenHandler(int syncId, PlayerInventory playerInventory, BlockEntity blockEntity, PropertyDelegate arrayPropertyDelegate) {
-        super(ModScreenHandlers.MAGIC_WORKBENCH_SCREEN_HANDLER, syncId);
+    public GreenhouseScreenHandler(int syncId, PlayerInventory playerInventory, BlockEntity blockEntity, PropertyDelegate arrayPropertyDelegate) {
+        super(ModScreenHandlers.GREENHOUSE_SCREEN_HANDLER, syncId);
         checkSize((Inventory) blockEntity, 2);
-        this.inventory = ((Inventory) blockEntity);
+        this.inventory = (Inventory) blockEntity;
         inventory.onOpen(playerInventory.player);
         this.propertyDelegate = arrayPropertyDelegate;
-        this.blockEntity = ((MagicWorkbenchBlockEntity) blockEntity);
+        this.blockEntity = (GreenhouseBlockEntity) blockEntity;
 
         this.addSlot(new Slot(inventory, 0, 80, 11));
         this.addSlot(new Slot(inventory, 1, 80, 59));
@@ -42,7 +43,7 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
         int maxProgress = this.propertyDelegate.get(1);
         int progressArrowSize = 26;
 
-        return maxProgress != 0 && progress != 0 ? progress + progressArrowSize / maxProgress : 0;
+        return maxProgress != 0 && progress !=  0 ? progress + progressArrowSize / maxProgress : 0;
     }
 
     @Override
@@ -66,7 +67,6 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
                 slot.markDirty();
             }
         }
-
         return newStack;
     }
 
@@ -85,7 +85,7 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
 
     private void addPlayerHotbar(PlayerInventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 * i * 18, 142));
         }
     }
 }

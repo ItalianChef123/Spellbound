@@ -34,6 +34,12 @@ public class ModBlocks {
             true
     );
 
+    public static final Block GREENHOUSE = register(
+        new GreenhouseBlock(FabricBlockSettings.create().sounds(BlockSoundGroup.GLASS).luminance(9).hardness(25).requiresTool()),
+        "greenhouse",
+        true
+    );
+
     public static final Block MANA_FLOWER = register(
         new FlowerBlock(ModStatusEffects.manaRegenerationEffect, 10,
             FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "mana_flower", true

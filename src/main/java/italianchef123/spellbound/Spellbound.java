@@ -4,18 +4,20 @@ import italianchef123.spellbound.Items.ItemGroup;
 import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.Potions.ModPotions;
 import italianchef123.spellbound.Potions.ModStatusEffects;
+import italianchef123.spellbound.Server.ManaManager;
 import italianchef123.spellbound.Server.SpellboundTickHandler;
 import italianchef123.spellbound.Server.SyncManaPacket;
 import italianchef123.spellbound.Spells.Spells;
-import italianchef123.spellbound.blocks.ModBlockEntities;
+import italianchef123.spellbound.blocks.entity.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
-import italianchef123.spellbound.blocks.ModScreenHandlers;
+import italianchef123.spellbound.blocks.screenhandlers.ModScreenHandlers;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import italianchef123.spellbound.util.ModCommands;
 import italianchef123.spellbound.util.ModLootTableModifiers;
 import italianchef123.spellbound.world.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -70,6 +72,13 @@ public class Spellbound implements ModInitializer {
         Spells.initialise();
 
         ModLootTableModifiers.modifyLootTables();
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+                if (player.getWorld().getTime() % 5 == 0) {
+                    ManaManager.addMana(player, 1);
+                }
+            }
+        });
 
 		LOGGER.info("Hello Fabric world!");
 	}

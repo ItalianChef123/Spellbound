@@ -1,7 +1,8 @@
-package italianchef123.spellbound.blocks;
+package italianchef123.spellbound.blocks.screen;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import italianchef123.spellbound.Spellbound;
+import italianchef123.spellbound.blocks.screenhandlers.MagicWorkbenchScreenHandler;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.render.GameRenderer;

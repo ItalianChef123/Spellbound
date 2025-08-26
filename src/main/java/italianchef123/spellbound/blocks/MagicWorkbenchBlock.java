@@ -1,5 +1,6 @@
 package italianchef123.spellbound.blocks;
 
+import italianchef123.spellbound.blocks.entity.MagicWorkbenchBlockEntity;
 import net.minecraft.block.BlockEntityProvider;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
