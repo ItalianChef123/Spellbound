@@ -31,6 +31,9 @@
   "block.spellbound.magic_workbench": "Magic Workbench",
   "block.spellbound.mana_flower": "Mana Flower",
 
+  "block.entity.greenhouse": "Greenhouse",
+  "block.entity.magic_workbench": "Magic Workbench",
+
   "category.spellbound": "Spellbound",
 
   "key.spellbound.increment_spell": "Next Spell",
