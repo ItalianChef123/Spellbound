@@ -30,6 +30,10 @@ public class ItemGroup {
             itemGroup.add(ModItems.SCROLL);
             itemGroup.add(ModBlocks.MANA_FLOWER);
             itemGroup.add(ModBlocks.MAGIC_WORKBENCH);
+            itemGroup.add(ModItems.APPRENTICE_WAND_UPGRADE_TEMPLATE);
+            itemGroup.add(ModItems.ARCANE_WAND_UPGRADE_TEMPLATE);
+            itemGroup.add(ModItems.RUNIC_WAND_UPGRADE_TEMPLATE);
+            itemGroup.add(ModItems.DRAGON_WAND_UPGRADE_TEMPLATE);
         });
     }
 }

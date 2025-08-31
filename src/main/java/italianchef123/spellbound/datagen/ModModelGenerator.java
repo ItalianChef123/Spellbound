@@ -20,5 +20,9 @@ public class ModModelGenerator extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerator itemModelGenerator) {
         itemModelGenerator.register(ModItems.SCROLL, Models.GENERATED);
+        itemModelGenerator.register(ModItems.APPRENTICE_WAND_UPGRADE_TEMPLATE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.ARCANE_WAND_UPGRADE_TEMPLATE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.RUNIC_WAND_UPGRADE_TEMPLATE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.DRAGON_WAND_UPGRADE_TEMPLATE, Models.GENERATED);
     }
 }

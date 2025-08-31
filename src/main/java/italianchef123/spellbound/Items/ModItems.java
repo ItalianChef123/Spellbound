@@ -16,6 +16,11 @@ public class ModItems {
 
     public static Scroll SCROLL = (Scroll) registerItem("scroll", new Scroll(new Item.Settings().rarity(Rarity.COMMON).maxCount(64)));
 
+    public static Item APPRENTICE_WAND_UPGRADE_TEMPLATE = registerItem("apprentice_wand_upgrade_template", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(64)));
+    public static Item ARCANE_WAND_UPGRADE_TEMPLATE = registerItem("arcane_wand_upgrade_template", new Item(new Item.Settings().rarity(Rarity.RARE).maxCount(64)));
+    public static Item RUNIC_WAND_UPGRADE_TEMPLATE = registerItem("runic_wand_upgrade_template", new Item(new Item.Settings().rarity(Rarity.RARE).maxCount(64)));
+    public static Item DRAGON_WAND_UPGRADE_TEMPLATE = registerItem("dragon_wand_upgrade_template", new Item(new Item.Settings().rarity(Rarity.EPIC).maxCount(64)));
+
     public static void initialise() {
     }
 

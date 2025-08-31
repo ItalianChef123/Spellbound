@@ -28,6 +28,11 @@
 
   "item.spellbound.scroll": "Scroll",
 
+  "item.spellbound.apprentice_wand_upgrade_template": "Apprentice Wand Upgrade Template",
+  "item.spellbound.arcane_wand_upgrade_template": "Arcane Wand Upgrade Template",
+  "item.spellbound.runic_wand_upgrade_template": "Runic Wand Upgrade Template",
+  "item.spellbound.Dragon_wand_upgrade_template": "Dragon Wand Upgrade Template",
+
   "block.spellbound.magic_workbench": "Magic Workbench",
   "block.spellbound.mana_flower": "Mana Flower",
 
