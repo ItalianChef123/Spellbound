@@ -8,6 +8,6 @@ import net.minecraft.world.gen.GenerationStep;
 
 public class ModGenerateFlowers {
     public static void generateFlowers(){
-        BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.DARK_FOREST), GenerationStep.Feature.VEGETAL_DECORATION, ModPlacedFeatures.MANA_FLOWER_PLACED);
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.DESERT), GenerationStep.Feature.VEGETAL_DECORATION, ModPlacedFeatures.DESERT_ROSE_PLACED);
     }
 }

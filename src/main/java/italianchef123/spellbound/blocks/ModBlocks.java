@@ -40,11 +40,12 @@ public class ModBlocks {
         true
     );
 
-    public static final Block MANA_FLOWER = register(
+    public static final Block DESERT_ROSE = register(
         new FlowerBlock(ModStatusEffects.manaRegenerationEffect, 10,
-            FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "mana_flower", true
+            FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "desert_rose", true
     );
 
-    public static final Block POTTED_MANA_FLOWER = register(new FlowerPotBlock(MANA_FLOWER, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
-        "potted_mana_flower", false);
+    public static final Block POTTED_DESERT_ROSE = register(new FlowerPotBlock(DESERT_ROSE, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
+        "potted_desert_rose", false);
+
 }

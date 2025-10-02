@@ -26,7 +26,7 @@ public class ModPotions {
     }
 
     public static void registerPotionRecipes() {
-        BrewingRecipeRegistry.registerPotionRecipe(Potions.AWKWARD, ModBlocks.MANA_FLOWER.asItem(), ModPotions.INSTANT_MANA);
+        BrewingRecipeRegistry.registerPotionRecipe(Potions.AWKWARD, ModBlocks.DESERT_ROSE.asItem(), ModPotions.INSTANT_MANA);
         BrewingRecipeRegistry.registerPotionRecipe(ModPotions.INSTANT_MANA, Items.REDSTONE, ModPotions.MANA_REGENERATION);
         BrewingRecipeRegistry.registerPotionRecipe(ModPotions.INSTANT_MANA, Items.GLOWSTONE_DUST, ModPotions.STRONG_INSTANT_MANA);
         BrewingRecipeRegistry.registerPotionRecipe(ModPotions.MANA_REGENERATION, Items.GLOWSTONE_DUST, ModPotions.STRONG_MANA_REGENERATION);

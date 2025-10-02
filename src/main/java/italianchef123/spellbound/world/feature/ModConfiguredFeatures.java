@@ -11,11 +11,11 @@ import net.minecraft.world.gen.feature.*;
 import net.minecraft.world.gen.stateprovider.BlockStateProvider;
 
 public class ModConfiguredFeatures {
-    public static final RegistryKey<ConfiguredFeature<?, ?>> MANA_FLOWER = registerKey("mana_flower");
+    public static final RegistryKey<ConfiguredFeature<?, ?>> DESERT_ROSE = registerKey("desert_rose");
 
     public static void bootstrap(Registerable<ConfiguredFeature<?, ?>> context) {
-        register(context, MANA_FLOWER, Feature.FLOWER, new RandomPatchFeatureConfig(
-            128, 20, 5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.MANA_FLOWER)))
+        register(context, DESERT_ROSE, Feature.FLOWER, new RandomPatchFeatureConfig(
+            128, 20, 5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.DESERT_ROSE)))
         ));
     }
         private static RandomPatchFeatureConfig createRandomPatchFeatureConfig(Block block, int tries) {

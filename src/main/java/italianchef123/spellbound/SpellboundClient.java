@@ -51,7 +51,7 @@ public class SpellboundClient implements ClientModInitializer {
             }
         });
 
-        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MANA_FLOWER, RenderLayer.getCutout());
-        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.POTTED_MANA_FLOWER, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.DESERT_ROSE, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.POTTED_DESERT_ROSE, RenderLayer.getCutout());
     }
 }

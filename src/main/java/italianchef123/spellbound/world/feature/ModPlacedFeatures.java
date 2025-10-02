@@ -19,13 +19,13 @@ import net.minecraft.world.gen.placementmodifier.SquarePlacementModifier;
 import java.util.List;
 
 public class ModPlacedFeatures {
-    public static final RegistryKey<PlacedFeature> MANA_FLOWER_PLACED = registerKey("mana_flower_placed");
+    public static final RegistryKey<PlacedFeature> DESERT_ROSE_PLACED = registerKey("desert_rose_placed");
 
     public static void bootstrap(Registerable<PlacedFeature> context) {
         var configuredFeatureRegistryEntryLookup = context.getRegistryLookup(RegistryKeys.CONFIGURED_FEATURE);
 
-        register(context, MANA_FLOWER_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.MANA_FLOWER),
-            VegetationPlacedFeatures.treeModifiersWithWouldSurvive(RarityFilterPlacementModifier.of(4), ModBlocks.MANA_FLOWER));
+        register(context, DESERT_ROSE_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.DESERT_ROSE),
+            VegetationPlacedFeatures.treeModifiersWithWouldSurvive(RarityFilterPlacementModifier.of(4), ModBlocks.DESERT_ROSE));
     }
 
     public static List<PlacementModifier> makePatchPlacements(PlacementModifier countOrRarity) {

@@ -31,11 +31,11 @@
   "item.spellbound.apprentice_wand_upgrade_template": "Apprentice Wand Upgrade Template",
   "item.spellbound.arcane_wand_upgrade_template": "Arcane Wand Upgrade Template",
   "item.spellbound.runic_wand_upgrade_template": "Runic Wand Upgrade Template",
-  "item.spellbound.Dragon_wand_upgrade_template": "Dragon Wand Upgrade Template",
+  "item.spellbound.dragon_wand_upgrade_template": "Dragon Wand Upgrade Template",
 
   "block.spellbound.magic_workbench": "Magic Workbench",
   "block.spellbound.greenhouse": "Greenhouse",
-  "block.spellbound.mana_flower": "Mana Flower",
+  "block.spellbound.desert_rose": "Desert Rose",
 
   "block.entity.greenhouse": "Greenhouse",
   "block.entity.magic_workbench": "Magic Workbench",
