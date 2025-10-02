@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_mana_flower": {
+    "has_desert_rose": {
       "conditions": {
         "items": [
           {
             "items": [
-              "spellbound:mana_flower"
+              "spellbound:desert_rose"
             ]
           }
         ]
@@ -22,7 +22,7 @@
   },
   "requirements": [
     [
-      "has_mana_flower",
+      "has_desert_rose",
       "has_the_recipe"
     ]
   ],

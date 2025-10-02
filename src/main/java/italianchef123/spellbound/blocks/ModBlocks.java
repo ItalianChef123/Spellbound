@@ -1,11 +1,10 @@
 package italianchef123.spellbound.blocks;
 
-import italianchef123.spellbound.Potions.ModStatusEffects;
 import italianchef123.spellbound.Spellbound;
+import italianchef123.spellbound.blocks.flower.DesertRose;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
-import net.minecraft.block.FlowerBlock;
 import net.minecraft.block.FlowerPotBlock;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -41,8 +40,7 @@ public class ModBlocks {
     );
 
     public static final Block DESERT_ROSE = register(
-        new FlowerBlock(ModStatusEffects.manaRegenerationEffect, 10,
-            FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "desert_rose", true
+        new DesertRose(FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "desert_rose", true
     );
 
     public static final Block POTTED_DESERT_ROSE = register(new FlowerPotBlock(DESERT_ROSE, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),

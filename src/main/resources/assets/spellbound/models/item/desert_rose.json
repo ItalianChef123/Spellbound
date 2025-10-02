@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "spellbound:block/mana_flower"
+    "layer0": "spellbound:block/desert_rose"
   }
 }

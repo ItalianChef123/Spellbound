@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "spellbound:block/mana_flower"
+    "cross": "spellbound:block/desert_rose"
   }
 }

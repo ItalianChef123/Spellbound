@@ -1,5 +1,5 @@
 {
-  "feature": "spellbound:mana_flower",
+  "feature": "spellbound:desert_rose",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
@@ -24,7 +24,7 @@
       "predicate": {
         "type": "minecraft:would_survive",
         "state": {
-          "Name": "spellbound:mana_flower"
+          "Name": "spellbound:desert_rose"
         }
       }
     }
