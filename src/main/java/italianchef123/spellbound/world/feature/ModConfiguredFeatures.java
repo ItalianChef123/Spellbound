@@ -15,7 +15,7 @@ public class ModConfiguredFeatures {
 
     public static void bootstrap(Registerable<ConfiguredFeature<?, ?>> context) {
         register(context, DESERT_ROSE, Feature.FLOWER, new RandomPatchFeatureConfig(
-            128, 20, 5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.DESERT_ROSE)))
+            4, 20, 5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.DESERT_ROSE)))
         ));
     }
         private static RandomPatchFeatureConfig createRandomPatchFeatureConfig(Block block, int tries) {
