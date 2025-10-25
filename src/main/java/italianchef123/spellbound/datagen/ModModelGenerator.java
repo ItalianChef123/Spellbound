@@ -1,6 +1,7 @@
 package italianchef123.spellbound.datagen;
 
 import italianchef123.spellbound.Items.ModItems;
+import italianchef123.spellbound.blocks.ModBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.client.BlockStateModelGenerator;
@@ -14,7 +15,7 @@ public class ModModelGenerator extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
-
+        blockStateModelGenerator.registerTintableCross(ModBlocks.DESERT_ROSE, BlockStateModelGenerator.TintType.NOT_TINTED);
     }
 
     @Override
