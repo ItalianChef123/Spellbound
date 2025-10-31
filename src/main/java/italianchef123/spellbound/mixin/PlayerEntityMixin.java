@@ -1,0 +1,38 @@
+package italianchef123.spellbound.mixin;
+
+import italianchef123.spellbound.util.IEntityDataSaver;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.nbt.NbtCompound;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(PlayerEntity.class)
+public class PlayerEntityMixin implements IEntityDataSaver {
+    @Unique
+    private NbtCompound spellboundPersistentData = new NbtCompound();
+
+    @Override
+    public NbtCompound getPersistentData() {
+        if (this.spellboundPersistentData == null) {
+            this.spellboundPersistentData = new NbtCompound();
+        }
+        return spellboundPersistentData;
+    }
+
+    @Inject(method = "writeCustomDataToNbt", at = @At("TAIL"))
+    private void writeCustomDataToNbt(NbtCompound nbt, CallbackInfo ci) {
+        if (spellboundPersistentData != null) {
+            nbt.put("teleportLocations", spellboundPersistentData);
+        }
+    }
+
+    @Inject(method = "readCustomDataFromNbt", at = @At("TAIL"))
+    private void readCustomDataFromNbt(NbtCompound nbt, CallbackInfo ci) {
+        if (nbt.contains("teleportLocations")) {
+            spellboundPersistentData = nbt.getCompound("teleportLocations");
+        }
+    }
+}

@@ -2,7 +2,7 @@ package italianchef123.spellbound.blocks.entity;
 
 import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.blocks.ImplementedInventory;
-import italianchef123.spellbound.blocks.screenhandlers.MagicWorkbenchScreenHandler;
+import italianchef123.spellbound.screen.screenhandlers.MagicWorkbenchScreenHandler;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;

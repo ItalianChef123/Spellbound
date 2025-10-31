@@ -9,5 +9,6 @@ public class Spells {
         SpellRegistry.register(new FrostBreath(1, "frost_breath", "Frost Breath", 2));
         SpellRegistry.register(new Telekinesis(30, "telekinesis", "Telekinesis", 3));
         SpellRegistry.register(new FireBreath(1, "fire_breath", "Fire Breath", 1));
+        SpellRegistry.register(new Teleport(1, "teleport", "Teleport", 1));
     }
 }

@@ -7,10 +7,12 @@ import italianchef123.spellbound.Potions.ModStatusEffects;
 import italianchef123.spellbound.Server.ManaManager;
 import italianchef123.spellbound.Server.SpellboundTickHandler;
 import italianchef123.spellbound.Server.SyncManaPacket;
+import italianchef123.spellbound.Server.TeleportRequestPacket;
 import italianchef123.spellbound.Spells.Spells;
+import italianchef123.spellbound.Spells.TeleportManager;
 import italianchef123.spellbound.blocks.entity.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
-import italianchef123.spellbound.blocks.screenhandlers.ModScreenHandlers;
+import italianchef123.spellbound.screen.screenhandlers.ModScreenHandlers;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import italianchef123.spellbound.util.ModCommands;
 import italianchef123.spellbound.util.ModLootTableModifiers;
@@ -79,6 +81,9 @@ public class Spellbound implements ModInitializer {
                 }
             }
         });
+
+        TeleportRequestPacket.register();
+        TeleportManager.init();
 
 		LOGGER.info("Hello Fabric world!");
 	}

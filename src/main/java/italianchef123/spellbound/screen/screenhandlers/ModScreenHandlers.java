@@ -1,4 +1,4 @@
-package italianchef123.spellbound.blocks.screenhandlers;
+package italianchef123.spellbound.screen.screenhandlers;
 
 import italianchef123.spellbound.Spellbound;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;

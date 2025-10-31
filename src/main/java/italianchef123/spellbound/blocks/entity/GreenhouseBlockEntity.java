@@ -1,7 +1,7 @@
 package italianchef123.spellbound.blocks.entity;
 
 import italianchef123.spellbound.blocks.ImplementedInventory;
-import italianchef123.spellbound.blocks.screenhandlers.GreenhouseScreenHandler;
+import italianchef123.spellbound.screen.screenhandlers.GreenhouseScreenHandler;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;

@@ -5,7 +5,8 @@
 	"mixins": [
 		"ExampleMixin",
 		"ManaComponentMixin",
-		"HudRendererMixin"
+		"HudRendererMixin",
+        "PlayerEntityMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

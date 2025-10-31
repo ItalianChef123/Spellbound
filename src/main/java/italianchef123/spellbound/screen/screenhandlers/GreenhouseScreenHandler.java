@@ -1,4 +1,4 @@
-package italianchef123.spellbound.blocks.screenhandlers;
+package italianchef123.spellbound.screen.screenhandlers;
 
 import italianchef123.spellbound.blocks.entity.GreenhouseBlockEntity;
 import net.minecraft.block.entity.BlockEntity;
