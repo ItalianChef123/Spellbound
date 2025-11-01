@@ -18,7 +18,7 @@ public class Fireball extends Spell{
             fireball.setPos(spawnPos.x, spawnPos.y, spawnPos.z);
             fireball.setVelocity(player, player.getPitch(), player.getYaw(), 0.0F, 1.5F, 1.0F);
             player.getWorld().spawnEntity(fireball);
-            ManaManager.addMana(player, -manaCost);
+            if (!player.isCreative()) ManaManager.addMana(player, -manaCost);
         }
     }
 }

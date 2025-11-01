@@ -35,7 +35,7 @@ public class Telekinesis extends Spell {
                     SpellboundTickHandler.telekinesisBlocks.put(throwableBlock, new SpellboundTickHandler.TelekinesisEntry(7, launchDirection));
 
                     ManaManager.addMana(player, -(hardness * 5));
-                    ManaManager.addMana(player, -manaCost);
+                    if (!player.isCreative()) ManaManager.addMana(player, -manaCost);
                 }
             }
         }

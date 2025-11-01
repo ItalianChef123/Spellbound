@@ -29,7 +29,7 @@ public class FireBreath extends Spell {
             if (!player.getWorld().isClient) {
                 Box box = new Box(player.getPos(), player.getPos()).expand(5);
                 List<Entity> entitiesNearby = player.getWorld().getOtherEntities(null, box, entity -> entity != null && entity.isAlive());
-                ManaManager.addMana(player, -manaCost);
+                if (!player.isCreative()) ManaManager.addMana(player, -manaCost);
 
                 for (Entity entity : entitiesNearby) {
                     Vec3d targetPos = entity.getPos();

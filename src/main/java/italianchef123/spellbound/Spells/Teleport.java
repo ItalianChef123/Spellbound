@@ -1,5 +1,6 @@
 package italianchef123.spellbound.Spells;
 
+import italianchef123.spellbound.Server.ManaManager;
 import italianchef123.spellbound.screen.TeleportScreen;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
@@ -14,6 +15,7 @@ public class Teleport extends Spell{
 
     @Override
     public void cast(PlayerEntity player) {
+        if (!player.isCreative()) ManaManager.addMana(player, -manaCost);
         if (player.isSneaking()) {
             addTeleportLocation(player);
             System.out.println("adding location initial");

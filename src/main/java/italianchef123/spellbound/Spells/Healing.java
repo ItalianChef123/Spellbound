@@ -12,7 +12,7 @@ public class Healing extends Spell{
     public void cast(PlayerEntity player) {
         if (manaCost <= ManaManager.getMana(player)) {
             player.setHealth(player.getHealth() + 5);
-            ManaManager.addMana(player, -manaCost);
+            if (!player.isCreative()) ManaManager.addMana(player, -manaCost);
         }
     }
 }

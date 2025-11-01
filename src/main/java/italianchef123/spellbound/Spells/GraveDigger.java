@@ -1,5 +1,6 @@
 package italianchef123.spellbound.Spells;
 
+import italianchef123.spellbound.Server.ManaManager;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
@@ -33,6 +34,7 @@ public class GraveDigger extends Spell {
             Vec3d pos = hitResult.getEntity().getPos();
             hitResult.getEntity().teleport(pos.x, pos.y - 3, pos.z);
             player.getWorld().setBlockState(hitResult.getEntity().getBlockPos().add(0, 3, 0), Blocks.COARSE_DIRT.getDefaultState());
+            if (!player.isCreative()) ManaManager.addMana(player, -manaCost);
         }
     }
 }

@@ -40,8 +40,8 @@ public class TeleportManager {
 
     public static void scheduleTeleport(ServerPlayerEntity player, Vec3d location) {
         TeleportData data = activeTeleports.computeIfAbsent(player, p -> new TeleportData(location));
-        data.location = location;       // update teleport location
-        data.ticksRemaining = 100;      // reset countdown
+        data.location = location;
+        data.ticksRemaining = 100;
     }
 
     private static class TeleportData {

@@ -21,7 +21,6 @@ public class TeleportScreen extends Screen {
     private TexturedButtonWidget next;
     private TexturedButtonWidget previous;
     private static final int AREA_TOP = 40;
-    private static final int AREA_BOTTOM_MARGIN = 40;
     private int page = 1;
     private int numOfPages;
     private static final Identifier ARROW_TEXTURE = new Identifier(Spellbound.MOD_ID, "textures/gui/arrow.png");
@@ -46,7 +45,6 @@ public class TeleportScreen extends Screen {
         }
 
         for (int i = 0; i < locations.size(); i++) {
-            int finalI = i;
             Vec3d pos = locations.get(i);
 
             ButtonWidget button = ButtonWidget.builder(Text.literal("Location " + (i + 1) + ": " + (int) pos.x + ", " + (int) pos.y + ", " + (int) pos.z),

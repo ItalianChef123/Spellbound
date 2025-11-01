@@ -14,7 +14,7 @@ public class SwiftStep extends Spell{
     public void cast(PlayerEntity player) {
         if (manaCost <= ManaManager.getMana(player)) {
             player.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 600, 2));
-            ManaManager.addMana(player, -manaCost);
+            if (!player.isCreative()) ManaManager.addMana(player, -manaCost);
         }
     }
 }
