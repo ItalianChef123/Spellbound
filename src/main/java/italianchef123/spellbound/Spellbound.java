@@ -4,10 +4,7 @@ import italianchef123.spellbound.Items.ItemGroup;
 import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.Potions.ModPotions;
 import italianchef123.spellbound.Potions.ModStatusEffects;
-import italianchef123.spellbound.Server.ManaManager;
-import italianchef123.spellbound.Server.SpellboundTickHandler;
-import italianchef123.spellbound.Server.SyncManaPacket;
-import italianchef123.spellbound.Server.TeleportRequestPacket;
+import italianchef123.spellbound.Server.*;
 import italianchef123.spellbound.Spells.Spells;
 import italianchef123.spellbound.Spells.TeleportManager;
 import italianchef123.spellbound.blocks.entity.ModBlockEntities;
@@ -22,6 +19,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.server.network.ServerPlayerEntity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,7 +51,7 @@ public class Spellbound implements ModInitializer {
 
 		ModBlocks.initialize();
 
-		ServerPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (server, player, handler, buf, responseSender) -> SyncManaPacket.receive(null, buf, responseSender));
+		ServerPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (server, player, handler, buf, responseSender) -> SyncManaPacket.receive(MinecraftClient.getInstance(), buf, responseSender));
 
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			ServerPlayerEntity player = handler.getPlayer();
@@ -84,6 +82,10 @@ public class Spellbound implements ModInitializer {
 
         TeleportRequestPacket.register();
         TeleportManager.init();
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayerEntity player = handler.getPlayer();
+            TeleportDataSyncS2CPacket.send(player);
+        });
 
 		LOGGER.info("Hello Fabric world!");
 	}
