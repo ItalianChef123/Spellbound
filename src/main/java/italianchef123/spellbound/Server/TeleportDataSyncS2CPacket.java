@@ -3,6 +3,7 @@ package italianchef123.spellbound.Server;
 import italianchef123.spellbound.util.IEntityDataSaver;
 import italianchef123.spellbound.util.PlayerTeleportData;
 import io.netty.buffer.Unpooled;
+import italianchef123.spellbound.util.Waypoint;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.client.MinecraftClient;
@@ -19,35 +20,38 @@ public class TeleportDataSyncS2CPacket {
 
     public static void send(ServerPlayerEntity player) {
         if (player instanceof IEntityDataSaver saver) {
-            List<Vec3d> locations = PlayerTeleportData.getTeleportLocations(saver);
             PacketByteBuf buf = new PacketByteBuf(Unpooled.buffer());
+            List<Waypoint> locations = PlayerTeleportData.getTeleportLocations(saver);
             buf.writeInt(locations.size());
-            for (Vec3d pos : locations) {
-                buf.writeDouble(pos.x);
-                buf.writeDouble(pos.y);
-                buf.writeDouble(pos.z);
+            for (Waypoint waypoint : locations) {
+                buf.writeDouble(waypoint.pos().x);
+                buf.writeDouble(waypoint.pos().y);
+                buf.writeDouble(waypoint.pos().z);
+                buf.writeString(waypoint.name());
             }
+
             ServerPlayNetworking.send(player, ID, buf);
         }
     }
 
+
     public static void receive(MinecraftClient client, PacketByteBuf buf, PacketSender responseSender) {
         int size = buf.readInt();
-        List<Vec3d> locations = new ArrayList<>();
+        List<Waypoint> locations = new ArrayList<>();
         for (int i = 0; i < size; i++) {
             double x = buf.readDouble();
             double y = buf.readDouble();
             double z = buf.readDouble();
-            locations.add(new Vec3d(x, y, z));
+            String name = buf.readString(32767);
+            locations.add(new Waypoint(name, new Vec3d(x, y, z)));
         }
 
         client.execute(() -> {
             if (client.player instanceof IEntityDataSaver saver) {
                 PlayerTeleportData.clearTeleportLocations(saver);
-                for (Vec3d loc : locations) {
-                    PlayerTeleportData.addTeleportLocation(saver, loc);
+                for (Waypoint waypoint : locations) {
+                    PlayerTeleportData.addTeleportLocation(saver, waypoint.pos(), waypoint.name());
                 }
-                System.out.println("Synced teleport locations: " + locations);
             }
         });
     }

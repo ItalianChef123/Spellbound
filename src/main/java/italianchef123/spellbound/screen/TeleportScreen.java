@@ -4,6 +4,7 @@ import italianchef123.spellbound.Server.TeleportRequestPacket;
 import italianchef123.spellbound.Spellbound;
 import italianchef123.spellbound.util.IEntityDataSaver;
 import italianchef123.spellbound.util.PlayerTeleportData;
+import italianchef123.spellbound.util.Waypoint;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -37,21 +38,23 @@ public class TeleportScreen extends Screen {
         super.init();
         buttons.clear();
 
-        List<Vec3d> locations;
-        if (player instanceof IEntityDataSaver serverPlayer) {
-            locations = PlayerTeleportData.getTeleportLocations(serverPlayer);
+        List<Waypoint> locations;
+        if (player instanceof IEntityDataSaver saver) {
+            locations = PlayerTeleportData.getTeleportLocations(saver); // Now returns Waypoint
         } else {
             locations = new ArrayList<>();
         }
 
-        for (int i = 0; i < locations.size(); i++) {
-            Vec3d pos = locations.get(i);
+        for (Waypoint waypoint : locations) {
+            Vec3d pos = waypoint.pos();
 
-            ButtonWidget button = ButtonWidget.builder(Text.literal("Location " + (i + 1) + ": " + (int) pos.x + ", " + (int) pos.y + ", " + (int) pos.z),
+            ButtonWidget button = ButtonWidget.builder(
+                Text.literal(waypoint.name() + " (" + (int) pos.x + ", " + (int) pos.y + ", " + (int) pos.z + ")"),
                 b -> {
-                    System.out.println("Teleporting to " + pos);
+                    System.out.println("Teleporting to " + waypoint.name() + " at " + pos);
                     TeleportRequestPacket.sendToServer(pos);
-            }).dimensions(this.width / 2 - 75, this.height + 30, 150, 20).build();
+                }
+            ).dimensions(this.width / 2 - 75, this.height + 30, 150, 20).build();
 
             buttons.add(button);
         }

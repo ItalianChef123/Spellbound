@@ -12,6 +12,7 @@ import java.util.WeakHashMap;
 
 public class TeleportManager {
     private static final Map<ServerPlayerEntity, TeleportData> activeTeleports = new WeakHashMap<>();
+    private static String waypointName;
 
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -31,15 +32,16 @@ public class TeleportManager {
                 data.ticksRemaining--;
 
                 if (data.ticksRemaining == 0) {
-                    PlayerTeleportData.addTeleportLocation((IEntityDataSaver) player, data.location);
+                    PlayerTeleportData.addTeleportLocation((IEntityDataSaver) player, data.location, waypointName);
                     TeleportDataSyncS2CPacket.send(player);
                 }
             }
         });
     }
 
-    public static void scheduleTeleport(ServerPlayerEntity player, Vec3d location) {
+    public static void scheduleTeleport(ServerPlayerEntity player, Vec3d location, String name) {
         TeleportData data = activeTeleports.computeIfAbsent(player, p -> new TeleportData(location));
+        waypointName = name;
         data.location = location;
         data.ticksRemaining = 100;
     }

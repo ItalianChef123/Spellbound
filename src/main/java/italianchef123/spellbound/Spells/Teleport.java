@@ -2,6 +2,7 @@ package italianchef123.spellbound.Spells;
 
 import italianchef123.spellbound.Server.ManaManager;
 import italianchef123.spellbound.screen.TeleportScreen;
+import italianchef123.spellbound.screen.WaypointNamingScreen;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -26,7 +27,7 @@ public class Teleport extends Spell{
 
     private void addTeleportLocation(PlayerEntity player) {
         if (!(player instanceof ServerPlayerEntity serverPlayer)) return;
-        TeleportManager.scheduleTeleport(serverPlayer, player.getPos());
+        MinecraftClient.getInstance().execute(() -> MinecraftClient.getInstance().setScreen(new WaypointNamingScreen(player, name -> TeleportManager.scheduleTeleport(serverPlayer, player.getPos(), name))));
     }
 
     private void openTeleportScreen(PlayerEntity player) {
