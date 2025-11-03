@@ -4,6 +4,7 @@ import italianchef123.spellbound.Server.TeleportDataSyncS2CPacket;
 import italianchef123.spellbound.util.IEntityDataSaver;
 import italianchef123.spellbound.util.PlayerTeleportData;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
@@ -12,47 +13,58 @@ import java.util.WeakHashMap;
 
 public class TeleportManager {
     private static final Map<ServerPlayerEntity, TeleportData> activeTeleports = new WeakHashMap<>();
-    private static String waypointName;
 
     public static void init() {
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            for (Map.Entry<ServerPlayerEntity, TeleportData> entry : activeTeleports.entrySet()) {
-                ServerPlayerEntity player = entry.getKey();
-                TeleportData data = entry.getValue();
+        ServerTickEvents.END_SERVER_TICK.register(server -> activeTeleports.entrySet().removeIf(entry -> {
+            ServerPlayerEntity player = entry.getKey();
+            TeleportData data = entry.getValue();
 
-                if (data.ticksRemaining <= 0) {
-                    continue;
-                }
-
-                if (!player.getPos().equals(data.location)) {
-                    data.ticksRemaining = 0;
-                    continue;
-                }
-
-                data.ticksRemaining--;
-
-                if (data.ticksRemaining == 0) {
-                    PlayerTeleportData.addTeleportLocation((IEntityDataSaver) player, data.location, waypointName);
-                    TeleportDataSyncS2CPacket.send(player);
-                }
+            Identifier currentDim = player.getWorld().getRegistryKey().getValue();
+            if (!currentDim.equals(data.dimension)) {
+                return true;
             }
-        });
+
+            // Cancel if player moved
+            if (!player.getPos().equals(data.location)) {
+                return true;
+            }
+
+            // Countdown
+            data.ticksRemaining--;
+
+            if (data.ticksRemaining <= 0) {
+                PlayerTeleportData.addTeleportLocation(
+                    (IEntityDataSaver) player,
+                    data.location,
+                    data.name,
+                    player.getWorld()
+                );
+
+                TeleportDataSyncS2CPacket.send(player);
+
+                return true;
+            }
+
+            return false;
+        }));
     }
 
     public static void scheduleTeleport(ServerPlayerEntity player, Vec3d location, String name) {
-        TeleportData data = activeTeleports.computeIfAbsent(player, p -> new TeleportData(location));
-        waypointName = name;
-        data.location = location;
-        data.ticksRemaining = 100;
+        Identifier dimension = player.getWorld().getRegistryKey().getValue();
+        TeleportData data = new TeleportData(location, name, dimension);
+        activeTeleports.put(player, data);
     }
 
     private static class TeleportData {
-        Vec3d location;
-        int ticksRemaining;
+        final Vec3d location;
+        final String name;
+        final Identifier dimension;
+        int ticksRemaining = 100;
 
-        TeleportData(Vec3d location) {
+        TeleportData(Vec3d location, String name, Identifier dimension) {
             this.location = location;
-            this.ticksRemaining = 100;
+            this.name = name;
+            this.dimension = dimension;
         }
     }
 }

@@ -11,11 +11,14 @@ import italianchef123.spellbound.blocks.entity.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
 import italianchef123.spellbound.screen.screenhandlers.ModScreenHandlers;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
+import italianchef123.spellbound.util.IEntityDataSaver;
 import italianchef123.spellbound.util.ModCommands;
 import italianchef123.spellbound.util.ModLootTableModifiers;
+import italianchef123.spellbound.util.PlayerTeleportData;
 import italianchef123.spellbound.world.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -86,7 +89,18 @@ public class Spellbound implements ModInitializer {
             ServerPlayerEntity player = handler.getPlayer();
             TeleportDataSyncS2CPacket.send(player);
         });
+        ServerPlayNetworking.registerGlobalReceiver(TeleportDeleteC2SPacket.ID, (server, player, handler, buf, responseSender) -> {
+            String name = buf.readString();
+            server.execute(() -> {
+                if (player instanceof IEntityDataSaver saver) {
+                    PlayerTeleportData.removeTeleportLocation(saver, name, player);
+                }
+            });
+        });
+        ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player, origin, destination) -> {
+            TeleportDataSyncS2CPacket.send(player);
+        });
 
-		LOGGER.info("Hello Fabric world!");
+        LOGGER.info("Hello Fabric world!");
 	}
 }

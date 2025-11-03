@@ -22,17 +22,22 @@ public class PlayerEntityMixin implements IEntityDataSaver {
         return spellboundPersistentData;
     }
 
+    @Override
+    public void setPersistentData(NbtCompound nbt) {
+        this.spellboundPersistentData = nbt;
+    }
+
     @Inject(method = "writeCustomDataToNbt", at = @At("TAIL"))
     private void writeCustomDataToNbt(NbtCompound nbt, CallbackInfo ci) {
         if (spellboundPersistentData != null) {
-            nbt.put("teleportLocations", spellboundPersistentData);
+            nbt.put("teleport_locations", spellboundPersistentData);
         }
     }
 
     @Inject(method = "readCustomDataFromNbt", at = @At("TAIL"))
     private void readCustomDataFromNbt(NbtCompound nbt, CallbackInfo ci) {
-        if (nbt.contains("teleportLocations")) {
-            spellboundPersistentData = nbt.getCompound("teleportLocations");
+        if (nbt.contains("teleport_locations")) {
+            spellboundPersistentData = nbt.getCompound("teleport_locations");
         }
     }
 }

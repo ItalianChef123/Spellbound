@@ -1,5 +1,6 @@
 package italianchef123.spellbound.Server;
 
+import italianchef123.spellbound.screen.TeleportScreen;
 import italianchef123.spellbound.util.IEntityDataSaver;
 import italianchef123.spellbound.util.PlayerTeleportData;
 import io.netty.buffer.Unpooled;
@@ -21,7 +22,12 @@ public class TeleportDataSyncS2CPacket {
     public static void send(ServerPlayerEntity player) {
         if (player instanceof IEntityDataSaver saver) {
             PacketByteBuf buf = new PacketByteBuf(Unpooled.buffer());
-            List<Waypoint> locations = PlayerTeleportData.getTeleportLocations(saver);
+
+            Identifier dimId = player.getWorld().getRegistryKey().getValue();
+            List<Waypoint> locations = PlayerTeleportData.getTeleportLocations(saver, player.getWorld());
+
+            buf.writeIdentifier(dimId);
+
             buf.writeInt(locations.size());
             for (Waypoint waypoint : locations) {
                 buf.writeDouble(waypoint.pos().x);
@@ -36,8 +42,11 @@ public class TeleportDataSyncS2CPacket {
 
 
     public static void receive(MinecraftClient client, PacketByteBuf buf, PacketSender responseSender) {
+        Identifier dimId = buf.readIdentifier();
+
         int size = buf.readInt();
         List<Waypoint> locations = new ArrayList<>();
+
         for (int i = 0; i < size; i++) {
             double x = buf.readDouble();
             double y = buf.readDouble();
@@ -48,11 +57,17 @@ public class TeleportDataSyncS2CPacket {
 
         client.execute(() -> {
             if (client.player instanceof IEntityDataSaver saver) {
-                PlayerTeleportData.clearTeleportLocations(saver);
+                PlayerTeleportData.clearTeleportLocations(saver, client.player.getWorld());
                 for (Waypoint waypoint : locations) {
-                    PlayerTeleportData.addTeleportLocation(saver, waypoint.pos(), waypoint.name());
+                    PlayerTeleportData.addTeleportLocation(saver, waypoint.pos(), waypoint.name(), client.player.getWorld());
                 }
             }
+
+            if (client.currentScreen instanceof TeleportScreen screen) {
+                screen.init();
+            }
+
+            System.out.println("[Client] Synced " + locations.size() + " teleports for " + dimId);
         });
     }
 }
