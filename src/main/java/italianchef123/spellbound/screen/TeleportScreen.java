@@ -28,7 +28,10 @@ public class TeleportScreen extends Screen {
     private int numOfPages;
     private static final Identifier ARROW_TEXTURE = new Identifier(Spellbound.MOD_ID, "textures/gui/arrow.png");
     private static final Identifier REVERSED_ARROW_TEXTURE = new Identifier(Spellbound.MOD_ID, "textures/gui/arrow_reversed.png");
+    private static final Identifier HOVERED_ARROW_TEXTURE = new Identifier(Spellbound.MOD_ID, "textures/gui/hovered_arrow.png");
+    private static final Identifier HOVERED_REVERSED_ARROW_TEXTURE = new Identifier(Spellbound.MOD_ID, "textures/gui/hovered_arrow_reversed.png");
     private static final Identifier DELETE_ICON = new Identifier(Spellbound.MOD_ID, "textures/gui/delete_icon.png");
+    private static final Identifier ACTIVE_DELETE_ICON = new Identifier(Spellbound.MOD_ID, "textures/gui/delete_icon_active.png");
     private final PlayerEntity player;
     private boolean deleting = false;
 
@@ -57,7 +60,6 @@ public class TeleportScreen extends Screen {
                 b -> {
                     if (deleting) {
                         TeleportDeleteC2SPacket.sendToServer(waypoint.name());
-                        deleting = false;
                         this.init();
                     } else {
                         System.out.println("Teleporting to " + waypoint.name() + " at " + pos);
@@ -71,9 +73,27 @@ public class TeleportScreen extends Screen {
 
         numOfPages = (int) Math.ceil((double) buttons.size() / 6);
 
-        next = new TexturedButtonWidget(this.width - 40, this.height / 2, 20, 20, 0, 0, 20, ARROW_TEXTURE, 20, 20, b -> {});
-        previous = new TexturedButtonWidget(20, this.height / 2, 20, 20, 0, 0, 20, REVERSED_ARROW_TEXTURE, 20, 20, b -> {});
-        delete = new TexturedButtonWidget(this.width - 40, 20, 20, 20, 0, 0, 20, DELETE_ICON, 20, 20, b -> {});
+        next = new TexturedButtonWidget(this.width - 40, this.height / 2, 20, 20, 0, 0, 20, ARROW_TEXTURE, 20, 20, b -> {}) {
+            @Override
+            public void renderButton(DrawContext context, int mouseX, int mouseY, float delta) {
+                Identifier texture = this.isHovered() && page < numOfPages ? HOVERED_ARROW_TEXTURE : ARROW_TEXTURE;
+                context.drawTexture(texture, this.getX(), this.getY(), this.u, this.v, this.width, this.height, this.textureWidth, this.textureHeight);
+            }
+        };
+        previous = new TexturedButtonWidget(20, this.height / 2, 20, 20, 0, 0, 20, REVERSED_ARROW_TEXTURE, 20, 20, b -> {}) {
+            @Override
+            public void renderButton(DrawContext context, int mouseX, int mouseY, float delta) {
+                Identifier texture = this.isHovered() && page > 1 ? HOVERED_REVERSED_ARROW_TEXTURE : REVERSED_ARROW_TEXTURE;
+                context.drawTexture(texture, this.getX(), this.getY(), this.u, this.v, this.width, this.height, this.textureWidth, this.textureHeight);
+            }
+        };
+        delete = new TexturedButtonWidget(this.width - 40, 20, 20, 20, 0, 0, 20, DELETE_ICON, 20, 20, b -> {}) {
+            @Override
+            public void renderButton(DrawContext context, int mouseX, int mouseY, float delta) {
+                Identifier texture = deleting ? ACTIVE_DELETE_ICON : DELETE_ICON;
+                context.drawTexture(texture, this.getX(), this.getY(), this.u, this.v, this.width, this.height, this.textureWidth, this.textureHeight);
+            }
+        };
     }
 
     @Override
