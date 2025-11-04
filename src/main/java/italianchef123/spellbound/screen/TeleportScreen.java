@@ -62,7 +62,6 @@ public class TeleportScreen extends Screen {
                         TeleportDeleteC2SPacket.sendToServer(waypoint.name());
                         this.init();
                     } else {
-                        System.out.println("Teleporting to " + waypoint.name() + " at " + pos);
                         TeleportRequestPacket.sendToServer(pos);
                     }
                 }

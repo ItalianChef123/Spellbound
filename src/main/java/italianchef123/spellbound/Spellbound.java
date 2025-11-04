@@ -84,6 +84,7 @@ public class Spellbound implements ModInitializer {
         });
 
         TeleportRequestPacket.register();
+        TeleportRequestPacket.init();
         TeleportManager.init();
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayerEntity player = handler.getPlayer();
@@ -97,9 +98,7 @@ public class Spellbound implements ModInitializer {
                 }
             });
         });
-        ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player, origin, destination) -> {
-            TeleportDataSyncS2CPacket.send(player);
-        });
+        ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player, origin, destination) -> TeleportDataSyncS2CPacket.send(player));
 
         LOGGER.info("Hello Fabric world!");
 	}
