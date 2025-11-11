@@ -10,7 +10,7 @@
 - [ ] Add potions to level up mana regen
 - [x] Separate name from id in Spells
 
-- [ ] Finish Teleport Spell
+- [x] Finish Teleport Spell
 - [ ] Finish Mage's Tome
 - [ ] Add more flowers and functionality to them
 - [ ] Finish Scroll
