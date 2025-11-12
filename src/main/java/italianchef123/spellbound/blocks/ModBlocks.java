@@ -2,6 +2,8 @@ package italianchef123.spellbound.blocks;
 
 import italianchef123.spellbound.Spellbound;
 import italianchef123.spellbound.blocks.flower.DesertRose;
+import italianchef123.spellbound.blocks.flower.MarshMarigold;
+import italianchef123.spellbound.blocks.flower.SnowDrop;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
@@ -12,6 +14,8 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.util.Identifier;
+
+import javax.xml.namespace.QName;
 
 
 public class ModBlocks {
@@ -42,8 +46,20 @@ public class ModBlocks {
     public static final Block DESERT_ROSE = register(
         new DesertRose(FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "desert_rose", true
     );
-
     public static final Block POTTED_DESERT_ROSE = register(new FlowerPotBlock(DESERT_ROSE, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
         "potted_desert_rose", false);
 
+
+    public static final Block SNOW_DROP = register(
+            new SnowDrop(FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "snow_drop", true
+    );
+    public static final Block POTTED_SNOW_DROP = register(new FlowerPotBlock(SNOW_DROP, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
+    "potted_snow_rose", false);
+
+
+    public static final Block MARSH_MARIGOLD = register(
+            new MarshMarigold(FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "marsh_marigold", true
+    );
+    public static final Block POTTED_MARSH_MARIGOLD = register( new FlowerPotBlock(MARSH_MARIGOLD, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
+            "potted_marsh_marigold", false);
 }

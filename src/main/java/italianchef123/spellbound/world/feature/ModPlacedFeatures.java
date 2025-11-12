@@ -1,7 +1,10 @@
 package italianchef123.spellbound.world.feature;
 
+import com.terraformersmc.modmenu.util.mod.Mod;
 import italianchef123.spellbound.Spellbound;
 import italianchef123.spellbound.blocks.ModBlocks;
+import italianchef123.spellbound.blocks.flower.MarshMarigold;
+import italianchef123.spellbound.blocks.flower.SnowDrop;
 import net.minecraft.registry.Registerable;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
@@ -20,12 +23,20 @@ import java.util.List;
 
 public class ModPlacedFeatures {
     public static final RegistryKey<PlacedFeature> DESERT_ROSE_PLACED = registerKey("desert_rose_placed");
+    public static final RegistryKey<PlacedFeature> SNOW_DROP_PLACED = registerKey("snow_drop_placed");
+    public static final RegistryKey<PlacedFeature> MARSH_MARIGOLD_PLACED = registerKey("marsh_marigold_placed");
 
     public static void bootstrap(Registerable<PlacedFeature> context) {
         var configuredFeatureRegistryEntryLookup = context.getRegistryLookup(RegistryKeys.CONFIGURED_FEATURE);
 
         register(context, DESERT_ROSE_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.DESERT_ROSE),
             VegetationPlacedFeatures.treeModifiersWithWouldSurvive(RarityFilterPlacementModifier.of(4), ModBlocks.DESERT_ROSE));
+
+        register(context, SNOW_DROP_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.SNOW_DROP),
+                VegetationPlacedFeatures.treeModifiersWithWouldSurvive(RarityFilterPlacementModifier.of(4), ModBlocks.SNOW_DROP));
+
+        register(context, MARSH_MARIGOLD_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.MARSH_MARIGOLD),
+                VegetationPlacedFeatures.treeModifiersWithWouldSurvive(RarityFilterPlacementModifier.of(4), ModBlocks.MARSH_MARIGOLD));
     }
 
     public static List<PlacementModifier> makePatchPlacements(PlacementModifier countOrRarity) {
