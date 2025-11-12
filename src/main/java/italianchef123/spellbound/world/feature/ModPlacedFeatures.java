@@ -1,10 +1,6 @@
 package italianchef123.spellbound.world.feature;
 
-import com.terraformersmc.modmenu.util.mod.Mod;
 import italianchef123.spellbound.Spellbound;
-import italianchef123.spellbound.blocks.ModBlocks;
-import italianchef123.spellbound.blocks.flower.MarshMarigold;
-import italianchef123.spellbound.blocks.flower.SnowDrop;
 import net.minecraft.registry.Registerable;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
@@ -13,11 +9,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.world.gen.feature.ConfiguredFeature;
 import net.minecraft.world.gen.feature.PlacedFeature;
 import net.minecraft.world.gen.feature.PlacedFeatures;
-import net.minecraft.world.gen.feature.VegetationPlacedFeatures;
-import net.minecraft.world.gen.placementmodifier.BiomePlacementModifier;
-import net.minecraft.world.gen.placementmodifier.PlacementModifier;
-import net.minecraft.world.gen.placementmodifier.RarityFilterPlacementModifier;
-import net.minecraft.world.gen.placementmodifier.SquarePlacementModifier;
+import net.minecraft.world.gen.placementmodifier.*;
 
 import java.util.List;
 
@@ -29,14 +21,17 @@ public class ModPlacedFeatures {
     public static void bootstrap(Registerable<PlacedFeature> context) {
         var configuredFeatureRegistryEntryLookup = context.getRegistryLookup(RegistryKeys.CONFIGURED_FEATURE);
 
-        register(context, DESERT_ROSE_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.DESERT_ROSE),
-            VegetationPlacedFeatures.treeModifiersWithWouldSurvive(RarityFilterPlacementModifier.of(4), ModBlocks.DESERT_ROSE));
+        register(context, DESERT_ROSE_PLACED,configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.DESERT_ROSE),
+            List.of(RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
+                BiomePlacementModifier.of()));
 
         register(context, SNOW_DROP_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.SNOW_DROP),
-                VegetationPlacedFeatures.treeModifiersWithWouldSurvive(RarityFilterPlacementModifier.of(4), ModBlocks.SNOW_DROP));
+            List.of(RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
+                BiomePlacementModifier.of()));
 
         register(context, MARSH_MARIGOLD_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.MARSH_MARIGOLD),
-                VegetationPlacedFeatures.treeModifiersWithWouldSurvive(RarityFilterPlacementModifier.of(4), ModBlocks.MARSH_MARIGOLD));
+            List.of(CountPlacementModifier.of(6), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
+                BiomePlacementModifier.of()));
     }
 
     public static List<PlacementModifier> makePatchPlacements(PlacementModifier countOrRarity) {
