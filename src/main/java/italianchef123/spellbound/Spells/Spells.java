@@ -2,13 +2,13 @@ package italianchef123.spellbound.Spells;
 
 public class Spells {
     public static void initialise() {
-        SpellRegistry.register(new Fireball(25, "fireball", "Fireball", 3));
-        SpellRegistry.register(new Healing(25, "healing", "Healing", 1));
-        SpellRegistry.register(new SwiftStep(15, "swift_step", "Swift Step", 1));
-        SpellRegistry.register(new GraveDigger(50, "grave_digger", "Grave Digger", 4));
-        SpellRegistry.register(new FrostBreath(1, "frost_breath", "Frost Breath", 2));
-        SpellRegistry.register(new Telekinesis(30, "telekinesis", "Telekinesis", 3));
-        SpellRegistry.register(new FireBreath(1, "fire_breath", "Fire Breath", 1));
-        SpellRegistry.register(new Teleport(1, "teleport", "Teleport", 1));
+        SpellRegistry.register(new Fireball(25, "spellbound:fireball", "Fireball", 3));
+        SpellRegistry.register(new Healing(25, "spellbound:healing", "Healing", 1));
+        SpellRegistry.register(new SwiftStep(15, "spellbound:swift_step", "Swift Step", 1));
+        SpellRegistry.register(new GraveDigger(50, "spellbound:grave_digger", "Grave Digger", 4));
+        SpellRegistry.register(new FrostBreath(1, "spellbound:frost_breath", "Frost Breath", 2));
+        SpellRegistry.register(new Telekinesis(30, "spellbound:telekinesis", "Telekinesis", 3));
+        SpellRegistry.register(new FireBreath(1, "spellbound:fire_breath", "Fire Breath", 1));
+        SpellRegistry.register(new Teleport(1, "spellbound:teleport", "Teleport", 1));
     }
 }

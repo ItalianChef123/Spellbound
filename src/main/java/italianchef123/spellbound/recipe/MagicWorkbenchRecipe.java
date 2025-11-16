@@ -11,43 +11,46 @@ import net.minecraft.recipe.RecipeType;
 import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.collection.DefaultedList;
-import net.minecraft.world.World;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class MagicWorkbenchRecipe implements Recipe<SimpleInventory> {
-    private final List<Ingredient> recipeItems;
+
+    private final List<Ingredient> ingredients;
+    private final String spellId;
     private final ItemStack output;
 
-    public MagicWorkbenchRecipe(List<Ingredient> ingredients, ItemStack itemStack) {
-        this.output = itemStack;
-        this.recipeItems = ingredients;
+    public MagicWorkbenchRecipe(List<Ingredient> ingredients, ItemStack output, String spellId) {
+        this.ingredients = ingredients;
+        this.output = output;
+        this.spellId = spellId;
+    }
+
+    public String getSpellId() {
+        return spellId;
     }
 
     @Override
-    public boolean matches(SimpleInventory inventory, World world) {
-        if (world.isClient) return false;
-
+    public boolean matches(SimpleInventory inventory, net.minecraft.world.World world) {
         DefaultedList<ItemStack> remaining = DefaultedList.ofSize(inventory.size(), ItemStack.EMPTY);
         for (int i = 0; i < inventory.size(); i++) {
             remaining.set(i, inventory.getStack(i).copy());
         }
 
-        for (Ingredient ingredient : recipeItems) {
+        for (Ingredient ingredient : ingredients) {
             boolean matched = false;
-            for (int i = 0; i < remaining.size(); i++) {
-                if (ingredient.test(remaining.get(i))) {
-                    remaining.set(i, remaining.get(i).copyWithCount(remaining.get(i).getCount() - 1));
+            for (ItemStack stack : remaining) {
+                if (ingredient.test(stack)) {
+                    stack.decrement(1);
                     matched = true;
                     break;
                 }
             }
             if (!matched) return false;
         }
-
         return true;
     }
-
 
     @Override
     public ItemStack craft(SimpleInventory inventory, DynamicRegistryManager registryManager) {
@@ -66,26 +69,21 @@ public class MagicWorkbenchRecipe implements Recipe<SimpleInventory> {
 
     @Override
     public DefaultedList<Ingredient> getIngredients() {
-        DefaultedList<Ingredient> list = DefaultedList.ofSize(this.recipeItems.size());
-        list.addAll(recipeItems);
+        DefaultedList<Ingredient> list = DefaultedList.ofSize(ingredients.size(), Ingredient.EMPTY);
+        for (int i = 0; i < ingredients.size(); i++) {
+            list.set(i, ingredients.get(i));
+        }
         return list;
     }
 
     @Override
-    public Identifier getId() {
-        return null;
-    }
+    public Identifier getId() { return null; }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
-        return Serializer.INSTANCE;
-    }
+    public RecipeSerializer<?> getSerializer() { return Serializer.INSTANCE; }
 
     @Override
-    public RecipeType<?> getType() {
-        return Type.INSTANCE;
-    }
-
+    public RecipeType<?> getType() { return Type.INSTANCE; }
     public static class Type implements RecipeType<MagicWorkbenchRecipe> {
         public static final Type INSTANCE = new Type();
         public static final String ID = "magic_workbench_recipe";
@@ -97,40 +95,39 @@ public class MagicWorkbenchRecipe implements Recipe<SimpleInventory> {
 
         @Override
         public MagicWorkbenchRecipe read(Identifier id, JsonObject json) {
-            List<Ingredient> ingredients = DefaultedList.of();
+            List<Ingredient> ingredients = new ArrayList<>();
 
-            if (!json.has("ingredients")) {
-                throw new IllegalStateException("Missing 'ingredients' array in magic_workbench recipe " + id);
-            }
-
+            if (!json.has("ingredients")) throw new IllegalStateException("Missing ingredients in recipe " + id);
             for (var element : json.getAsJsonArray("ingredients")) {
                 ingredients.add(Ingredient.fromJson(element));
             }
 
-            ItemStack output = RecipeUtils.outputFromJson(json.getAsJsonObject("output"));
+            if (!json.has("spellId")) throw new IllegalStateException("Missing spellId in recipe " + id);
+            String spellId = json.get("spellId").getAsString();
 
-            return new MagicWorkbenchRecipe(ingredients, output);
+            ItemStack output = net.minecraft.item.Items.BOOK.getDefaultStack();
+
+            return new MagicWorkbenchRecipe(ingredients, output, spellId);
         }
 
         @Override
         public MagicWorkbenchRecipe read(Identifier id, PacketByteBuf buf) {
-            DefaultedList<Ingredient> inputs = DefaultedList.ofSize(buf.readInt(), Ingredient.EMPTY);
-
-            inputs.replaceAll(ignored -> Ingredient.fromPacket(buf));
-
+            int size = buf.readInt();
+            List<Ingredient> ingredients = new ArrayList<>();
+            for (int i = 0; i < size; i++) ingredients.add(Ingredient.fromPacket(buf));
             ItemStack output = buf.readItemStack();
-            return new MagicWorkbenchRecipe(inputs, output);
+            String spellId = buf.readString();
+            return new MagicWorkbenchRecipe(ingredients, output, spellId);
         }
 
         @Override
         public void write(PacketByteBuf buf, MagicWorkbenchRecipe recipe) {
             buf.writeInt(recipe.getIngredients().size());
-
             for (Ingredient ingredient : recipe.getIngredients()) {
                 ingredient.write(buf);
             }
-
             buf.writeItemStack(recipe.getOutput(null));
+            buf.writeString(recipe.getSpellId());
         }
     }
 }

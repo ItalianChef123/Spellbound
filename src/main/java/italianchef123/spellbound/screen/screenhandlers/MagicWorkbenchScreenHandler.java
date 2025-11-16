@@ -7,10 +7,12 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
+import net.minecraft.registry.Registries;
 import net.minecraft.screen.ArrayPropertyDelegate;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
+import net.minecraft.util.Identifier;
 
 public class MagicWorkbenchScreenHandler extends ScreenHandler {
     private final Inventory inventory;
@@ -41,7 +43,7 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
         this.addSlot(new Slot(inventory, 8, 80, 34) {
             @Override
             public boolean canInsert(ItemStack stack) {
-                return false;
+                return stack.isOf(Registries.ITEM.get(new Identifier("patchouli:guide_book")));
             }
         });
 
