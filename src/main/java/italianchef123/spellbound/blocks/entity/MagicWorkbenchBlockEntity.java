@@ -1,7 +1,7 @@
 package italianchef123.spellbound.blocks.entity;
 
-import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.blocks.ImplementedInventory;
+import italianchef123.spellbound.recipe.MagicWorkbenchRecipe;
 import italianchef123.spellbound.screen.screenhandlers.MagicWorkbenchScreenHandler;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.block.BlockState;
@@ -9,22 +9,26 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventories;
+import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
+import net.minecraft.recipe.Ingredient;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory, ImplementedInventory {
-    private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(2, ItemStack.EMPTY);
+import java.util.Optional;
 
-    private static final int INPUT_SLOT = 0;
-    private static final int OUTPUT_SLOT = 1;
+public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory, ImplementedInventory {
+    private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(9, ItemStack.EMPTY);
+
+    private static final int OUTPUT_SLOT = 8;
 
     protected final PropertyDelegate propertyDelegate;
     private int progress = 0;
@@ -88,10 +92,115 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
 
     @Override
     public @Nullable ScreenHandler createMenu(int syncId, PlayerInventory playerInventory, PlayerEntity player) {
-        if (this.getStack(INPUT_SLOT).isOf(ModItems.APPRENTICE_WAND)) {
-            this.setStack(INPUT_SLOT, ItemStack.EMPTY);
-            this.setStack(OUTPUT_SLOT, new ItemStack(ModItems.RUNIC_WAND));
-        }
         return new MagicWorkbenchScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
+    }
+
+    private boolean hasRecipe() {
+        Optional<MagicWorkbenchRecipe> recipe = getCurrentRecipe();
+
+        if (recipe.isEmpty()) return false;
+
+        assert getWorld() != null;
+        ItemStack outputStack = recipe.get().getOutput(getWorld().getRegistryManager());
+
+        return canInsertIntoOutputSlot(outputStack) && hasAllIngredientsShapeless(recipe.get(), new SimpleInventory(inventory.size()) {{
+            for (int i = 0; i < inventory.size(); i++) setStack(i, MagicWorkbenchBlockEntity.this.getStack(i));
+        }});
+
+    }
+
+    private Optional<MagicWorkbenchRecipe> getCurrentRecipe() {
+        SimpleInventory inv = new SimpleInventory(this.size());
+        for (int i = 0; i < this.size(); i++) {
+            inv.setStack(i, this.getStack(i));
+        }
+
+        assert getWorld() != null;
+        return getWorld().getRecipeManager().getFirstMatch(MagicWorkbenchRecipe.Type.INSTANCE, inv, getWorld());
+    }
+
+    private boolean hasAllIngredients(MagicWorkbenchRecipe recipe) {
+        for (int i = 0; i < 8; i++) {
+            if (!recipe.getIngredients().get(i).test(this.getStack(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean hasAllIngredientsShapeless(MagicWorkbenchRecipe recipe, SimpleInventory inventory) {
+        DefaultedList<ItemStack> remaining = DefaultedList.ofSize(inventory.size(), ItemStack.EMPTY);
+        for (int i = 0; i < inventory.size(); i++) {
+            remaining.set(i, inventory.getStack(i).copy());
+        }
+
+        for (Ingredient ingredient : recipe.getIngredients()) {
+            boolean matched = false;
+
+            for (int i = 0; i < remaining.size(); i++) {
+                ItemStack stack = remaining.get(i);
+                if (ingredient.test(stack)) {
+                    stack.decrement(1);
+                    remaining.set(i, stack);
+                    matched = true;
+                    break;
+                }
+            }
+
+            if (!matched) return false;
+        }
+        return true;
+    }
+
+
+    private boolean canInsertIntoOutputSlot(ItemStack stack) {
+        ItemStack outputSlotStack = this.getStack(OUTPUT_SLOT);
+
+        if (outputSlotStack.isEmpty()) return true;
+        if (!outputSlotStack.isOf(stack.getItem())) return false;
+
+        return outputSlotStack.getCount() + stack.getCount() <= outputSlotStack.getMaxCount();
+    }
+
+    public static void tick(World world, BlockPos pos, BlockState state, MagicWorkbenchBlockEntity blockEntity) {
+        if (world.isClient()) return;
+
+        if (blockEntity.hasRecipe()) {
+            blockEntity.progress++;
+
+            if (blockEntity.progress >= blockEntity.maxProgress) {
+                blockEntity.craftItem();
+            }
+        } else {
+            blockEntity.resetProgress();
+        }
+
+        blockEntity.markDirty();
+    }
+
+    private void craftItem() {
+        Optional<MagicWorkbenchRecipe> recipe = getCurrentRecipe();
+        if (recipe.isEmpty()) return;
+
+        assert getWorld() != null;
+        ItemStack result = recipe.get().getOutput(getWorld().getRegistryManager()).copy();
+        ItemStack outputStack = this.getStack(OUTPUT_SLOT);
+
+        if (outputStack.isEmpty()) {
+            this.setStack(OUTPUT_SLOT, result);
+        } else {
+            outputStack.increment(result.getCount());
+            this.setStack(OUTPUT_SLOT, outputStack);
+        }
+
+        for (int i = 0; i < 8; i++) {
+            this.removeStack(i, 1);
+        }
+
+        resetProgress();
+    }
+
+    private void resetProgress() {
+        this.progress = 0;
     }
 }

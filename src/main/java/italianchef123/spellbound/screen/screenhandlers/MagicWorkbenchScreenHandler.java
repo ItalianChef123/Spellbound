@@ -29,8 +29,21 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
         this.propertyDelegate = arrayPropertyDelegate;
         this.blockEntity = ((MagicWorkbenchBlockEntity) blockEntity);
 
-        this.addSlot(new Slot(inventory, 0, 80, 11));
-        this.addSlot(new Slot(inventory, 1, 80, 59));
+        this.addSlot(new Slot(inventory, 0, 64, -9));
+        this.addSlot(new Slot(inventory, 1, 96, -9));
+        this.addSlot(new Slot(inventory, 2, 37, 18));
+        this.addSlot(new Slot(inventory, 3, 123, 18));
+        this.addSlot(new Slot(inventory, 4, 37, 50));
+        this.addSlot(new Slot(inventory, 5, 123, 50));
+        this.addSlot(new Slot(inventory, 6, 64, 77));
+        this.addSlot(new Slot(inventory, 7, 96, 77));
+
+        this.addSlot(new Slot(inventory, 8, 80, 34) {
+            @Override
+            public boolean canInsert(ItemStack stack) {
+                return false;
+            }
+        });
 
         addPlayerInventory(playerInventory);
         addPlayerHotbar(playerInventory);
