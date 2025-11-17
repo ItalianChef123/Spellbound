@@ -1,30 +1,40 @@
 package italianchef123.spellbound.blocks.entity;
 
-import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.blocks.ImplementedInventory;
+import italianchef123.spellbound.recipe.MagicWorkbenchRecipe;
 import italianchef123.spellbound.screen.screenhandlers.MagicWorkbenchScreenHandler;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.minecraft.advancement.Advancement;
+import net.minecraft.advancement.AdvancementProgress;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventories;
+import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.nbt.NbtList;
+import net.minecraft.nbt.NbtString;
 import net.minecraft.network.PacketByteBuf;
+import net.minecraft.recipe.Ingredient;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory, ImplementedInventory {
-    private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(2, ItemStack.EMPTY);
+import java.util.Optional;
 
-    private static final int INPUT_SLOT = 0;
-    private static final int OUTPUT_SLOT = 1;
+public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory, ImplementedInventory {
+    private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(9, ItemStack.EMPTY);
+    private static final int SPELLBOOK_SLOT = 8;
 
     protected final PropertyDelegate propertyDelegate;
     private int progress = 0;
@@ -35,9 +45,9 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
         this.propertyDelegate = new PropertyDelegate() {
             @Override
             public int get(int index) {
-                return switch(index) {
-                    case 0 -> MagicWorkbenchBlockEntity.this.progress;
-                    case 1 -> MagicWorkbenchBlockEntity.this.maxProgress;
+                return switch (index) {
+                    case 0 -> progress;
+                    case 1 -> maxProgress;
                     default -> 0;
                 };
             }
@@ -45,8 +55,8 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
             @Override
             public void set(int index, int value) {
                 switch (index) {
-                    case 0 -> MagicWorkbenchBlockEntity.this.progress = value;
-                    case 1 -> MagicWorkbenchBlockEntity.this.maxProgress = value;
+                    case 0 -> progress = value;
+                    case 1 -> maxProgress = value;
                 }
             }
 
@@ -88,10 +98,111 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
 
     @Override
     public @Nullable ScreenHandler createMenu(int syncId, PlayerInventory playerInventory, PlayerEntity player) {
-        if (this.getStack(INPUT_SLOT).isOf(ModItems.APPRENTICE_WAND)) {
-            this.setStack(INPUT_SLOT, ItemStack.EMPTY);
-            this.setStack(OUTPUT_SLOT, new ItemStack(ModItems.RUNIC_WAND));
+        return new MagicWorkbenchScreenHandler(syncId, playerInventory, this, propertyDelegate);
+    }
+
+    private Optional<MagicWorkbenchRecipe> getCurrentRecipe() {
+        SimpleInventory inv = new SimpleInventory(this.size());
+        for (int i = 0; i < this.size(); i++) {
+            inv.setStack(i, this.getStack(i));
         }
-        return new MagicWorkbenchScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
+
+        assert getWorld() != null;
+        return getWorld().getRecipeManager().getFirstMatch(MagicWorkbenchRecipe.Type.INSTANCE, inv, getWorld());
+    }
+
+    private boolean hasRecipe() {
+        Optional<MagicWorkbenchRecipe> recipe = getCurrentRecipe();
+        if (recipe.isEmpty()) return false;
+
+        ItemStack spellbook = getStack(SPELLBOOK_SLOT);
+        if (spellbook.isEmpty()) return false;
+
+        return hasAllIngredientsShapeless(recipe.get(), new SimpleInventory(inventory.size()) {{
+            for (int i = 0; i < inventory.size(); i++) setStack(i, inventory.get(i));
+        }});
+    }
+
+    private boolean hasAllIngredientsShapeless(MagicWorkbenchRecipe recipe, SimpleInventory inv) {
+        DefaultedList<ItemStack> remaining = DefaultedList.ofSize(inv.size(), ItemStack.EMPTY);
+        for (int i = 0; i < inv.size(); i++) remaining.set(i, inv.getStack(i).copy());
+
+        for (Ingredient ingredient : recipe.getIngredients()) {
+            boolean matched = false;
+            for (int i = 0; i < remaining.size(); i++) {
+                ItemStack stack = remaining.get(i);
+                if (ingredient.test(stack)) {
+                    stack.decrement(1);
+                    remaining.set(i, stack);
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) return false;
+        }
+        return true;
+    }
+
+    public static void tick(World world, BlockPos pos, BlockState state, MagicWorkbenchBlockEntity blockEntity) {
+        if (world.isClient()) return;
+
+        if (blockEntity.hasRecipe()) {
+            blockEntity.progress++;
+            if (blockEntity.progress >= blockEntity.maxProgress) {
+                blockEntity.addSpellToBook();
+            }
+        } else {
+            blockEntity.resetProgress();
+        }
+
+        blockEntity.markDirty();
+    }
+
+    private void addSpellToBook() {
+        Optional<MagicWorkbenchRecipe> recipeOpt = getCurrentRecipe();
+        if (recipeOpt.isEmpty()) return;
+
+        MagicWorkbenchRecipe recipe = recipeOpt.get();
+        ItemStack spellbook = getStack(SPELLBOOK_SLOT);
+        if (spellbook.isEmpty()) return;
+
+        String spellId = recipe.getSpellId();
+
+        NbtCompound nbt = spellbook.getOrCreateNbt();
+        NbtList list = nbt.getList("SpellboundSpells", NbtElement.STRING_TYPE);
+        if (!list.contains(NbtString.of(spellId))) {
+            list.add(NbtString.of(spellId));
+        }
+        nbt.put("SpellboundSpells", list);
+        spellbook.setNbt(nbt);
+        setStack(SPELLBOOK_SLOT, spellbook);
+
+        if (world instanceof ServerWorld serverWorld) {
+            PlayerEntity crafter = null;
+            for (ServerPlayerEntity player : serverWorld.getPlayers(p -> true)) {
+                crafter = player;
+                break;
+            }
+
+            if (crafter instanceof ServerPlayerEntity serverPlayer) {
+                String cleanSpellId = spellId.contains(":") ? spellId.split(":")[1] : spellId;
+                Advancement advancement = serverWorld.getServer().getAdvancementLoader()
+                    .get(new Identifier("spellbound", "unlock_" + cleanSpellId.toLowerCase()));
+                if (advancement != null) {
+                    AdvancementProgress progress = serverPlayer.getAdvancementTracker().getProgress(advancement);
+                    for (String criterion : progress.getUnobtainedCriteria()) {
+                        serverPlayer.getAdvancementTracker().grantCriterion(advancement, criterion);
+                    }
+                }
+            }
+        }
+
+        for (int i = 0; i < 8; i++) removeStack(i, 1);
+
+        resetProgress();
+    }
+
+    private void resetProgress() {
+        progress = 0;
     }
 }

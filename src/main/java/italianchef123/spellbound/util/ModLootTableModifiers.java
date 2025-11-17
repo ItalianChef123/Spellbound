@@ -20,9 +20,9 @@ public class ModLootTableModifiers {
     private static final Identifier WITCH_ID =
         new Identifier("minecraft", "entities/witch");
     private static final List<Spell> BASIC_SPELLS = List.of(
-        SpellRegistry.get("healing"),
-        SpellRegistry.get("swift_step"),
-        SpellRegistry.get("fire_breath")
+        SpellRegistry.get("spellbound:healing"),
+        SpellRegistry.get("spellbound:swift_step"),
+        SpellRegistry.get("spellbound:fire_breath")
     );
 
 

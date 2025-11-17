@@ -7,10 +7,12 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
+import net.minecraft.registry.Registries;
 import net.minecraft.screen.ArrayPropertyDelegate;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
+import net.minecraft.util.Identifier;
 
 public class MagicWorkbenchScreenHandler extends ScreenHandler {
     private final Inventory inventory;
@@ -29,8 +31,21 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
         this.propertyDelegate = arrayPropertyDelegate;
         this.blockEntity = ((MagicWorkbenchBlockEntity) blockEntity);
 
-        this.addSlot(new Slot(inventory, 0, 80, 11));
-        this.addSlot(new Slot(inventory, 1, 80, 59));
+        this.addSlot(new Slot(inventory, 0, 64, -9));
+        this.addSlot(new Slot(inventory, 1, 96, -9));
+        this.addSlot(new Slot(inventory, 2, 37, 18));
+        this.addSlot(new Slot(inventory, 3, 123, 18));
+        this.addSlot(new Slot(inventory, 4, 37, 50));
+        this.addSlot(new Slot(inventory, 5, 123, 50));
+        this.addSlot(new Slot(inventory, 6, 64, 77));
+        this.addSlot(new Slot(inventory, 7, 96, 77));
+
+        this.addSlot(new Slot(inventory, 8, 80, 34) {
+            @Override
+            public boolean canInsert(ItemStack stack) {
+                return stack.isOf(Registries.ITEM.get(new Identifier("patchouli:guide_book")));
+            }
+        });
 
         addPlayerInventory(playerInventory);
         addPlayerHotbar(playerInventory);
@@ -50,7 +65,7 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
     public ItemStack quickMove(PlayerEntity player, int invSlot) {
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(invSlot);
-        if (slot != null && slot.hasStack()) {
+        if (slot.hasStack()) {
             ItemStack originalStack = slot.getStack();
             newStack = originalStack.copy();
             if (invSlot < this.inventory.size()) {
@@ -79,14 +94,14 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
     private void addPlayerInventory(PlayerInventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 125 + i * 18));
             }
         }
     }
 
     private void addPlayerHotbar(PlayerInventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 183));
         }
     }
 }

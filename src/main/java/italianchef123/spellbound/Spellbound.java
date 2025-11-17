@@ -9,6 +9,7 @@ import italianchef123.spellbound.Spells.Spells;
 import italianchef123.spellbound.Spells.TeleportManager;
 import italianchef123.spellbound.blocks.entity.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
+import italianchef123.spellbound.recipe.ModRecipes;
 import italianchef123.spellbound.screen.screenhandlers.ModScreenHandlers;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import italianchef123.spellbound.util.IEntityDataSaver;
@@ -99,6 +100,8 @@ public class Spellbound implements ModInitializer {
             });
         });
         ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player, origin, destination) -> TeleportDataSyncS2CPacket.send(player));
+
+        ModRecipes.registerRecipes();
 
         LOGGER.info("Hello Fabric world!");
 	}

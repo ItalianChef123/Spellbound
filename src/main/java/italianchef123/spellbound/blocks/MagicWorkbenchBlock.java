@@ -1,11 +1,14 @@
 package italianchef123.spellbound.blocks;
 
 import italianchef123.spellbound.blocks.entity.MagicWorkbenchBlockEntity;
+import italianchef123.spellbound.blocks.entity.ModBlockEntities;
 import net.minecraft.block.BlockEntityProvider;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.block.entity.BlockEntityTicker;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.screen.NamedScreenHandlerFactory;
 import net.minecraft.util.ActionResult;
@@ -54,4 +57,16 @@ public class MagicWorkbenchBlock extends BlockWithEntity implements BlockEntityP
     public BlockRenderType getRenderType(BlockState state) {
         return BlockRenderType.MODEL;
     }
+
+    @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+        World world,
+        BlockState state,
+        BlockEntityType<T> type
+    ) {
+        return world.isClient() ? null :
+            checkType(type, ModBlockEntities.MAGIC_WORKBENCH_BLOCK_ENTITY,
+                MagicWorkbenchBlockEntity::tick);
+    }
+
 }
