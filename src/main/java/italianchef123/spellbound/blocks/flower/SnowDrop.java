@@ -15,7 +15,6 @@ public class SnowDrop extends FlowerBlock {
     @Override
     protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
         return floor.isOf(Blocks.SNOW_BLOCK) ||
-                floor.isOf(Blocks.SNOW) ||
                 floor.isOf(Blocks.GRASS_BLOCK);
     }
 }
