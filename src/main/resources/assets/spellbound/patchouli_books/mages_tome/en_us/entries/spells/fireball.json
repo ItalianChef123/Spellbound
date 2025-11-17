@@ -7,6 +7,17 @@
     {
       "type": "patchouli:text",
       "text": "Big Fire"
+    },
+    {
+      "type": "spellbound:magic_workbench_template",
+      "item1": "minecraft:ender_pearl",
+      "item2": "minecraft:blaze_powder",
+      "item3": "minecraft:air",
+      "item4": "minecraft:air",
+      "item5": "minecraft:air",
+      "item6": "minecraft:air",
+      "item7": "minecraft:air",
+      "item8": "minecraft:air"
     }
   ]
 }

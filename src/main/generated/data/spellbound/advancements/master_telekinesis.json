@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "master": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "master"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

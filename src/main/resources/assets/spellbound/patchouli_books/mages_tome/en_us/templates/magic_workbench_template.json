@@ -1,0 +1,75 @@
+{
+  "components": [
+    {
+      "type": "patchouli:item",
+      "item": "#item1",
+      "framed": true,
+      "link_recipe": true,
+      "x": 34,
+      "y": 27
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#item2",
+      "framed": true,
+      "link_recipe": true,
+      "x": 66,
+      "y": 27
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#item3",
+      "framed": true,
+      "link_recipe": true,
+      "x": 7,
+      "y": 55
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#item4",
+      "framed": true,
+      "link_recipe": true,
+      "x": 93,
+      "y": 55
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#item5",
+      "framed": true,
+      "link_recipe": true,
+      "x": 7,
+      "y": 87
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#item6",
+      "framed": true,
+      "link_recipe": true,
+      "x": 93,
+      "y": 87
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#item7",
+      "framed": true,
+      "link_recipe": true,
+      "x": 34,
+      "y": 114
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#item8",
+      "framed": true,
+      "link_recipe": true,
+      "x": 66,
+      "y": 114
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Shapeless",
+      "x": 70,
+      "y": 5,
+      "color": "gray"
+    }
+  ]
+}

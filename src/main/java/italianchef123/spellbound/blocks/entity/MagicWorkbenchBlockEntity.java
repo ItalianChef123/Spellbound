@@ -187,7 +187,7 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
             if (crafter instanceof ServerPlayerEntity serverPlayer) {
                 String cleanSpellId = spellId.contains(":") ? spellId.split(":")[1] : spellId;
                 Advancement advancement = serverWorld.getServer().getAdvancementLoader()
-                    .get(new Identifier("spellbound", "unlock_" + cleanSpellId.toLowerCase()));
+                    .get(new Identifier("spellbound", "master_" + cleanSpellId.toLowerCase()));
                 if (advancement != null) {
                     AdvancementProgress progress = serverPlayer.getAdvancementTracker().getProgress(advancement);
                     for (String criterion : progress.getUnobtainedCriteria()) {

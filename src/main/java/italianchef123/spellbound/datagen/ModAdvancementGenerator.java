@@ -23,6 +23,13 @@ public class ModAdvancementGenerator extends FabricAdvancementProvider {
         generateSpellUnlockAdvancement("healing", consumer);
         generateSpellUnlockAdvancement("swift_step", consumer);
         generateSpellUnlockAdvancement("telekinesis", consumer);
+        generateSpellMasterAdvancement("fireball", consumer);
+        generateSpellMasterAdvancement("fire_breath", consumer);
+        generateSpellMasterAdvancement("frost_breath", consumer);
+        generateSpellMasterAdvancement("grave_digger", consumer);
+        generateSpellMasterAdvancement("healing", consumer);
+        generateSpellMasterAdvancement("swift_step", consumer);
+        generateSpellMasterAdvancement("telekinesis", consumer);
     }
 
     private void generateSpellUnlockAdvancement(String spellName, Consumer<Advancement> consumer) {
@@ -30,6 +37,16 @@ public class ModAdvancementGenerator extends FabricAdvancementProvider {
 
         Advancement advancement = Advancement.Builder.create()
             .criterion("unlock", new ImpossibleCriterion.Conditions())
+            .build(id);
+
+        consumer.accept(advancement);
+    }
+
+    private void generateSpellMasterAdvancement(String spellName, Consumer<Advancement> consumer) {
+        Identifier id = new Identifier(Spellbound.MOD_ID, "master_" + spellName);
+
+        Advancement advancement = Advancement.Builder.create()
+            .criterion("master", new ImpossibleCriterion.Conditions())
             .build(id);
 
         consumer.accept(advancement);

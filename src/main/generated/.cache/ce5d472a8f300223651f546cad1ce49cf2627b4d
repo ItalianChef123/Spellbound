@@ -1,4 +1,4 @@
-// 1.20.1	2025-11-12T18:16:52.0699956	Spellbound/Model Definitions
+// 1.20.1	2025-11-17T17:14:30.4062818	Spellbound/Model Definitions
 9af6c031ba58f9ae5a1d19b30989d70d8ba76b44 assets\spellbound\blockstates\marsh_marigold.json
 a2dc988860d43e8d56d83d326701589478acd700 assets\spellbound\models\item\snow_drop.json
 ae3d35f84dd775cd396bc245a67312764b948294 assets\spellbound\models\block\snow_drop.json
@@ -7,8 +7,8 @@ f064dfb722d7cae985e672191963453499d05dd7 assets\spellbound\models\item\desert_ro
 a665ab932c28a1416199565ccb39f14038cc037d assets\spellbound\models\item\scroll.json
 ef452324a5b884f525fbdf5310784f495d6f8783 assets\spellbound\blockstates\snow_drop.json
 05822cb5868105e641f189b70c7899f279fd8a4a assets\spellbound\models\item\dragon_wand_upgrade_template.json
-8606597866f825dc00dcb8e8ecfbdf5b6d608a1d assets\spellbound\models\item\runic_wand_upgrade_template.json
 d80587c0a99484ad00792f4e33f2bce801fb856c assets\spellbound\models\item\marsh_marigold.json
+8606597866f825dc00dcb8e8ecfbdf5b6d608a1d assets\spellbound\models\item\runic_wand_upgrade_template.json
 54941c362b0134a71bad19572ca0a4b0f6cf608f assets\spellbound\models\block\marsh_marigold.json
 5726bdf1f2bcb25da8c2d14db097eb987f343a60 assets\spellbound\blockstates\desert_rose.json
 16b1844f789e4c771bfc4b41db8532526a429115 assets\spellbound\models\item\arcane_wand_upgrade_template.json
