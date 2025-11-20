@@ -31,10 +31,12 @@ public class Wand extends Item {
     }
 
     public Integer powerLevel;
+    public Integer numOfSlots;
 
-    public Wand(Settings settings, Integer powerLevel) {
+    public Wand(Settings settings, Integer powerLevel, Integer numOfSlots) {
         super(settings);
         this.powerLevel = powerLevel;
+        this.numOfSlots = numOfSlots;
     }
 
     public static void incrementIndex(ItemStack stack) {
@@ -61,10 +63,10 @@ public class Wand extends Item {
 
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         assert MinecraftClient.getInstance().player != null;
-        HitResult raycast = user.raycast(5.0d, 1.0f, false);
+        HitResult hitResult = user.raycast(5.0d, 1.0f, false);
 
-        if (raycast.getType() == HitResult.Type.BLOCK ) {
-            BlockPos blockPos = BlockPos.ofFloored(raycast.getPos());
+        if (hitResult.getType() == HitResult.Type.BLOCK ) {
+            BlockPos blockPos = BlockPos.ofFloored(hitResult.getPos());
             BlockState block = user.getWorld().getBlockState(blockPos);
             if (block.getBlock().equals(ModBlocks.MAGIC_WORKBENCH) && user.getOffHandStack().getItem() instanceof ItemModBook) {
                 if (user.getWorld().isClient) {

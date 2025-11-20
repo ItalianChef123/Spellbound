@@ -32,7 +32,7 @@ public class SpellLoadoutScreen extends Screen {
     private TexturedButtonWidget loadedPrevious;
     private TexturedButtonWidget masteredNext;
     private TexturedButtonWidget masteredPrevious;
-    private int loadednNumOfPages;
+    private int loadedNumOfPages;
     private int masteredNumOfPages;
 
     public SpellLoadoutScreen(PlayerEntity player) {
@@ -72,12 +72,12 @@ public class SpellLoadoutScreen extends Screen {
             loadedSpellButtons.add(button);
         }
 
-        loadednNumOfPages = (int) Math.ceil((double) loadedSpellButtons.size() / 6);
+        loadedNumOfPages = (int) Math.ceil((double) loadedSpellButtons.size() / 6);
 
         loadedNext = new TexturedButtonWidget(this.width - 40, this.height / 2, 20, 20, 0, 0, 20, ARROW_TEXTURE, 20, 20, b -> {}) {
             @Override
             public void renderButton(DrawContext context, int mouseX, int mouseY, float delta) {
-                Identifier texture = this.isHovered() && loadedPage < loadednNumOfPages ? HOVERED_ARROW_TEXTURE : ARROW_TEXTURE;
+                Identifier texture = this.isHovered() && loadedPage < loadedNumOfPages ? HOVERED_ARROW_TEXTURE : ARROW_TEXTURE;
                 context.drawTexture(texture, this.getX(), this.getY(), this.u, this.v, this.width, this.height, this.textureWidth, this.textureHeight);
             }
         };
@@ -94,15 +94,19 @@ public class SpellLoadoutScreen extends Screen {
                 Text.literal(spell.name),
                 b -> {
                     if (!loadedSpells.contains(spell)) {
-                        loadedSpells.add(spell);
-                        Wand.setSpells(stack, loadedSpells);
+                        if (stack.getItem() instanceof Wand wand) {
+                            if (wand.numOfSlots > loadedSpells.size()) {
+                                loadedSpells.add(spell);
+                                Wand.setSpells(stack, loadedSpells);
 
-                        int index = Wand.getIndex(stack);
-                        if (index >= loadedSpells.size()) {
-                            Wand.setIndex(stack, loadedSpells.isEmpty() ? 0 : loadedSpells.size() - 1);
+                                int index = Wand.getIndex(stack);
+                                if (index >= loadedSpells.size()) {
+                                    Wand.setIndex(stack, loadedSpells.isEmpty() ? 0 : loadedSpells.size() - 1);
+                                }
+
+                                this.init();
+                            }
                         }
-
-                        this.init();
                     }
                 }
             ).dimensions((int) (this.width / 4.0 - 37.5), this.height + 30, 75, 20).build();
@@ -133,6 +137,7 @@ public class SpellLoadoutScreen extends Screen {
         renderBackground(context);
         context.drawCenteredTextWithShadow(textRenderer, Text.translatable("spell_loadout_screen.title.mastered_spells"), this.width / 4, 20, 0xFFFFFF);
         context.drawCenteredTextWithShadow(textRenderer, Text.translatable("spell_loadout_screen.title.loaded_spells"), this.width * 3 / 4, 20, 0xFFFFFF);
+        if (player.getMainHandStack().getItem() instanceof Wand wand) context.drawCenteredTextWithShadow(textRenderer, (loadedSpells.size() + " / " + wand.numOfSlots), this.width * 3 / 4, this.height - 20, 0xFFFFFF);
 
         int startIndex = (loadedPage - 1) * 6;
         int endIndex = Math.min(startIndex + 6, loadedSpellButtons.size());
@@ -180,7 +185,7 @@ public class SpellLoadoutScreen extends Screen {
             if (btn.mouseClicked(mouseX, mouseY, button)) return true;
         }
 
-        if (loadedPage < loadednNumOfPages && loadedNext.mouseClicked(mouseX, mouseY, button)) {
+        if (loadedPage < loadedNumOfPages && loadedNext.mouseClicked(mouseX, mouseY, button)) {
             loadedPage++;
             return true;
         }

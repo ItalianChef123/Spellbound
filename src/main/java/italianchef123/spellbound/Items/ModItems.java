@@ -8,11 +8,11 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.Rarity;
 
 public class ModItems {
-    public static Wand BASIC_WAND = (Wand) registerItem("basic_wand", new Wand(new Item.Settings().rarity(Rarity.COMMON).maxCount(1), 1));
-    public static Wand APPRENTICE_WAND = (Wand) registerItem("apprentice_wand", new Wand(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1), 2));
-    public static Wand ARCANE_WAND  = (Wand) registerItem("arcane_wand", new Wand(new Item.Settings().rarity(Rarity.RARE).maxCount(1), 3));
-    public static Wand RUNIC_WAND = (Wand) registerItem("runic_wand", new Wand(new Item.Settings().rarity(Rarity.RARE).maxCount(1), 4));
-    public static Wand DRAGON_WAND = (Wand) registerItem("dragon_wand", new Wand(new Item.Settings().rarity(Rarity.EPIC).maxCount(1), 5));
+    public static Wand BASIC_WAND = (Wand) registerItem("basic_wand", new Wand(new Item.Settings().rarity(Rarity.COMMON).maxCount(1), 1,5));
+    public static Wand APPRENTICE_WAND = (Wand) registerItem("apprentice_wand", new Wand(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1), 2, 7));
+    public static Wand ARCANE_WAND  = (Wand) registerItem("arcane_wand", new Wand(new Item.Settings().rarity(Rarity.RARE).maxCount(1), 3, 9));
+    public static Wand RUNIC_WAND = (Wand) registerItem("runic_wand", new Wand(new Item.Settings().rarity(Rarity.RARE).maxCount(1), 4, 11));
+    public static Wand DRAGON_WAND = (Wand) registerItem("dragon_wand", new Wand(new Item.Settings().rarity(Rarity.EPIC).maxCount(1), 5, 13));
 
     public static Scroll SCROLL = (Scroll) registerItem("scroll", new Scroll(new Item.Settings().rarity(Rarity.COMMON).maxCount(64)));
 
