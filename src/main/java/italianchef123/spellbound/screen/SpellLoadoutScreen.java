@@ -95,7 +95,7 @@ public class SpellLoadoutScreen extends Screen {
                 b -> {
                     if (!loadedSpells.contains(spell)) {
                         if (stack.getItem() instanceof Wand wand) {
-                            if (wand.numOfSlots > loadedSpells.size()) {
+                            if (wand.numOfSlots > loadedSpells.size() && wand.powerLevel >= spell.powerLevel) {
                                 loadedSpells.add(spell);
                                 Wand.setSpells(stack, loadedSpells);
 
