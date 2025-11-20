@@ -11,8 +11,8 @@
 - [x] Separate name from id in Spells
 
 - [x] Finish Teleport Spell
-- [ ] Finish Mage's Tome
-- [ ] Add more flowers and functionality to them
-- [ ] Finish Scroll
-- [ ] Finish Greenhouse
-- [ ] Finish Magic Workbench
+- [x] Finish Mage's Tome
+- [ ] Add more flowers and functionality to them - Diamond
+- [x] Finish Scroll
+- [ ] Finish Greenhouse - Diamond
+- [x] Finish Magic Workbench

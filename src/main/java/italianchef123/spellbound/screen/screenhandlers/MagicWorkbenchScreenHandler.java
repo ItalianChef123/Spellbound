@@ -6,6 +6,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.registry.Registries;
 import net.minecraft.screen.ArrayPropertyDelegate;
@@ -16,7 +17,6 @@ import net.minecraft.util.Identifier;
 
 public class MagicWorkbenchScreenHandler extends ScreenHandler {
     private final Inventory inventory;
-    private final PropertyDelegate propertyDelegate;
     public final MagicWorkbenchBlockEntity blockEntity;
 
     public MagicWorkbenchScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
@@ -28,7 +28,6 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
         checkSize((Inventory) blockEntity, 2);
         this.inventory = ((Inventory) blockEntity);
         inventory.onOpen(playerInventory.player);
-        this.propertyDelegate = arrayPropertyDelegate;
         this.blockEntity = ((MagicWorkbenchBlockEntity) blockEntity);
 
         this.addSlot(new Slot(inventory, 0, 64, -9));
@@ -43,7 +42,7 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
         this.addSlot(new Slot(inventory, 8, 80, 34) {
             @Override
             public boolean canInsert(ItemStack stack) {
-                return stack.isOf(Registries.ITEM.get(new Identifier("patchouli:guide_book")));
+                return stack.isOf(Registries.ITEM.get(new Identifier("patchouli:guide_book"))) || stack.isOf(Items.PAPER);
             }
         });
 
@@ -51,14 +50,6 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
         addPlayerHotbar(playerInventory);
 
         addProperties(arrayPropertyDelegate);
-    }
-
-    public int getScaledProgress() {
-        int progress = this.propertyDelegate.get(0);
-        int maxProgress = this.propertyDelegate.get(1);
-        int progressArrowSize = 26;
-
-        return maxProgress != 0 && progress != 0 ? progress + progressArrowSize / maxProgress : 0;
     }
 
     @Override

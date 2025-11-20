@@ -1,5 +1,7 @@
 package italianchef123.spellbound.blocks.entity;
 
+import italianchef123.spellbound.Items.Scroll;
+import italianchef123.spellbound.Spells.SpellRegistry;
 import italianchef123.spellbound.blocks.ImplementedInventory;
 import italianchef123.spellbound.recipe.MagicWorkbenchRecipe;
 import italianchef123.spellbound.screen.screenhandlers.MagicWorkbenchScreenHandler;
@@ -13,12 +15,14 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventories;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.nbt.NbtString;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.recipe.Ingredient;
+import net.minecraft.registry.Registries;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -31,6 +35,8 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
+
+import static italianchef123.spellbound.Items.ModItems.SCROLL;
 
 public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory, ImplementedInventory {
     private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(9, ItemStack.EMPTY);
@@ -143,7 +149,7 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
         return true;
     }
 
-    public static void tick(World world, BlockPos pos, BlockState state, MagicWorkbenchBlockEntity blockEntity) {
+    public static void tick(World world, MagicWorkbenchBlockEntity blockEntity) {
         if (world.isClient()) return;
 
         if (blockEntity.hasRecipe()) {
@@ -168,33 +174,43 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
 
         String spellId = recipe.getSpellId();
 
-        NbtCompound nbt = spellbook.getOrCreateNbt();
-        NbtList list = nbt.getList("SpellboundSpells", NbtElement.STRING_TYPE);
-        if (!list.contains(NbtString.of(spellId))) {
-            list.add(NbtString.of(spellId));
-        }
-        nbt.put("SpellboundSpells", list);
-        spellbook.setNbt(nbt);
-        setStack(SPELLBOOK_SLOT, spellbook);
-
-        if (world instanceof ServerWorld serverWorld) {
-            PlayerEntity crafter = null;
-            for (ServerPlayerEntity player : serverWorld.getPlayers(p -> true)) {
-                crafter = player;
-                break;
+        if (spellbook.isOf(Registries.ITEM.get(new Identifier("patchouli:guide_book")))) {
+            NbtCompound nbt = spellbook.getOrCreateNbt();
+            NbtList list = nbt.getList("SpellboundSpells", NbtElement.STRING_TYPE);
+            if (!list.contains(NbtString.of(spellId))) {
+                list.add(NbtString.of(spellId));
             }
+            nbt.put("SpellboundSpells", list);
+            spellbook.setNbt(nbt);
+            setStack(SPELLBOOK_SLOT, spellbook);
 
-            if (crafter instanceof ServerPlayerEntity serverPlayer) {
-                String cleanSpellId = spellId.contains(":") ? spellId.split(":")[1] : spellId;
-                Advancement advancement = serverWorld.getServer().getAdvancementLoader()
-                    .get(new Identifier("spellbound", "master_" + cleanSpellId.toLowerCase()));
-                if (advancement != null) {
-                    AdvancementProgress progress = serverPlayer.getAdvancementTracker().getProgress(advancement);
-                    for (String criterion : progress.getUnobtainedCriteria()) {
-                        serverPlayer.getAdvancementTracker().grantCriterion(advancement, criterion);
+            if (world instanceof ServerWorld serverWorld) {
+                PlayerEntity crafter = null;
+                for (ServerPlayerEntity player : serverWorld.getPlayers(p -> true)) {
+                    crafter = player;
+                    break;
+                }
+
+                if (crafter instanceof ServerPlayerEntity serverPlayer) {
+                    String cleanSpellId = spellId.contains(":") ? spellId.split(":")[1] : spellId;
+                    Advancement advancement = serverWorld.getServer().getAdvancementLoader()
+                        .get(new Identifier("spellbound", "master_" + cleanSpellId.toLowerCase()));
+                    if (advancement != null) {
+                        AdvancementProgress progress = serverPlayer.getAdvancementTracker().getProgress(advancement);
+                        for (String criterion : progress.getUnobtainedCriteria()) {
+                            serverPlayer.getAdvancementTracker().grantCriterion(advancement, criterion);
+                        }
                     }
                 }
             }
+        } else if (spellbook.isOf(Items.PAPER)) {
+            ItemStack scrollStack = new ItemStack(SCROLL);
+
+            if (scrollStack.getItem() instanceof Scroll scroll) {
+                scroll.setStoredSpell(scrollStack, SpellRegistry.get(spellId));
+            }
+
+            setStack(SPELLBOOK_SLOT, scrollStack);
         }
 
         for (int i = 0; i < 8; i++) removeStack(i, 1);

@@ -66,7 +66,7 @@ public class MagicWorkbenchBlock extends BlockWithEntity implements BlockEntityP
     ) {
         return world.isClient() ? null :
             checkType(type, ModBlockEntities.MAGIC_WORKBENCH_BLOCK_ENTITY,
-                MagicWorkbenchBlockEntity::tick);
+                (world1, pos, state1, blockEntity) -> MagicWorkbenchBlockEntity.tick(world1, blockEntity));
     }
 
 }
