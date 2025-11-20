@@ -25,6 +25,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -102,6 +103,11 @@ public class Spellbound implements ModInitializer {
         ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player, origin, destination) -> TeleportDataSyncS2CPacket.send(player));
 
         ModRecipes.registerRecipes();
+
+        ServerPlayNetworking.registerGlobalReceiver(MasteredAdvancementsS2CPacket.ID, (server, player, handler, buf, sender) -> {});
+
+        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerManager().getPlayerList().forEach(player -> MasteredAdvancementsS2CPacket.send(player, (ServerWorld) player.getWorld())));
+
 
         LOGGER.info("Hello Fabric world!");
 	}

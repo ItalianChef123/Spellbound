@@ -50,5 +50,8 @@
 
   "itemGroup.spellbound": "Spellbound",
 
-  "tooltip.spellbound.scroll.contains": "Contains: %s"
+  "tooltip.spellbound.scroll.contains": "Contains: %s",
+
+  "spell_loadout_screen.title.mastered_spells": "Mastered Spells",
+  "spell_loadout_screen.title.loaded_spells": "Loaded Spells"
 }

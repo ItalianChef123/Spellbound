@@ -2,6 +2,9 @@ package italianchef123.spellbound.Items;
 
 import italianchef123.spellbound.Spells.Spell;
 import italianchef123.spellbound.Spells.SpellRegistry;
+import italianchef123.spellbound.blocks.ModBlocks;
+import italianchef123.spellbound.screen.SpellLoadoutScreen;
+import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -13,7 +16,10 @@ import net.minecraft.nbt.NbtInt;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import vazkii.patchouli.common.item.ItemModBook;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,12 +61,26 @@ public class Wand extends Item {
 
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         assert MinecraftClient.getInstance().player != null;
+        HitResult raycast = user.raycast(5.0d, 1.0f, false);
+
+        if (raycast.getType() == HitResult.Type.BLOCK ) {
+            BlockPos blockPos = BlockPos.ofFloored(raycast.getPos());
+            BlockState block = user.getWorld().getBlockState(blockPos);
+            if (block.getBlock().equals(ModBlocks.MAGIC_WORKBENCH) && user.getOffHandStack().getItem() instanceof ItemModBook) {
+                if (user.getWorld().isClient) {
+                    MinecraftClient client = MinecraftClient.getInstance();
+                    client.execute(() -> client.setScreen(new SpellLoadoutScreen(user)));
+                }
+                return TypedActionResult.success(user.getMainHandStack());
+            }
+        }
+
         if (!getSpells(MinecraftClient.getInstance().player.getMainHandStack()).isEmpty()) {
             Spell currentSpell = getSpells(MinecraftClient.getInstance().player.getMainHandStack()).get(getIndex(MinecraftClient.getInstance().player.getMainHandStack()));
             if (currentSpell.powerLevel <= this.powerLevel) {
                 currentSpell.cast(user);
             }
-            return TypedActionResult.pass(user.getMainHandStack());
+            return TypedActionResult.success(user.getMainHandStack());
         }
         return TypedActionResult.fail(user.getMainHandStack());
     }
@@ -89,17 +109,40 @@ public class Wand extends Item {
         return spells;
     }
 
-    public static Integer getIndex(ItemStack stack) {
+    public static int getIndex(ItemStack stack) {
         NbtCompound nbt = stack.getOrCreateNbt();
-        return nbt.getInt("spell_index");
+        int index = nbt.getInt("spell_index");
+
+        List<Spell> spells = getSpells(stack);
+        if (spells.isEmpty()) {
+            setIndex(stack, 0);
+            return 0;
+        }
+
+        if (index < 0) {
+            setIndex(stack, 0);
+            return 0;
+        }
+
+        if (index >= spells.size()) {
+            index = spells.size() - 1;
+            setIndex(stack, index);
+        }
+
+        return index;
     }
-    //TODO: Make sure you remove once you've added functionality for the spell workbench, e.g. adding and removing spells
+
     @Override
     public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
         if (!world.isClient && entity instanceof PlayerEntity) {
             if (!stack.hasNbt()) {
-                setSpells(stack, getAllSpellsList());
+                setSpells(stack, new ArrayList<>());
             }
         }
+    }
+
+    public static void setIndex(ItemStack stack, int index) {
+        NbtCompound nbt = stack.getOrCreateNbt();
+        nbt.putInt("spell_index", index);
     }
 }

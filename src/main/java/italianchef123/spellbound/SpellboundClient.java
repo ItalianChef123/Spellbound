@@ -1,6 +1,7 @@
 package italianchef123.spellbound;
 
 import italianchef123.spellbound.Items.Wand;
+import italianchef123.spellbound.Server.MasteredAdvancementsS2CPacket;
 import italianchef123.spellbound.Server.SyncManaPacket;
 import italianchef123.spellbound.Server.TeleportDataSyncS2CPacket;
 import italianchef123.spellbound.screen.GreenhouseScreen;
@@ -27,6 +28,10 @@ public class SpellboundClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(
             TeleportDataSyncS2CPacket.ID,
             (client, handler, buf, responseSender) -> TeleportDataSyncS2CPacket.receive(client, buf, responseSender)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+            MasteredAdvancementsS2CPacket.ID,
+            (client, handler, buf, responseSender) -> MasteredAdvancementsS2CPacket.receive(client, buf)
         );
 
         HandledScreens.register(ModScreenHandlers.MAGIC_WORKBENCH_SCREEN_HANDLER, MagicWorkbenchScreen::new);
