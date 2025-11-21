@@ -1,5 +1,6 @@
 package italianchef123.spellbound.Spells;
 
+import italianchef123.spellbound.Server.ManaManager;
 import italianchef123.spellbound.Server.TeleportDataSyncS2CPacket;
 import italianchef123.spellbound.util.IEntityDataSaver;
 import italianchef123.spellbound.util.PlayerTeleportData;
@@ -78,6 +79,7 @@ public class TeleportManager {
                 }
 
                 PlayerTeleportData.addTeleportLocation((IEntityDataSaver) player, data.location, data.name, player.getWorld());
+                ManaManager.addMana(player, -100);
                 TeleportDataSyncS2CPacket.send(player);
 
                 return true;

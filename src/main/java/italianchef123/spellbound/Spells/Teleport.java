@@ -27,11 +27,13 @@ public class Teleport extends Spell{
 
     private void addTeleportLocation(PlayerEntity player) {
         if (!(player instanceof ServerPlayerEntity serverPlayer)) return;
-        MinecraftClient.getInstance().execute(() -> MinecraftClient.getInstance().setScreen(new WaypointNamingScreen(player, name -> TeleportManager.scheduleTeleport(serverPlayer, player.getPos(), name))));
+        if (ManaManager.getMana(player) == 100) {
+            MinecraftClient.getInstance().execute(() -> MinecraftClient.getInstance().setScreen(new WaypointNamingScreen(player, name -> TeleportManager.scheduleTeleport(serverPlayer, player.getPos(), name))));
+        }
     }
 
     private void openTeleportScreen(PlayerEntity player) {
-        if (player.getWorld().isClient) {
+        if (player.getWorld().isClient && ManaManager.getMana(player) >= 50) {
             MinecraftClient client = MinecraftClient.getInstance();
             client.execute(() -> client.setScreen(new TeleportScreen(player)));
         }

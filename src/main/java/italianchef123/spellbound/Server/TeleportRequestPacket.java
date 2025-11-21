@@ -106,6 +106,7 @@ public class TeleportRequestPacket {
                     destWorld.spawnParticles(ParticleTypes.END_ROD, data.location.x, data.location.y + 0.2, data.location.z, 40, 0.3, 0.1, 0.3, 0.01);
                     destWorld.spawnParticles(ParticleTypes.ENCHANT, data.location.x, data.location.y + 0.2, data.location.z, 100, 0.5, 0.1, 0.5, 0.05);
                 });
+                ManaManager.addMana(player, -50);
                 return true;
             }
 
