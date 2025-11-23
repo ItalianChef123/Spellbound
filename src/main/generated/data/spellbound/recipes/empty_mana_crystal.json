@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    }
+  },
+  "pattern": [
+    " g ",
+    "aga",
+    " g "
+  ],
+  "result": {
+    "item": "spellbound:empty_mana_crystal"
+  },
+  "show_notification": true
+}

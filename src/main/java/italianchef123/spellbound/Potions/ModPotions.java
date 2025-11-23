@@ -1,7 +1,7 @@
 package italianchef123.spellbound.Potions;
 
+import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.Spellbound;
-import italianchef123.spellbound.blocks.ModBlocks;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.item.Items;
 import net.minecraft.potion.Potion;
@@ -26,7 +26,7 @@ public class ModPotions {
     }
 
     public static void registerPotionRecipes() {
-        BrewingRecipeRegistry.registerPotionRecipe(Potions.AWKWARD, ModBlocks.DESERT_ROSE.asItem(), ModPotions.INSTANT_MANA);
+        BrewingRecipeRegistry.registerPotionRecipe(Potions.AWKWARD, ModItems.FULL_MANA_CRYSTAL, ModPotions.INSTANT_MANA);
         BrewingRecipeRegistry.registerPotionRecipe(ModPotions.INSTANT_MANA, Items.REDSTONE, ModPotions.MANA_REGENERATION);
         BrewingRecipeRegistry.registerPotionRecipe(ModPotions.INSTANT_MANA, Items.GLOWSTONE_DUST, ModPotions.STRONG_INSTANT_MANA);
         BrewingRecipeRegistry.registerPotionRecipe(ModPotions.MANA_REGENERATION, Items.GLOWSTONE_DUST, ModPotions.STRONG_MANA_REGENERATION);

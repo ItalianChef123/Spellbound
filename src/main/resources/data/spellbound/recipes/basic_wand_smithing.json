@@ -1,7 +1,7 @@
 {
   "type": "minecraft:smithing_transform",
   "addition": {
-    "item": "spellbound:desert_rose"
+    "item": "spellbound:empty_mana_crystal"
   },
   "base": {
     "item": "minecraft:stick"
@@ -10,6 +10,6 @@
     "item": "spellbound:basic_wand"
   },
   "template": {
-    "item": "spellbound:desert_rose"
+    "item": "spellbound:empty_mana_crystal"
   }
 }

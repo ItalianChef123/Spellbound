@@ -1,5 +1,5 @@
 - [ ] Add flowers
-- [ ] Update Magic Workbench
+- [x] Update Magic Workbench
 - [x] Make Witches drop low level spell scrolls
 - [ ] Add Mana Crystal
 - [ ] Change Mana Potion Recipes

@@ -33,6 +33,9 @@
   "item.spellbound.runic_wand_upgrade_template": "Runic Wand Upgrade Template",
   "item.spellbound.dragon_wand_upgrade_template": "Dragon Wand Upgrade Template",
 
+  "item.spellbound.empty_mana_crystal": "Empty Mana Crystal",
+  "item.spellbound.full_mana_crystal": "Full Mana Crystal",
+
   "block.spellbound.magic_workbench": "Magic Workbench",
   "block.spellbound.greenhouse": "Greenhouse",
   "block.spellbound.desert_rose": "Desert Rose",

@@ -21,6 +21,9 @@ public class ModItems {
     public static Item RUNIC_WAND_UPGRADE_TEMPLATE = registerItem("runic_wand_upgrade_template", new Item(new Item.Settings().rarity(Rarity.RARE).maxCount(64)));
     public static Item DRAGON_WAND_UPGRADE_TEMPLATE = registerItem("dragon_wand_upgrade_template", new Item(new Item.Settings().rarity(Rarity.EPIC).maxCount(64)));
 
+    public static Item EMPTY_MANA_CRYSTAL = registerItem("empty_mana_crystal", new EmptyManaCrystal(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(64)));
+    public static Item FULL_MANA_CRYSTAL = registerItem("full_mana_crystal", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(64)));
+
     public static void initialise() {
     }
 

@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_desert_rose": {
+    "has_empty_mana_crystal": {
       "conditions": {
         "items": [
           {
             "items": [
-              "spellbound:desert_rose"
+              "spellbound:empty_mana_crystal"
             ]
           }
         ]
@@ -22,7 +22,7 @@
   },
   "requirements": [
     [
-      "has_desert_rose",
+      "has_empty_mana_crystal",
       "has_the_recipe"
     ]
   ],

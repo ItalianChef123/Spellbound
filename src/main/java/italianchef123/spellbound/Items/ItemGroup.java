@@ -36,6 +36,8 @@ public class ItemGroup {
             itemGroup.add(ModItems.ARCANE_WAND_UPGRADE_TEMPLATE);
             itemGroup.add(ModItems.RUNIC_WAND_UPGRADE_TEMPLATE);
             itemGroup.add(ModItems.DRAGON_WAND_UPGRADE_TEMPLATE);
+            itemGroup.add(ModItems.EMPTY_MANA_CRYSTAL);
+            itemGroup.add(ModItems.FULL_MANA_CRYSTAL);
         });
     }
 }
