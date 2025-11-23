@@ -1,8 +1,8 @@
 - [ ] Add flowers
 - [x] Update Magic Workbench
 - [x] Make Witches drop low level spell scrolls
-- [ ] Add Mana Crystal
-- [ ] Change Mana Potion Recipes
+- [x] Add Mana Crystal
+- [x] Change Mana Potion Recipes
 - [ ] Add Greenhouse
 - [x] Add natural mana regeneration
 - [ ] Add potions to level up max mana
