@@ -1,9 +1,9 @@
-- [ ] Add flowers
+- [ ] Add flowers - Diamond
 - [x] Update Magic Workbench
 - [x] Make Witches drop low level spell scrolls
-- [ ] Add Mana Crystal
-- [ ] Change Mana Potion Recipes
-- [ ] Add Greenhouse
+- [x] Add Mana Crystal
+- [x] Change Mana Potion Recipes
+- [ ] Add Greenhouse - Diamond
 - [x] Add natural mana regeneration
 - [ ] Add potions to level up max mana
 - [ ] Add uses for vanilla flowers
