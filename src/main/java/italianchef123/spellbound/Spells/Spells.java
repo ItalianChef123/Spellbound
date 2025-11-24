@@ -10,5 +10,6 @@ public class Spells {
         SpellRegistry.register(new Telekinesis(30, "spellbound:telekinesis", "Telekinesis", 3));
         SpellRegistry.register(new FireBreath(1, "spellbound:fire_breath", "Fire Breath", 1));
         SpellRegistry.register(new Teleport(50, "spellbound:teleport", "Teleport", 5));
+        SpellRegistry.register(new Extraction(5, "spellbound:extraction", "Extraction", 1));
     }
 }

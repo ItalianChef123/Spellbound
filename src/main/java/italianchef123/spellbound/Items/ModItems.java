@@ -24,6 +24,8 @@ public class ModItems {
     public static Item EMPTY_MANA_CRYSTAL = registerItem("empty_mana_crystal", new EmptyManaCrystal(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(64)));
     public static Item FULL_MANA_CRYSTAL = registerItem("full_mana_crystal", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(64)));
 
+    public static Item FROST_ESSENCE = registerItem("frost_essence", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(16)));
+
     public static void initialise() {
     }
 

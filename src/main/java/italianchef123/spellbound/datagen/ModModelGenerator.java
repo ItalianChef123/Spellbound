@@ -29,5 +29,6 @@ public class ModModelGenerator extends FabricModelProvider {
         itemModelGenerator.register(ModItems.DRAGON_WAND_UPGRADE_TEMPLATE, Models.GENERATED);
         itemModelGenerator.register(ModItems.EMPTY_MANA_CRYSTAL, Models.GENERATED);
         itemModelGenerator.register(ModItems.FULL_MANA_CRYSTAL, Models.GENERATED);
+        itemModelGenerator.register(ModItems.FROST_ESSENCE, Models.GENERATED);
     }
 }
