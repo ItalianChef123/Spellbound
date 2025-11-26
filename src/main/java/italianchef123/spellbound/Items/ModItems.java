@@ -1,6 +1,7 @@
 package italianchef123.spellbound.Items;
 
 import italianchef123.spellbound.Spellbound;
+import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -25,6 +26,8 @@ public class ModItems {
     public static Item FULL_MANA_CRYSTAL = registerItem("full_mana_crystal", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(64)));
 
     public static Item FROST_ESSENCE = registerItem("frost_essence", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(16)));
+
+    public static Item TEST_MANA_LEVELUP = registerItem("test_mana_levelup", new MaxManaLevelUpConsumable(new FabricItemSettings(), 500));
 
     public static void initialise() {
     }

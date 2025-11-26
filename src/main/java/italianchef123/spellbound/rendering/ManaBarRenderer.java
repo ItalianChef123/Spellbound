@@ -22,7 +22,7 @@ public class ManaBarRenderer {
         int height = client.getWindow().getScaledHeight();
 
         float mana = ManaManager.getMana(client.player);
-        float maxMana = 100.0f;
+        float maxMana = ManaManager.getMaxMana(client.player);
         float manaFraction = (maxMana - mana) / maxMana;
         float manaBarHeight = manaFraction * 54;
 
@@ -31,7 +31,7 @@ public class ManaBarRenderer {
         BufferBuilder buffer = tessellator.getBuffer();
 
         assert client.player != null;
-        if (client.player.getMainHandStack().getItem() instanceof Wand || ManaManager.getMana(client.player) < 100) {
+        if (client.player.getMainHandStack().getItem() instanceof Wand || ManaManager.getMana(client.player) < maxMana) {
             buffer.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
 
             buffer.vertex(transformationMatrix, width - 14, height - 5, 0).color(0xFF2834B0).next();
