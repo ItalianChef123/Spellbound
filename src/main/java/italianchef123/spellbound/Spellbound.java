@@ -12,20 +12,10 @@ import italianchef123.spellbound.blocks.ModBlocks;
 import italianchef123.spellbound.recipe.ModRecipes;
 import italianchef123.spellbound.screen.screenhandlers.ModScreenHandlers;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
-import italianchef123.spellbound.util.IEntityDataSaver;
 import italianchef123.spellbound.util.ModCommands;
 import italianchef123.spellbound.util.ModLootTableModifiers;
-import italianchef123.spellbound.util.PlayerTeleportData;
 import italianchef123.spellbound.world.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
-
-import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.server.world.ServerWorld;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -56,12 +46,7 @@ public class Spellbound implements ModInitializer {
 
 		ModBlocks.initialize();
 
-		ServerPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (server, player, handler, buf, responseSender) -> SyncManaPacket.receive(MinecraftClient.getInstance(), buf, responseSender));
-
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-			ServerPlayerEntity player = handler.getPlayer();
-			SyncManaPacket.send(player);
-		});
+        ModServerNetworking.initialize();
 
 		ModCommands.initialise();
 
@@ -77,37 +62,12 @@ public class Spellbound implements ModInitializer {
         Spells.initialise();
 
         ModLootTableModifiers.modifyLootTables();
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-                if (player.getWorld().getTime() % 5 == 0) {
-                    ManaManager.addMana(player, 1);
-                }
-            }
-        });
 
         TeleportRequestPacket.register();
         TeleportRequestPacket.init();
         TeleportManager.init();
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            ServerPlayerEntity player = handler.getPlayer();
-            TeleportDataSyncS2CPacket.send(player);
-        });
-        ServerPlayNetworking.registerGlobalReceiver(TeleportDeleteC2SPacket.ID, (server, player, handler, buf, responseSender) -> {
-            String name = buf.readString();
-            server.execute(() -> {
-                if (player instanceof IEntityDataSaver saver) {
-                    PlayerTeleportData.removeTeleportLocation(saver, name, player);
-                }
-            });
-        });
-        ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player, origin, destination) -> TeleportDataSyncS2CPacket.send(player));
 
         ModRecipes.registerRecipes();
-
-        ServerPlayNetworking.registerGlobalReceiver(MasteredAdvancementsS2CPacket.ID, (server, player, handler, buf, sender) -> {});
-
-        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerManager().getPlayerList().forEach(player -> MasteredAdvancementsS2CPacket.send(player, (ServerWorld) player.getWorld())));
-
 
         LOGGER.info("Hello Fabric world!");
 	}
