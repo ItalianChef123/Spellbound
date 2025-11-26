@@ -10,7 +10,6 @@ import italianchef123.spellbound.Spells.TeleportManager;
 import italianchef123.spellbound.blocks.entity.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
 import italianchef123.spellbound.recipe.ModRecipes;
-import italianchef123.spellbound.screen.screenhandlers.ModScreenHandlers;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import italianchef123.spellbound.util.ModCommands;
 import italianchef123.spellbound.util.ModLootTableModifiers;
@@ -51,7 +50,6 @@ public class Spellbound implements ModInitializer {
 		ModCommands.initialise();
 
 		ModBlockEntities.registerBlockEntities();
-		ModScreenHandlers.registerScreenHandlers();
 
 		SpellboundTickHandler.initialise();
 

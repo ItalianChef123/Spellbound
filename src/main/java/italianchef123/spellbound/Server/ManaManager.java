@@ -4,6 +4,25 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
 
 public class ManaManager {
+    public static void setMaxMana(PlayerEntity player, int maxMana) {
+        if (player instanceof ManaAcessor accessor) {
+            System.out.println("[Spellbound] ManaManager.setMaxMana called for " + player.getName().getString() + " to " + maxMana);
+            accessor.setMaxMana(maxMana);
+
+            if (player instanceof ServerPlayerEntity serverPlayer) {
+                System.out.println("[Spellbound] Sending SyncMaxManaPacket to client");
+                SyncMaxManaPacket.send(serverPlayer);
+            }
+        }
+    }
+
+    public static int getMaxMana(PlayerEntity player) {
+        if (player instanceof ManaAcessor accessor) {
+            return accessor.getMaxMana();
+        }
+        return 100;
+    }
+
     public static float getMana(PlayerEntity player) {
         if (player instanceof ManaAcessor accessor) {
             return accessor.getMana();

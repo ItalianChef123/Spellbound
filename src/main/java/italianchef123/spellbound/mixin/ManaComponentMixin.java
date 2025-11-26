@@ -12,17 +12,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(PlayerEntity.class)
 public class ManaComponentMixin implements ManaAcessor {
     @Unique
-    private float mana = 100.0f; // Default mana value
+    private int maxMana = 100;
+    @Unique
+    private float mana = maxMana;
 
     @Inject(method = "writeCustomDataToNbt", at = @At("HEAD"))
     private void saveManaData(NbtCompound nbt, CallbackInfo ci) {
         nbt.putFloat("mana", this.mana);
+        nbt.putInt("maxMana", this.maxMana);
     }
 
     @Inject(method = "readCustomDataFromNbt", at = @At("HEAD"))
     private void loadManaData(NbtCompound nbt, CallbackInfo ci) {
         if (nbt.contains("mana")) {
             this.mana = nbt.getFloat("mana");
+        }
+        if (nbt.contains("maxMana")) {
+            this.maxMana = nbt.getInt("maxMana");
         }
     }
 
@@ -33,12 +39,21 @@ public class ManaComponentMixin implements ManaAcessor {
 
     @Override
     public void setMana(float mana) {
-        if (mana > 100) {
-            this.mana = 100;
+        if (mana > this.maxMana) {
+            this.mana = this.maxMana;
         } else if (mana < 0) {
             this.mana = 0;
         } else {
             this.mana = mana;
         }
+    }
+
+    @Override
+    public int getMaxMana() {
+        return this.maxMana;
+    }
+
+    public void setMaxMana(int maxMana) {
+        this.maxMana = Math.max(maxMana, 0);
     }
 }

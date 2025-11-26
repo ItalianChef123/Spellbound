@@ -13,10 +13,17 @@ import net.minecraft.server.world.ServerWorld;
 public class ModServerNetworking {
     public static void initialize() {
         ServerPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (server, player, handler, buf, responseSender) -> SyncManaPacket.receive(MinecraftClient.getInstance(), buf, responseSender));
+        assert SyncMaxManaPacket.ID != null;
+        ServerPlayNetworking.registerGlobalReceiver(SyncMaxManaPacket.ID, (server, player, handler, buf, responseSender) -> SyncMaxManaPacket.receive(MinecraftClient.getInstance(), buf));
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayerEntity player = handler.getPlayer();
             SyncManaPacket.send(player);
+        });
+
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayerEntity player = handler.getPlayer();
+            SyncMaxManaPacket.send(player);
         });
 
 
