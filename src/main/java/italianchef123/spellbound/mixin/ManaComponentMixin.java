@@ -1,6 +1,8 @@
 package italianchef123.spellbound.mixin;
 
-import italianchef123.spellbound.Server.ManaAcessor;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
+import it.unimi.dsi.fastutil.ints.IntList;
+import italianchef123.spellbound.Server.ManaAccessor;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import org.spongepowered.asm.mixin.Mixin;
@@ -10,11 +12,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(PlayerEntity.class)
-public class ManaComponentMixin implements ManaAcessor {
+public class ManaComponentMixin implements ManaAccessor {
     @Unique
     private int maxMana = 100;
     @Unique
     private float mana = maxMana;
+    @Unique
+    private int manaRegenAmount = 1;
+    @Unique
+    private int manaRegenFrequency = 5;
 
     @Inject(method = "writeCustomDataToNbt", at = @At("HEAD"))
     private void saveManaData(NbtCompound nbt, CallbackInfo ci) {
@@ -55,5 +61,15 @@ public class ManaComponentMixin implements ManaAcessor {
 
     public void setMaxMana(int maxMana) {
         this.maxMana = Math.max(maxMana, 0);
+    }
+
+    @Override
+    public IntList getManaRegen() {
+        return new IntArrayList(new int[]{this.manaRegenAmount, this.manaRegenFrequency});
+    }
+
+    public void setManaRegen(int manaRegenAmount, int manaRegenFrequency) {
+        this.manaRegenAmount = Math.max(manaRegenAmount, 0);
+        this.manaRegenFrequency = Math.max(manaRegenFrequency, 0);
     }
 }

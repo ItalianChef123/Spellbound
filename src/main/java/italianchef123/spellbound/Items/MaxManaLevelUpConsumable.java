@@ -20,10 +20,7 @@ public class MaxManaLevelUpConsumable extends Item {
     @Override
     public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
         if (!world.isClient && user instanceof PlayerEntity player) {
-            int oldMax = ManaManager.getMaxMana(player);
             ManaManager.setMaxMana(player, maxMana);
-            System.out.println("[Spellbound] Food applied maxMana change to " + user.getName().getString() +
-                " oldMax=" + oldMax + " newMax=" + ManaManager.getMaxMana(player));
         }
         return super.finishUsing(stack, world, user);
     }

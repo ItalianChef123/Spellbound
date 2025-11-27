@@ -27,7 +27,8 @@ public class ModItems {
 
     public static Item FROST_ESSENCE = registerItem("frost_essence", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(16)));
 
-    public static Item TEST_MANA_LEVELUP = registerItem("test_mana_levelup", new MaxManaLevelUpConsumable(new FabricItemSettings(), 500));
+    public static MaxManaLevelUpConsumable TEST_MANA_LEVELUP = (MaxManaLevelUpConsumable) registerItem("test_mana_levelup", new MaxManaLevelUpConsumable(new FabricItemSettings(), 500));
+    public static ManaRegenLevelUpConsumable TEST_MANA_REGEN_LEVELUP = (ManaRegenLevelUpConsumable) registerItem("test_mana_regen_levelup", new ManaRegenLevelUpConsumable(new FabricItemSettings(), 100, 1));
 
     public static void initialise() {
     }

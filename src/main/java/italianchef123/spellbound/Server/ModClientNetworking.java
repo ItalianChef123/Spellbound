@@ -9,7 +9,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class ModClientNetworking {
     public static void initialise() {
-        ClientPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (client, handler, buf, responseSender) -> SyncManaPacket.receive(client, buf, responseSender));
+        ClientPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (client, handler, buf, responseSender) -> SyncManaPacket.receive(client, buf));
         ClientPlayNetworking.registerGlobalReceiver(
             TeleportDataSyncS2CPacket.ID,
             (client, handler, buf, responseSender) -> TeleportDataSyncS2CPacket.receive(client, buf, responseSender)
@@ -19,6 +19,12 @@ public class ModClientNetworking {
             SyncMaxManaPacket.ID,
             (client, handler, buf, responseSender) -> SyncMaxManaPacket.receive(client, buf)
         );
+        assert SyncManaRegenPacket.ID != null;
+        ClientPlayNetworking.registerGlobalReceiver(
+            SyncManaRegenPacket.ID,
+            (client, handler, buf, responseSender) -> SyncManaRegenPacket.receive(client, buf)
+        );
+
         ClientPlayNetworking.registerGlobalReceiver(
             MasteredAdvancementsS2CPacket.ID,
             (client, handler, buf, responseSender) -> MasteredAdvancementsS2CPacket.receive(client, buf)

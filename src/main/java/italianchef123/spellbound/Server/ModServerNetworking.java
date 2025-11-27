@@ -12,7 +12,7 @@ import net.minecraft.server.world.ServerWorld;
 
 public class ModServerNetworking {
     public static void initialize() {
-        ServerPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (server, player, handler, buf, responseSender) -> SyncManaPacket.receive(MinecraftClient.getInstance(), buf, responseSender));
+        ServerPlayNetworking.registerGlobalReceiver(SyncManaPacket.ID, (server, player, handler, buf, responseSender) -> SyncManaPacket.receive(MinecraftClient.getInstance(), buf));
         assert SyncMaxManaPacket.ID != null;
         ServerPlayNetworking.registerGlobalReceiver(SyncMaxManaPacket.ID, (server, player, handler, buf, responseSender) -> SyncMaxManaPacket.receive(MinecraftClient.getInstance(), buf));
 
@@ -26,11 +26,16 @@ public class ModServerNetworking {
             SyncMaxManaPacket.send(player);
         });
 
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayerEntity player = handler.getPlayer();
+            SyncManaRegenPacket.send(player);
+        });
+
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-                if (player.getWorld().getTime() % 5 == 0) {
-                    ManaManager.addMana(player, 1);
+                if (player.getWorld().getTime() % ManaManager.getManaRegen(player).getInt(1) == 0) {
+                    ManaManager.addMana(player, ManaManager.getManaRegen(player).getInt(0));
                 }
             }
         });

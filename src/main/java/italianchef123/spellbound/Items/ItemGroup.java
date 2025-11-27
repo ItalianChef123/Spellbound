@@ -40,6 +40,7 @@ public class ItemGroup {
             itemGroup.add(ModItems.FULL_MANA_CRYSTAL);
             itemGroup.add(ModItems.FROST_ESSENCE);
             itemGroup.add(ModItems.TEST_MANA_LEVELUP);
+            itemGroup.add(ModItems.TEST_MANA_REGEN_LEVELUP);
         });
     }
 }
