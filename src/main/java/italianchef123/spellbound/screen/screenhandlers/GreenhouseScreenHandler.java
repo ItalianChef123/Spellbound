@@ -14,7 +14,6 @@ import net.minecraft.screen.slot.Slot;
 
 public class GreenhouseScreenHandler extends ScreenHandler {
     private final Inventory inventory;
-    private final PropertyDelegate propertyDelegate;
     public final GreenhouseBlockEntity blockEntity;
 
     public GreenhouseScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
@@ -26,7 +25,6 @@ public class GreenhouseScreenHandler extends ScreenHandler {
         checkSize((Inventory) blockEntity, 2);
         this.inventory = (Inventory) blockEntity;
         inventory.onOpen(playerInventory.player);
-        this.propertyDelegate = arrayPropertyDelegate;
         this.blockEntity = (GreenhouseBlockEntity) blockEntity;
 
         this.addSlot(new Slot(inventory, 0, 80, 11));
@@ -38,19 +36,11 @@ public class GreenhouseScreenHandler extends ScreenHandler {
         addProperties(arrayPropertyDelegate);
     }
 
-    public int getScaledProgress() {
-        int progress = this.propertyDelegate.get(0);
-        int maxProgress = this.propertyDelegate.get(1);
-        int progressArrowSize = 26;
-
-        return maxProgress != 0 && progress !=  0 ? progress + progressArrowSize / maxProgress : 0;
-    }
-
     @Override
     public ItemStack quickMove(PlayerEntity player, int invSlot) {
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(invSlot);
-        if (slot != null && slot.hasStack()) {
+        if (slot.hasStack()) {
             ItemStack originalStack = slot.getStack();
             newStack = originalStack.copy();
             if (invSlot < this.inventory.size()) {
@@ -78,14 +68,14 @@ public class GreenhouseScreenHandler extends ScreenHandler {
     private void addPlayerInventory(PlayerInventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 125 + i * 18));
             }
         }
     }
 
     private void addPlayerHotbar(PlayerInventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 * i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 183));
         }
     }
 }
