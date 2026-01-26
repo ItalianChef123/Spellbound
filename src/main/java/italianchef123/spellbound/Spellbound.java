@@ -9,6 +9,7 @@ import italianchef123.spellbound.Spells.Spells;
 import italianchef123.spellbound.Spells.TeleportManager;
 import italianchef123.spellbound.blocks.entity.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
+import italianchef123.spellbound.blocks.flower.Flowers;
 import italianchef123.spellbound.recipe.ModRecipes;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import italianchef123.spellbound.util.ModCommands;
@@ -58,6 +59,7 @@ public class Spellbound implements ModInitializer {
         ItemGroup.initialise();
 
         Spells.initialise();
+		Flowers.initialise();
 
         ModLootTableModifiers.modifyLootTables();
 

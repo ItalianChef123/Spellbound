@@ -142,3 +142,13 @@ chrysanthemum flower - related to fire (haven't chosen biome yet)
 1. deep_dark
 
 2. dripstone_caves
+
+
+
+
+
+
+wormwood void essence 
+Larkspur breeze essence 
+asphodel death essence 
+Sorrel healing essence 

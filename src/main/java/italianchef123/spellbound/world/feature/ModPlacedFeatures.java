@@ -17,6 +17,10 @@ public class ModPlacedFeatures {
     public static final RegistryKey<PlacedFeature> DESERT_ROSE_PLACED = registerKey("desert_rose_placed");
     public static final RegistryKey<PlacedFeature> SNOW_DROP_PLACED = registerKey("snow_drop_placed");
     public static final RegistryKey<PlacedFeature> MARSH_MARIGOLD_PLACED = registerKey("marsh_marigold_placed");
+    public static final RegistryKey<PlacedFeature> SORREL_PLACED = registerKey("sorrel_placed");
+    public static final RegistryKey<PlacedFeature> ASPHODEL_PLACED = registerKey("asphodel_placed");
+    public static final RegistryKey<PlacedFeature> LARKSPUR_PLACED = registerKey("larkspur");
+    public static final RegistryKey<PlacedFeature> WORMWOOD_PLACED = registerKey("wormwood_placed");
 
     public static void bootstrap(Registerable<PlacedFeature> context) {
         var configuredFeatureRegistryEntryLookup = context.getRegistryLookup(RegistryKeys.CONFIGURED_FEATURE);
@@ -32,6 +36,22 @@ public class ModPlacedFeatures {
         register(context, MARSH_MARIGOLD_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.MARSH_MARIGOLD),
             List.of(CountPlacementModifier.of(6), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
                 BiomePlacementModifier.of()));
+
+        register(context, SORREL_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.SORREL),
+                List.of(RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
+                        BiomePlacementModifier.of()));
+
+        register(context, ASPHODEL_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.ASPHODEL),
+                List.of(RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
+                        BiomePlacementModifier.of()));
+
+        register(context, LARKSPUR_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.LARKSPUR),
+                List.of(RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(),PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
+                        BiomePlacementModifier.of()));
+
+        register(context, WORMWOOD_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.WORMWOOD),
+                List.of(RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(),PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
+                        BiomePlacementModifier.of()));
     }
 
     public static List<PlacementModifier> makePatchPlacements(PlacementModifier countOrRarity) {

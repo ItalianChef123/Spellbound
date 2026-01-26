@@ -43,7 +43,10 @@
   "block.spellbound.desert_rose": "Desert Rose",
   "block.spellbound.marsh_marigold": "Marsh Marigold",
   "block.spellbound.snow_drop": "Snow Drop",
-
+  "block.spellbound.sorrel" : "Sorrel",
+  "block.spellbound.asphodel" : "Asphodel",
+  "block.spellbound.larkspur" : "Larkspur",
+  "block.spellbound.wormwood" : "Wormwood",
 
   "block.entity.greenhouse": "Greenhouse",
   "block.entity.magic_workbench": "Magic Workbench",

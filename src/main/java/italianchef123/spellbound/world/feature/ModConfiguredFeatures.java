@@ -14,6 +14,10 @@ public class ModConfiguredFeatures {
     public static final RegistryKey<ConfiguredFeature<?, ?>> DESERT_ROSE = registerKey("desert_rose");
     public static final RegistryKey<ConfiguredFeature<?, ?>> SNOW_DROP = registerKey("snow_drop");
     public static final RegistryKey<ConfiguredFeature<?, ?>> MARSH_MARIGOLD = registerKey("marsh_marigold");
+    public static final RegistryKey<ConfiguredFeature<?, ?>> SORREL = registerKey("sorel");
+    public static final RegistryKey<ConfiguredFeature<?, ?>> ASPHODEL = registerKey("asphodel");
+    public static final RegistryKey<ConfiguredFeature<?, ?>> LARKSPUR = registerKey("larkspur");
+    public static final RegistryKey<ConfiguredFeature<?, ?>> WORMWOOD = registerKey("wormwood");
 
     public static void bootstrap(Registerable<ConfiguredFeature<?, ?>> context) {
         register(context, DESERT_ROSE, Feature.FLOWER, new RandomPatchFeatureConfig(
@@ -24,6 +28,18 @@ public class ModConfiguredFeatures {
         ));
         register(context, MARSH_MARIGOLD, Feature.FLOWER, new RandomPatchFeatureConfig(
                 4, 20, 5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.MARSH_MARIGOLD)))
+        ));
+        register(context, SORREL, Feature.FLOWER, new RandomPatchFeatureConfig(
+                4, 20, 5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.SORREL)))
+        ));
+        register(context, ASPHODEL, Feature.FLOWER, new RandomPatchFeatureConfig(
+                4,20,5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.ASPHODEL)))
+        ));
+        register(context, LARKSPUR, Feature.FLOWER, new RandomPatchFeatureConfig(
+                4,20,5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.LARKSPUR)))
+        ));
+        register(context, WORMWOOD, Feature.FLOWER, new RandomPatchFeatureConfig(
+                4,20,5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.WORMWOOD)))
         ));
     }
         private static RandomPatchFeatureConfig createRandomPatchFeatureConfig(Block block, int tries) {

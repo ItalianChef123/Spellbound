@@ -1,9 +1,7 @@
 package italianchef123.spellbound.blocks;
 
 import italianchef123.spellbound.Spellbound;
-import italianchef123.spellbound.blocks.flower.DesertRose;
-import italianchef123.spellbound.blocks.flower.MarshMarigold;
-import italianchef123.spellbound.blocks.flower.SnowDrop;
+import italianchef123.spellbound.blocks.flower.*;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
@@ -15,7 +13,6 @@ import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.util.Identifier;
 
-import javax.xml.namespace.QName;
 
 
 public class ModBlocks {
@@ -62,4 +59,31 @@ public class ModBlocks {
     );
     public static final Block POTTED_MARSH_MARIGOLD = register( new FlowerPotBlock(MARSH_MARIGOLD, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
             "potted_marsh_marigold", false);
+
+    public static final Block SORREL = register(
+            new Sorrel(FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "sorrel", true
+    );
+    public static final Block POTTED_SORREL = register(new FlowerPotBlock(SORREL, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
+            "potted_sorrel", false);
+
+    public static final Block ASPHODEL = register(
+            new Asphodel(FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "asphodel", true
+    );
+
+    public static final Block POTTED_ASPHODEL = register(new FlowerPotBlock(ASPHODEL, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
+            "potted_asphodel", false);
+
+    public static final Block LARKSPUR = register(
+            new Larkspur(FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "larkspur", true
+    );
+    public static final Block POTTED_LARKSPUR = register(new FlowerPotBlock(LARKSPUR, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
+            "potted_larkspur", false);
+
+    public static final Block WORMWOOD = register(
+            new Wormwood(FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().nonOpaque()), "wormwood", true
+    );
+
+    public static final Block POTTED_WORMWOOD = register(new FlowerPotBlock(WORMWOOD, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
+            "potted_wormwood", false);
 }
+

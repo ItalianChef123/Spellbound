@@ -1,10 +1,11 @@
 package italianchef123.spellbound.Spells;
 
 import italianchef123.spellbound.Server.ManaManager;
-import italianchef123.spellbound.blocks.flower.ModFlower;
+import italianchef123.spellbound.blocks.flower.FlowerRegistry;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
@@ -22,12 +23,13 @@ public class Extraction extends Spell {
             if (hitResult.getType() == HitResult.Type.BLOCK) {
                 BlockPos blockPos = BlockPos.ofFloored(hitResult.getPos());
                 BlockState blockState = player.getWorld().getBlockState(blockPos);
-                if (blockState.getBlock() instanceof ModFlower flowerBlock) {
-                    player.giveItemStack(new ItemStack(flowerBlock.getEssence()));
-                        player.getWorld().setBlockState(blockPos, Blocks.AIR.getDefaultState());
+                Item essence = FlowerRegistry.get(blockState.getBlock());
+                if (!(essence == null)) {
+                    player.giveItemStack(new ItemStack(essence));
+                    player.getWorld().setBlockState(blockPos, Blocks.AIR.getDefaultState());
                     if (!player.isCreative()) ManaManager.addMana(player, -manaCost);
-                    }
                 }
             }
         }
     }
+}

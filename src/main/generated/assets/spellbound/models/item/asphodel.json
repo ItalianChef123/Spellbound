@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "spellbound:item/fire_essence"
+    "layer0": "spellbound:block/asphodel"
   }
 }

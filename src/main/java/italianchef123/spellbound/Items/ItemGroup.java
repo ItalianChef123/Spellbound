@@ -31,6 +31,10 @@ public class ItemGroup {
             itemGroup.add(ModBlocks.DESERT_ROSE);
             itemGroup.add(ModBlocks.SNOW_DROP);
             itemGroup.add(ModBlocks.MARSH_MARIGOLD);
+            itemGroup.add(ModBlocks.SORREL);
+            itemGroup.add(ModBlocks.ASPHODEL);
+            itemGroup.add(ModBlocks.LARKSPUR);
+            itemGroup.add(ModBlocks.WORMWOOD);
             itemGroup.add(ModBlocks.MAGIC_WORKBENCH);
             itemGroup.add(ModItems.APPRENTICE_WAND_UPGRADE_TEMPLATE);
             itemGroup.add(ModItems.ARCANE_WAND_UPGRADE_TEMPLATE);

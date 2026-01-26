@@ -1,0 +1,13 @@
+package italianchef123.spellbound.blocks.flower;
+
+import italianchef123.spellbound.Items.ModItems;
+import italianchef123.spellbound.blocks.ModBlocks;
+import net.minecraft.block.Blocks;
+import net.minecraft.item.Items;
+
+public class Flowers {
+    public static void initialise() {
+        FlowerRegistry.register(Blocks.POPPY, Items.BIRCH_SLAB);
+        FlowerRegistry.register(ModBlocks.SNOW_DROP, ModItems.FROST_ESSENCE);
+    }
+}
