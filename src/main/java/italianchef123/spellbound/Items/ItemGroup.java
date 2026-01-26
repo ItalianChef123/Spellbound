@@ -43,6 +43,10 @@ public class ItemGroup {
             itemGroup.add(ModItems.EMPTY_MANA_CRYSTAL);
             itemGroup.add(ModItems.FULL_MANA_CRYSTAL);
             itemGroup.add(ModItems.FROST_ESSENCE);
+            itemGroup.add(ModItems.HEALING_ESSENCE);
+            itemGroup.add(ModItems.VOID_ESSENCE);
+            itemGroup.add(ModItems.BREEZE_ESSENCE);
+            itemGroup.add(ModItems.DEATH_ESSENCE);
             itemGroup.add(ModItems.TEST_MANA_LEVELUP);
             itemGroup.add(ModItems.TEST_MANA_REGEN_LEVELUP);
         });
