@@ -34,5 +34,10 @@ public class ModModelGenerator extends FabricModelProvider {
         itemModelGenerator.register(ModItems.EMPTY_MANA_CRYSTAL, Models.GENERATED);
         itemModelGenerator.register(ModItems.FULL_MANA_CRYSTAL, Models.GENERATED);
         itemModelGenerator.register(ModItems.FROST_ESSENCE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.DEATH_ESSENCE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.BREEZE_ESSENCE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.HEALING_ESSENCE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.VOID_ESSENCE, Models.GENERATED);
+
     }
 }
