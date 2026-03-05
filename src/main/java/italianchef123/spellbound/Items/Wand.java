@@ -21,14 +21,15 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import vazkii.patchouli.common.item.ItemModBook;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Wand extends Item {
 
     public static List<Spell> getAllSpellsList() {
         return new ArrayList<>(SpellRegistry.getAllSpells().values());
     }
+
+    private static final Map<UUID, Integer> usingMap = new HashMap<>();
 
     public Integer powerLevel;
     public Integer numOfSlots;
@@ -64,6 +65,7 @@ public class Wand extends Item {
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         assert MinecraftClient.getInstance().player != null;
         HitResult hitResult = user.raycast(5.0d, 1.0f, false);
+        markUsing(user);
 
         if (hitResult.getType() == HitResult.Type.BLOCK ) {
             BlockPos blockPos = BlockPos.ofFloored(hitResult.getPos());
@@ -146,5 +148,17 @@ public class Wand extends Item {
     public static void setIndex(ItemStack stack, int index) {
         NbtCompound nbt = stack.getOrCreateNbt();
         nbt.putInt("spell_index", index);
+    }
+
+    public static void markUsing(PlayerEntity player) {
+        usingMap.put(player.getUuid(), 5);
+    }
+
+    public static boolean isPlayerUsing(PlayerEntity player) {
+        return usingMap.getOrDefault(player.getUuid(), 0) > 0;
+    }
+
+    public static void tickUsage() {
+        usingMap.replaceAll((uuid, ticks) -> ticks >0 ? ticks - 1 : 0);
     }
 }

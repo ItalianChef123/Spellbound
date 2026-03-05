@@ -1,5 +1,7 @@
 package italianchef123.spellbound.Server;
 
+import italianchef123.spellbound.Items.ModItems;
+import italianchef123.spellbound.Items.Wand;
 import italianchef123.spellbound.util.IEntityDataSaver;
 import italianchef123.spellbound.util.PlayerTeleportData;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents;
@@ -34,10 +36,22 @@ public class ModServerNetworking {
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-                if (player.getWorld().getTime() % ManaManager.getManaRegen(player).getInt(1) == 0) {
+
+                int regenInterval = ManaManager.getManaRegen(player).getInt(1);
+                if (player.getWorld().getTime() % regenInterval != 0) continue;
+
+                boolean holdingWand = player.getMainHandStack().getItem() == ModItems.BASIC_WAND
+                    || player.getMainHandStack().getItem() == ModItems.APPRENTICE_WAND
+                    || player.getMainHandStack().getItem() == ModItems.ARCANE_WAND
+                    || player.getMainHandStack().getItem() == ModItems.RUNIC_WAND
+                    || player.getMainHandStack().getItem() == ModItems.DRAGON_WAND;
+
+                if (!holdingWand || !Wand.isPlayerUsing(player)) {
                     ManaManager.addMana(player, ManaManager.getManaRegen(player).getInt(0));
                 }
             }
+
+            Wand.tickUsage();
         });
 
 
