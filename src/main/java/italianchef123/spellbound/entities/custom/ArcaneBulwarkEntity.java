@@ -23,7 +23,8 @@ import java.util.*;
 
 public class ArcaneBulwarkEntity extends AnimalEntity {
     private final Map<ProjectileEntity, Integer> recentlyReflected = new HashMap<>();
-    private int ticksRemaining = 80;
+    private int ticksRemaining = 100;
+    private int reflectionsRemaining = 8;
 
     public ArcaneBulwarkEntity(EntityType<? extends AnimalEntity> entityType, World world) {
         super(entityType, world);
@@ -142,7 +143,15 @@ public class ArcaneBulwarkEntity extends AnimalEntity {
         this.getWorld().playSound(
             null,
             projectile.getX(), projectile.getY(), projectile.getZ(),
-            SoundEvents.BLOCK_GLASS_HIT,
+            SoundEvents.ITEM_SHIELD_BLOCK,
+            SoundCategory.BLOCKS,
+            1.0f, 1.0f
+        );
+
+        this.getWorld().playSound(
+            null,
+            projectile.getX(), projectile.getY(), projectile.getZ(),
+            SoundEvents.BLOCK_AMETHYST_BLOCK_HIT,
             SoundCategory.BLOCKS,
             1.0f, 1.0f
         );
@@ -154,6 +163,17 @@ public class ArcaneBulwarkEntity extends AnimalEntity {
                 0, 0, 0
             );
         }
+
+        reflectionsRemaining--;
+        if (reflectionsRemaining <= 0) {
+            this.getWorld().playSound(null,
+                this.getX(), this.getY(), this.getZ(),
+                SoundEvents.BLOCK_GRASS_BREAK,
+                SoundCategory.BLOCKS,
+                1.0f, 1.0f);
+
+            this.remove(RemovalReason.KILLED);
+        }
     }
 
     @Override
@@ -164,6 +184,23 @@ public class ArcaneBulwarkEntity extends AnimalEntity {
         ticksRemaining--;
         if (ticksRemaining <= 0) {
             this.remove(RemovalReason.DISCARDED);
+        }
+
+        if (ticksRemaining == 99) {
+            this.getWorld().playSound(null, this.getBlockPos(), SoundEvents.BLOCK_BEACON_AMBIENT, SoundCategory.PLAYERS, 1.0f, 0.8f);
+        }
+        if (!this.getWorld().isClient()) {
+            ((ServerWorld) this.getWorld()).spawnParticles(
+                ParticleTypes.ENCHANT,
+                this.getX() + ((random.nextDouble() - 0.5) * 5),
+                this.getY() + (random.nextDouble() * 2.5),
+                this.getZ() + ((random.nextDouble() - 0.5) * 5),
+                7,
+                (random.nextDouble() - 0.5) * 0.1,
+                random.nextDouble() * 0.05,
+                (random.nextDouble() - 0.5) * 0.1,
+                0.05
+            );
         }
     }
 }

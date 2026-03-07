@@ -4,6 +4,8 @@ import italianchef123.spellbound.Server.ManaManager;
 import italianchef123.spellbound.entities.ModEntities;
 import italianchef123.spellbound.entities.custom.ArcaneBulwarkEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
@@ -57,6 +59,8 @@ public class ArcaneBulwark extends Spell{
                 0f
             );
             player.getWorld().spawnEntity(arcaneBulwark);
+            player.getWorld().playSound(null, player.getBlockPos(), SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 1.0f, 0.7f);
+
             if (!player.isCreative()) ManaManager.addMana(player, -manaCost);
         }
     }
