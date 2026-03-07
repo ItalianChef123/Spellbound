@@ -1,6 +1,8 @@
 package italianchef123.spellbound.entities;
 
 import italianchef123.spellbound.Spellbound;
+import italianchef123.spellbound.entities.custom.ArcaneBulwarkEntity;
+import italianchef123.spellbound.entities.custom.ExplosionlessFireball;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
 import net.minecraft.entity.EntityDimensions;
 import net.minecraft.entity.EntityType;
@@ -19,4 +21,8 @@ public class ModEntities {
             .trackedUpdateRate(10)
             .build()
     );
+
+    public static final EntityType<ArcaneBulwarkEntity> ARCANE_BULWARK = Registry.register(Registries.ENTITY_TYPE,
+        new Identifier(Spellbound.MOD_ID, "arcane_bulwark"),
+        FabricEntityTypeBuilder.create(SpawnGroup.MISC, ArcaneBulwarkEntity::new).dimensions(EntityDimensions.fixed(0.1f, 0.1f)).build());
 }

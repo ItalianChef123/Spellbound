@@ -1,7 +1,7 @@
 package italianchef123.spellbound.Spells;
 
 import italianchef123.spellbound.Server.ManaManager;
-import italianchef123.spellbound.entities.ExplosionlessFireball;
+import italianchef123.spellbound.entities.custom.ExplosionlessFireball;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.Vec3d;
 

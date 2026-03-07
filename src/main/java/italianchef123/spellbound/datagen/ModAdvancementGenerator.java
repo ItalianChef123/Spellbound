@@ -26,6 +26,7 @@ public class ModAdvancementGenerator extends FabricAdvancementProvider {
         generateSpellUnlockAdvancement("extraction", consumer);
         generateSpellUnlockAdvancement("teleport", consumer);
         generateSpellUnlockAdvancement("divinate", consumer);
+        generateSpellUnlockAdvancement("arcane_bulwark", consumer);
         generateSpellMasterAdvancement("fireball", consumer);
         generateSpellMasterAdvancement("fire_breath", consumer);
         generateSpellMasterAdvancement("frost_breath", consumer);
@@ -36,6 +37,7 @@ public class ModAdvancementGenerator extends FabricAdvancementProvider {
         generateSpellMasterAdvancement("teleport", consumer);
         generateSpellMasterAdvancement("extraction", consumer);
         generateSpellMasterAdvancement("divinate", consumer);
+        generateSpellMasterAdvancement("arcane_bulwark", consumer);
     }
 
     private void generateSpellUnlockAdvancement(String spellName, Consumer<Advancement> consumer) {

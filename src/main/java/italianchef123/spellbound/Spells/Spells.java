@@ -12,5 +12,6 @@ public class Spells {
         SpellRegistry.register(new Teleport(50, "spellbound:teleport", "Teleport", 5));
         SpellRegistry.register(new Extraction(5, "spellbound:extraction", "Extraction", 1));
         SpellRegistry.register(new Divinate(1, "spellbound:divinate", "Divinate", 1));
+        SpellRegistry.register(new ArcaneBulwark(20, "spellbound:arcane_bulwark", "Arcane Bulwark", 4));
     }
 }

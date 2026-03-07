@@ -1,4 +1,4 @@
-package italianchef123.spellbound.entities;
+package italianchef123.spellbound.entities.custom;
 
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;

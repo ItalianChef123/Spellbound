@@ -10,12 +10,15 @@ import italianchef123.spellbound.Spells.TeleportManager;
 import italianchef123.spellbound.blocks.entity.ModBlockEntities;
 import italianchef123.spellbound.blocks.ModBlocks;
 import italianchef123.spellbound.blocks.flower.Flowers;
+import italianchef123.spellbound.entities.ModEntities;
+import italianchef123.spellbound.entities.custom.ArcaneBulwarkEntity;
 import italianchef123.spellbound.recipe.ModRecipes;
 import italianchef123.spellbound.rendering.ManaBarRenderer;
 import italianchef123.spellbound.util.ModCommands;
 import italianchef123.spellbound.util.ModLootTableModifiers;
 import italianchef123.spellbound.world.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -68,6 +71,8 @@ public class Spellbound implements ModInitializer {
         TeleportManager.init();
 
         ModRecipes.registerRecipes();
+
+		FabricDefaultAttributeRegistry.register(ModEntities.ARCANE_BULWARK, ArcaneBulwarkEntity.createArcaneBulwarkAttributes());
 
         LOGGER.info("Hello Fabric world!");
 	}
