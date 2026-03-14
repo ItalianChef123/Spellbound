@@ -16,6 +16,6 @@ public class ModBlockEntities {
         FabricBlockEntityTypeBuilder.create(GreenhouseBlockEntity::new, ModBlocks.GREENHOUSE).build());
 
     public static void registerBlockEntities() {
-        Spellbound.LOGGER.info("Registering block entities");
+        Spellbound.LOGGER.info("Registering blocks entities");
     }
 }

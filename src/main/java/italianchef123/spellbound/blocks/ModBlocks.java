@@ -29,7 +29,7 @@ public class ModBlocks {
 
     public static void initialize() {}
     public static final Block MAGIC_WORKBENCH = register(
-            new MagicWorkbenchBlock(FabricBlockSettings.create().sounds(BlockSoundGroup.WOOD).luminance(9).hardness(25).requiresTool()),
+            new MagicWorkbenchBlock(FabricBlockSettings.create().sounds(BlockSoundGroup.WOOD).luminance(9).hardness(2).requiresTool()),
             "magic_workbench",
             true
     );

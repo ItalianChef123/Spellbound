@@ -22,7 +22,6 @@ public class ModModelGenerator extends FabricModelProvider {
         blockStateModelGenerator.registerTintableCross(ModBlocks.ASPHODEL, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockStateModelGenerator.registerTintableCross(ModBlocks.LARKSPUR, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockStateModelGenerator.registerTintableCross(ModBlocks.WORMWOOD,BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerTintableCross(ModBlocks.SNOW_DROP, BlockStateModelGenerator.TintType.NOT_TINTED);
     }
 
     @Override

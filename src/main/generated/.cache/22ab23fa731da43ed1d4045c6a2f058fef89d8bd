@@ -1,8 +1,8 @@
-// 1.20.1	2026-03-07T00:05:40.4527385	Spellbound/spellbound
+// 1.20.1	2026-03-14T10:29:58.3580179	Spellbound/spellbound
 ff660e8184bd9a126e8bce7a0ab4d53307c11879 data\spellbound\worldgen\configured_feature\wormwood.json
 6209220b18dd31b1a785ffdc9f0b633a55240d96 data\spellbound\worldgen\configured_feature\marsh_marigold.json
-2f03e5855502477d3ad919aab4fa0ed59914ffa8 data\spellbound\worldgen\placed_feature\larkspur.json
 64f3e10c9b9b74b4a4b29316893d36a0bc0f9484 data\spellbound\worldgen\placed_feature\wormwood_placed.json
+2f03e5855502477d3ad919aab4fa0ed59914ffa8 data\spellbound\worldgen\placed_feature\larkspur.json
 b23e33b6717c3d3a5c2a5dfd03b0d2a0bde678fd data\spellbound\worldgen\placed_feature\sorrel_placed.json
 78a40f776da6e3a1da75c87dd767fa55f1e63daf data\spellbound\worldgen\configured_feature\snow_drop.json
 a7b14a8a8bb3eaf00a1a94fc1fa1b60f755ae2ec data\spellbound\worldgen\configured_feature\asphodel.json
