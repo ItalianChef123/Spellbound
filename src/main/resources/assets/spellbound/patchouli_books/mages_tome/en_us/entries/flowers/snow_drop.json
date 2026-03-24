@@ -1,0 +1,11 @@
+{
+  "name": "Snow Drop",
+  "icon": "spellbound:snow_drop",
+  "category": "spellbound:flowers",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Snow Drop"
+    }
+  ]
+}

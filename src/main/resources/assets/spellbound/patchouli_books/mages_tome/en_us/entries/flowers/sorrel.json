@@ -1,0 +1,11 @@
+{
+  "name": "Sorrel",
+  "icon": "spellbound:sorrel",
+  "category": "spellbound:flowers",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Sorrel"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Larkspur",
+  "icon": "spellbound:larkspur",
+  "category": "spellbound:flowers",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Larkspur"
+    }
+  ]
+}

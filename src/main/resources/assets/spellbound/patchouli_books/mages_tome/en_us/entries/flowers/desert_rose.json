@@ -1,0 +1,11 @@
+{
+  "name": "Desert Rose",
+  "icon": "spellbound:desert_rose",
+  "category": "spellbound:flowers",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Desert Rose"
+    }
+  ]
+}

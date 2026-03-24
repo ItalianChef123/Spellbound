@@ -1,0 +1,11 @@
+{
+  "name": "Marsh Marigold",
+  "icon": "spellbound:marsh_marigold",
+  "category": "spellbound:flowers",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Marsh Marigold"
+    }
+  ]
+}

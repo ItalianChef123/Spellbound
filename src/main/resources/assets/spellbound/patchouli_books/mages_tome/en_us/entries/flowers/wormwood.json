@@ -1,0 +1,11 @@
+{
+  "name": "Wormwood",
+  "icon": "spellbound:wormwood",
+  "category": "spellbound:flowers",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wormwood"
+    }
+  ]
+}

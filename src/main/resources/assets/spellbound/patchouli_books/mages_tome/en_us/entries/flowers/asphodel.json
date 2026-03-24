@@ -1,0 +1,11 @@
+{
+  "name": "Asphodel",
+  "icon": "spellbound:asphodel",
+  "category": "spellbound:flowers",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Asphodel"
+    }
+  ]
+}
