@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Telekinesis"
+      "text": "Launches a block away from the caster. $(br) $(li) Mana Cost: 30MP $(li) Power Level: 3"
     }
   ]
 }

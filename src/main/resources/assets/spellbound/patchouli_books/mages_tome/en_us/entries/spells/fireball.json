@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Big Fire"
+      "text": "Conjures a ball of flame in the direction you are facing, setting the collision area ablaze. $(br) $(li) Mana Cost: 25MP $(li) Power Level: 3"
     },
     {
       "type": "spellbound:magic_workbench_template",

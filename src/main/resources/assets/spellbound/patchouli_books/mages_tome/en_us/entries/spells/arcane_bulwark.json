@@ -1,0 +1,12 @@
+{
+  "name": "Arcane Bulwark",
+  "icon": "minecraft:writable_book",
+  "category": "spellbound:spells",
+  "advancement": "spellbound:unlock_arcane_bulwark",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Conjures a magical barrier in front of the user, reflecting all incoming projectiles. $(br) $(li) Mana Cost: 20MP $(li) Power Level: 4"
+    }
+  ]
+}

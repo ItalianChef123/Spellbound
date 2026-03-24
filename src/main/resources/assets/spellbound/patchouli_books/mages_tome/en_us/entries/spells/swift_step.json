@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Swift Step"
+      "text": "Provides a small speed boost to the caster for a short period of time. $(br) $(li) Mana Cost: 15MP $(li) Power Level: 1"
     }
   ]
 }

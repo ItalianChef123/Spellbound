@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Fire Breath"
+      "text": "This spell conjures a conical storm of fire, engulfing and burning your enemies to a crisp. $(br) $(li) Mana Cost: 1MP $(li) Power Level: 1"
     }
   ]
 }

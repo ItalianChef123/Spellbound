@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Healing"
+      "text": "Provides a small amount of instant healing. $(br) $(li) Mana Cost: 25MP $(li) Power Level: 1"
     }
   ]
 }

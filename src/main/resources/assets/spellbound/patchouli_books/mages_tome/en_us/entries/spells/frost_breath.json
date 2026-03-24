@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Frost Breath"
+      "text": "This spell conjures a conical area of frost, slowing and dealing damage over time to entities caught in its area. $(br) $(li) Mana Cost: 1MP $(li) Power Level: 2"
     }
   ]
 }

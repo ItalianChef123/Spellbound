@@ -1,0 +1,12 @@
+{
+  "name": "Divinate",
+  "icon": "minecraft:writable_book",
+  "category": "spellbound:spells",
+  "advancement": "spellbound:unlock_divinate",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Reveals the location of all surrounding mobs. $(br) $(li) Mana Cost: 1MP $(li) Power Level: 1"
+    }
+  ]
+}

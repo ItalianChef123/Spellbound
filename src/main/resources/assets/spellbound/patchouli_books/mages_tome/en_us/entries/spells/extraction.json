@@ -1,0 +1,12 @@
+{
+  "name": "Extraction",
+  "icon": "minecraft:writable_book",
+  "category": "spellbound:spells",
+  "advancement": "spellbound:unlock_extraction",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Extracts the arcane essence from a flower. $(br) $(li) Mana Cost: 5MP $(li) Power Level: 1"
+    }
+  ]
+}
