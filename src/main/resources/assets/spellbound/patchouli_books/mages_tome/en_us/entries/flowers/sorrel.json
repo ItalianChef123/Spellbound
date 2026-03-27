@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Sorrel"
+      "text": "A bush-like plant with reddish-green flowers. $(br) $(li) Spawn Locations: Flower Forest $(li) Essence: Healing Essence"
     }
   ]
 }

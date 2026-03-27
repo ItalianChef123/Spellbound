@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Wormwood"
+      "text": "A tall green plant often found upon rocky slopes. $(br) $(li) Spawn Locations: Stony Shore $(li) Essence: Void Essence"
     }
   ]
 }

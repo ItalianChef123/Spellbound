@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Snow Drop"
+      "text": "A small flower, growing only in the heights of winter. $(br) $(li) Spawn Locations: Ice Spikes, Snowy Plains $(li) Essence: Frost Essence"
     }
   ]
 }
