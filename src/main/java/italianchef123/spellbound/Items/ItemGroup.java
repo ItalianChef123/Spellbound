@@ -36,10 +36,6 @@ public class ItemGroup {
             itemGroup.add(ModBlocks.LARKSPUR);
             itemGroup.add(ModBlocks.WORMWOOD);
             itemGroup.add(ModBlocks.MAGIC_WORKBENCH);
-            itemGroup.add(ModItems.APPRENTICE_WAND_UPGRADE_TEMPLATE);
-            itemGroup.add(ModItems.ARCANE_WAND_UPGRADE_TEMPLATE);
-            itemGroup.add(ModItems.RUNIC_WAND_UPGRADE_TEMPLATE);
-            itemGroup.add(ModItems.DRAGON_WAND_UPGRADE_TEMPLATE);
             itemGroup.add(ModItems.EMPTY_MANA_CRYSTAL);
             itemGroup.add(ModItems.FULL_MANA_CRYSTAL);
             itemGroup.add(ModItems.FROST_ESSENCE);
