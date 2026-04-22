@@ -1,0 +1,24 @@
+{
+  "name": "Greenhouse",
+  "icon": "spellbound:greenhouse",
+  "category": "spellbound:workbenches",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A controlled environment perfectly suited for cultivating magical flowers of all kinds."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "",
+      "multiblock": {
+        "mapping": {
+          "0": "spellbound:greenhouse"
+        },
+        "pattern": [
+          ["0"]
+        ],
+        "symmetrical": true
+      }
+    }
+  ]
+}

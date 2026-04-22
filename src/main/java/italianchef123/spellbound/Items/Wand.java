@@ -6,6 +6,7 @@ import italianchef123.spellbound.blocks.ModBlocks;
 import italianchef123.spellbound.screen.SpellLoadoutScreen;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.item.TooltipContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -14,11 +15,13 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtInt;
 import net.minecraft.nbt.NbtList;
+import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import org.jetbrains.annotations.Nullable;
 import vazkii.patchouli.common.item.ItemModBook;
 
 import java.util.*;
@@ -33,11 +36,13 @@ public class Wand extends Item {
 
     public Integer powerLevel;
     public Integer numOfSlots;
+    public Integer levelUpCost;
 
-    public Wand(Settings settings, Integer powerLevel, Integer numOfSlots) {
+    public Wand(Settings settings, Integer powerLevel, Integer numOfSlots, Integer levelUpCost) {
         super(settings);
         this.powerLevel = powerLevel;
         this.numOfSlots = numOfSlots;
+        this.levelUpCost = levelUpCost;
     }
 
     public static void incrementIndex(ItemStack stack) {
@@ -75,14 +80,24 @@ public class Wand extends Item {
                     MinecraftClient client = MinecraftClient.getInstance();
                     client.execute(() -> client.setScreen(new SpellLoadoutScreen(user)));
                 }
-                return TypedActionResult.success(user.getMainHandStack());
+                return TypedActionResult.success(user.getStackInHand(hand));
             }
         }
 
-        if (!getSpells(MinecraftClient.getInstance().player.getMainHandStack()).isEmpty()) {
-            Spell currentSpell = getSpells(MinecraftClient.getInstance().player.getMainHandStack()).get(getIndex(MinecraftClient.getInstance().player.getMainHandStack()));
+        if (!getSpells(MinecraftClient.getInstance().player.getStackInHand(hand)).isEmpty()) {
+            Spell currentSpell = getSpells(MinecraftClient.getInstance().player.getStackInHand(hand)).get(getIndex(MinecraftClient.getInstance().player.getStackInHand(hand)));
             if (currentSpell.powerLevel <= this.powerLevel) {
                 currentSpell.cast(user);
+                NbtCompound nbt = MinecraftClient.getInstance().player.getStackInHand(hand).getOrCreateNbt();
+                nbt.put("wand_mastery", NbtInt.of(nbt.getInt("wand_mastery") + (currentSpell.manaCost * currentSpell.powerLevel)));
+                if (nbt.getInt("wand_mastery") >= this.levelUpCost && this.levelUpCost != -1) {
+                    int currentWandIndex = ModItems.WANDS.indexOf(MinecraftClient.getInstance().player.getStackInHand(hand).getItem());
+                    ItemStack newWand = new ItemStack(ModItems.WANDS.get(currentWandIndex + 1));
+                    newWand.setNbt(MinecraftClient.getInstance().player.getStackInHand(hand).getNbt());
+                    assert newWand.getNbt() != null;
+                    newWand.getNbt().put("wand_mastery", NbtInt.of(0));
+                    MinecraftClient.getInstance().player.setStackInHand(hand, newWand);
+                }
             }
             return TypedActionResult.success(user.getMainHandStack());
         }
@@ -160,5 +175,20 @@ public class Wand extends Item {
 
     public static void tickUsage() {
         usingMap.replaceAll((uuid, ticks) -> ticks >0 ? ticks - 1 : 0);
+    }
+
+    @Override
+    public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
+        super.appendTooltip(stack, world, tooltip, context);
+        NbtCompound nbt = stack.getNbt();
+        int wandMastery = 0;
+        if (nbt != null){
+            wandMastery = nbt.getInt("wand_mastery");
+        }
+        if (stack.getItem() != ModItems.DRAGON_WAND) {
+            tooltip.add(Text.literal("Mastery: " + wandMastery + "/" + this.levelUpCost));
+        } else {
+            tooltip.add(Text.literal("Mastery: " + wandMastery));
+        }
     }
 }

@@ -1,0 +1,12 @@
+{
+  "name": "Dragon Wand",
+  "icon": "spellbound:dragon_wand",
+  "category": "spellbound:wands",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Dragon Wand"
+    }
+  ],
+  "sortnum": 5
+}

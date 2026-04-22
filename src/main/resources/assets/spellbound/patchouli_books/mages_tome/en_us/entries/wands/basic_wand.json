@@ -1,0 +1,12 @@
+{
+  "name": "Basic Wand",
+  "icon": "spellbound:basic_wand",
+  "category": "spellbound:wands",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Basic Wand"
+    }
+  ],
+  "sortnum": 1
+}

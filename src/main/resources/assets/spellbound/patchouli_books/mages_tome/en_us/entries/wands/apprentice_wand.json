@@ -1,0 +1,12 @@
+{
+  "name": "Apprentice Wand",
+  "icon": "spellbound:apprentice_wand",
+  "category": "spellbound:wands",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Apprentice Wand"
+    }
+  ],
+  "sortnum": 2
+}

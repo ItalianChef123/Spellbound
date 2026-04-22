@@ -1,0 +1,12 @@
+{
+  "name": "Arcane Wand",
+  "icon": "spellbound:arcane_wand",
+  "category": "spellbound:wands",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Arcane Wand"
+    }
+  ],
+  "sortnum": 3
+}

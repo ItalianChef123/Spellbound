@@ -1,0 +1,12 @@
+{
+  "name": "Runic Wand",
+  "icon": "spellbound:runic_wand",
+  "category": "spellbound:wands",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Runic Wand"
+    }
+  ],
+  "sortnum": 4
+}

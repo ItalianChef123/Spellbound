@@ -3,7 +3,7 @@ package italianchef123.spellbound.Spells;
 import net.minecraft.entity.player.PlayerEntity;
 
 public class Spell {
-    int manaCost;
+    public int manaCost;
     public String id;
     public String name;
     public Integer powerLevel;

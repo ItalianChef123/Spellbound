@@ -1,0 +1,24 @@
+{
+  "name": "Magic Workbench",
+  "icon": "spellbound:magic_workbench",
+  "category": "spellbound:workbenches",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A workbench used to learn new spells and create custom spell configurations in a wand"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "",
+      "multiblock": {
+        "mapping": {
+          "0": "spellbound:magic_workbench"
+        },
+        "pattern": [
+          ["0"]
+        ],
+        "symmetrical": true
+      }
+    }
+  ]
+}
