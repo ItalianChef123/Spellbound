@@ -45,6 +45,7 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
     protected final PropertyDelegate propertyDelegate;
     private int progress = 0;
     private int maxProgress = 72;
+    private ServerPlayerEntity craftingPlayer;
 
     public MagicWorkbenchBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MAGIC_WORKBENCH_BLOCK_ENTITY, pos, state);
@@ -155,7 +156,10 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
         if (blockEntity.hasRecipe()) {
             blockEntity.progress++;
             if (blockEntity.progress >= blockEntity.maxProgress) {
-                blockEntity.addSpellToBook();
+
+                if (blockEntity.craftingPlayer != null) {
+                    blockEntity.addSpellToBook(blockEntity.craftingPlayer);
+                }
             }
         } else {
             blockEntity.resetProgress();
@@ -164,7 +168,7 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
         blockEntity.markDirty();
     }
 
-    private void addSpellToBook() {
+    private void addSpellToBook(ServerPlayerEntity serverPlayer) {
         Optional<MagicWorkbenchRecipe> recipeOpt = getCurrentRecipe();
         if (recipeOpt.isEmpty()) return;
 
@@ -185,21 +189,21 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
             setStack(SPELLBOOK_SLOT, spellbook);
 
             if (world instanceof ServerWorld serverWorld) {
-                PlayerEntity crafter = null;
-                for (ServerPlayerEntity player : serverWorld.getPlayers(p -> true)) {
-                    crafter = player;
-                    break;
+                String cleanSpellId = spellId.contains(":") ? spellId.split(":")[1] : spellId;
+                Advancement advancement = serverWorld.getServer().getAdvancementLoader()
+                    .get(new Identifier("spellbound", "master_" + cleanSpellId.toLowerCase()));
+                Advancement advancement2 = serverWorld.getServer().getAdvancementLoader()
+                    .get(new Identifier("spellbound", "unlock_" + cleanSpellId.toLowerCase()));
+                if (advancement != null) {
+                    AdvancementProgress progress = serverPlayer.getAdvancementTracker().getProgress(advancement);
+                    for (String criterion : progress.getUnobtainedCriteria()) {
+                        serverPlayer.getAdvancementTracker().grantCriterion(advancement, criterion);
+                    }
                 }
-
-                if (crafter instanceof ServerPlayerEntity serverPlayer) {
-                    String cleanSpellId = spellId.contains(":") ? spellId.split(":")[1] : spellId;
-                    Advancement advancement = serverWorld.getServer().getAdvancementLoader()
-                        .get(new Identifier("spellbound", "master_" + cleanSpellId.toLowerCase()));
-                    if (advancement != null) {
-                        AdvancementProgress progress = serverPlayer.getAdvancementTracker().getProgress(advancement);
-                        for (String criterion : progress.getUnobtainedCriteria()) {
-                            serverPlayer.getAdvancementTracker().grantCriterion(advancement, criterion);
-                        }
+                if (advancement2 != null) {
+                    AdvancementProgress progress = serverPlayer.getAdvancementTracker().getProgress(advancement2);
+                    for (String criterion : progress.getUnobtainedCriteria()) {
+                        serverPlayer.getAdvancementTracker().grantCriterion(advancement2, criterion);
                     }
                 }
             }
@@ -216,9 +220,14 @@ public class MagicWorkbenchBlockEntity extends BlockEntity implements ExtendedSc
         for (int i = 0; i < 8; i++) removeStack(i, 1);
 
         resetProgress();
+        this.craftingPlayer = null;
     }
 
     private void resetProgress() {
         progress = 0;
+    }
+
+    public void setCraftingPlayer(@Nullable ServerPlayerEntity player) {
+        this.craftingPlayer = player;
     }
 }

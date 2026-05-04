@@ -13,6 +13,7 @@ import net.minecraft.screen.ArrayPropertyDelegate;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 
 public class MagicWorkbenchScreenHandler extends ScreenHandler {
@@ -29,6 +30,10 @@ public class MagicWorkbenchScreenHandler extends ScreenHandler {
         this.inventory = ((Inventory) blockEntity);
         inventory.onOpen(playerInventory.player);
         this.blockEntity = ((MagicWorkbenchBlockEntity) blockEntity);
+
+        if (!playerInventory.player.getWorld().isClient) {
+            this.blockEntity.setCraftingPlayer((ServerPlayerEntity) playerInventory.player);
+        }
 
         this.addSlot(new Slot(inventory, 0, 64, -9));
         this.addSlot(new Slot(inventory, 1, 96, -9));
