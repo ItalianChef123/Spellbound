@@ -1,10 +1,11 @@
-// 1.20.1	2026-03-14T10:29:58.3598303	Spellbound/Block Loot Tables
-7494928b4750d219026c0209945c2108f57f5148 data\spellbound\loot_tables\blocks\desert_rose.json
+// 1.20.1	2026-07-11T12:33:24.5455837	Spellbound/Block Loot Tables
+1b9fa2272f9595ac92d0b2c58da878f8df632fb2 data\spellbound\loot_tables\blocks\larkspur.json
 34b171dceed3db89c8a9262ab6badda4e25ebec6 data\spellbound\loot_tables\blocks\greenhouse.json
 c90abb1c0a8cfc91864a4c65d9159dac432865e6 data\spellbound\loot_tables\blocks\asphodel.json
-25e84391d59d32d4c7f3f90d232c233cc8f74e7c data\spellbound\loot_tables\blocks\sorrel.json
+7494928b4750d219026c0209945c2108f57f5148 data\spellbound\loot_tables\blocks\desert_rose.json
 d0b881d22f6de3595a4dfdab486967f130229dab data\spellbound\loot_tables\blocks\wormwood.json
-cc6be48a24ac7211ecf25897d0079ddcb4e6e7bf data\spellbound\loot_tables\blocks\snow_drop.json
-1b9fa2272f9595ac92d0b2c58da878f8df632fb2 data\spellbound\loot_tables\blocks\larkspur.json
-daf05c7705a69017c098618a07cecb7b3642d770 data\spellbound\loot_tables\blocks\magic_workbench.json
+25e84391d59d32d4c7f3f90d232c233cc8f74e7c data\spellbound\loot_tables\blocks\sorrel.json
 cc36309607d7d6b8f936c44ae45e06d1cd45450e data\spellbound\loot_tables\blocks\marsh_marigold.json
+b43b7cc7098c003069207c27826cd706ee53c1ef data\spellbound\loot_tables\blocks\crystal_fountain.json
+daf05c7705a69017c098618a07cecb7b3642d770 data\spellbound\loot_tables\blocks\magic_workbench.json
+cc6be48a24ac7211ecf25897d0079ddcb4e6e7bf data\spellbound\loot_tables\blocks\snow_drop.json

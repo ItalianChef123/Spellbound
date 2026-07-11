@@ -37,6 +37,8 @@ public class SpellboundClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.POTTED_LARKSPUR, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.WORMWOOD, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.POTTED_WORMWOOD, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CRYSTAL_FOUNTAIN,RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.POTTED_CRYSTAL_FOUNTAIN, RenderLayer.getCutout());
 
         EntityRendererRegistry.register(ModEntities.ARCANE_BULWARK, ArcaneBulwarkRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.ARCANE_BULWARK, ArcaneBulwarkModel::getTexturedModelData);

@@ -27,6 +27,7 @@ public class ModItems {
     public static Item BREEZE_ESSENCE = registerItem("breeze_essence", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(16)));
     public static Item DEATH_ESSENCE = registerItem("death_essence", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(16)));
     public static Item HEALING_ESSENCE = registerItem("healing_essence", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(16)));
+    public static Item CRYSTAL_ESSENCE = registerItem("crystal_essence", new Item(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(16)));
 
 
     public static MaxManaLevelUpConsumable TEST_MANA_LEVELUP = (MaxManaLevelUpConsumable) registerItem("test_mana_levelup", new MaxManaLevelUpConsumable(new FabricItemSettings(), 500));

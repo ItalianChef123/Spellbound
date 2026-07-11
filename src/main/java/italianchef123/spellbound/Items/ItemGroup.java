@@ -27,16 +27,22 @@ public class ItemGroup {
             itemGroup.add(ModItems.ARCANE_WAND);
             itemGroup.add(ModItems.RUNIC_WAND);
             itemGroup.add(ModItems.DRAGON_WAND);
+
             itemGroup.add(ModItems.SCROLL);
+
             itemGroup.add(ModItems.EMPTY_MANA_CRYSTAL);
             itemGroup.add(ModItems.FULL_MANA_CRYSTAL);
+
             itemGroup.add(ModItems.FROST_ESSENCE);
             itemGroup.add(ModItems.VOID_ESSENCE);
             itemGroup.add(ModItems.BREEZE_ESSENCE);
             itemGroup.add(ModItems.DEATH_ESSENCE);
             itemGroup.add(ModItems.HEALING_ESSENCE);
+            itemGroup.add(ModItems.CRYSTAL_ESSENCE);
+
             itemGroup.add(ModBlocks.MAGIC_WORKBENCH);
             itemGroup.add(ModBlocks.GREENHOUSE);
+
             itemGroup.add(ModBlocks.DESERT_ROSE);
             itemGroup.add(ModBlocks.SNOW_DROP);
             itemGroup.add(ModBlocks.MARSH_MARIGOLD);
@@ -44,6 +50,8 @@ public class ItemGroup {
             itemGroup.add(ModBlocks.ASPHODEL);
             itemGroup.add(ModBlocks.LARKSPUR);
             itemGroup.add(ModBlocks.WORMWOOD);
+            itemGroup.add(ModBlocks.CRYSTAL_FOUNTAIN);
+
             itemGroup.add(ModItems.TEST_MANA_LEVELUP);
             itemGroup.add(ModItems.TEST_MANA_REGEN_LEVELUP);
         });

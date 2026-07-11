@@ -85,5 +85,12 @@ public class ModBlocks {
 
     public static final Block POTTED_WORMWOOD = register(new FlowerPotBlock(WORMWOOD, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
             "potted_wormwood", false);
+
+    public static final Block CRYSTAL_FOUNTAIN = register(
+            new CrystalFountain(FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().nonOpaque()), "crystal_fountain", true
+    );
+
+    public static final Block POTTED_CRYSTAL_FOUNTAIN = register(new FlowerPotBlock(CRYSTAL_FOUNTAIN, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
+            "potted_crystal_fountain", false);
 }
 

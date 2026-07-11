@@ -152,3 +152,4 @@ wormwood void essence
 Larkspur breeze essence 
 asphodel death essence 
 Sorrel healing essence 
+Crystal Fountain Crystal essence 

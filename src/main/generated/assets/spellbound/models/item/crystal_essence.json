@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "spellbound:item/dragon_wand_upgrade_template"
+    "layer0": "spellbound:item/crystal_essence"
   }
 }
