@@ -21,7 +21,6 @@ public class ModPlacedFeatures {
     public static final RegistryKey<PlacedFeature> ASPHODEL_PLACED = registerKey("asphodel_placed");
     public static final RegistryKey<PlacedFeature> LARKSPUR_PLACED = registerKey("larkspur_placed");
     public static final RegistryKey<PlacedFeature> WORMWOOD_PLACED = registerKey("wormwood_placed");
-    public static final RegistryKey<PlacedFeature> CRYSTAL_FOUNTAIN_PLACED = registerKey("crystal_fountain_placed");
 
     public static void bootstrap(Registerable<PlacedFeature> context) {
         var configuredFeatureRegistryEntryLookup = context.getRegistryLookup(RegistryKeys.CONFIGURED_FEATURE);
@@ -47,15 +46,11 @@ public class ModPlacedFeatures {
                         BiomePlacementModifier.of()));
 
         register(context, LARKSPUR_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.LARKSPUR),
-                List.of(RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(),PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
+                List.of(RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
                         BiomePlacementModifier.of()));
 
         register(context, WORMWOOD_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.WORMWOOD),
-                List.of(RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(),PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
-                        BiomePlacementModifier.of()));
-
-        register(context, CRYSTAL_FOUNTAIN_PLACED, configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.CRYSTAL_FOUNTAIN),
-                List.of(RarityFilterPlacementModifier.of(100), SquarePlacementModifier.of(),PlacedFeatures.BOTTOM_TO_TOP_RANGE,
+                List.of(RarityFilterPlacementModifier.of(4), SquarePlacementModifier.of(), PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
                         BiomePlacementModifier.of()));
     }
 

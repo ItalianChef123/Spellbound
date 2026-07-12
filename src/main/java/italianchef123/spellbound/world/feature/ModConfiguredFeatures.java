@@ -14,11 +14,10 @@ public class ModConfiguredFeatures {
     public static final RegistryKey<ConfiguredFeature<?, ?>> DESERT_ROSE = registerKey("desert_rose");
     public static final RegistryKey<ConfiguredFeature<?, ?>> SNOW_DROP = registerKey("snow_drop");
     public static final RegistryKey<ConfiguredFeature<?, ?>> MARSH_MARIGOLD = registerKey("marsh_marigold");
-    public static final RegistryKey<ConfiguredFeature<?, ?>> SORREL = registerKey("sorel");
+    public static final RegistryKey<ConfiguredFeature<?, ?>> SORREL = registerKey("sorrel");
     public static final RegistryKey<ConfiguredFeature<?, ?>> ASPHODEL = registerKey("asphodel");
     public static final RegistryKey<ConfiguredFeature<?, ?>> LARKSPUR = registerKey("larkspur");
     public static final RegistryKey<ConfiguredFeature<?, ?>> WORMWOOD = registerKey("wormwood");
-    public static final RegistryKey<ConfiguredFeature<?, ?>> CRYSTAL_FOUNTAIN = registerKey("crystal_fountain");
 
     public static void bootstrap(Registerable<ConfiguredFeature<?, ?>> context) {
         register(context, DESERT_ROSE, Feature.FLOWER, new RandomPatchFeatureConfig(
@@ -41,9 +40,6 @@ public class ModConfiguredFeatures {
         ));
         register(context, WORMWOOD, Feature.FLOWER, new RandomPatchFeatureConfig(
                 4,20,5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.WORMWOOD)))
-        ));
-        register(context, CRYSTAL_FOUNTAIN, Feature.FLOWER, new RandomPatchFeatureConfig(
-                4,20,5, PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK, new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.CRYSTAL_FOUNTAIN)))
         ));
     }
         private static RandomPatchFeatureConfig createRandomPatchFeatureConfig(Block block, int tries) {

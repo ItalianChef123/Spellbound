@@ -18,6 +18,5 @@ public class CrystalFountain extends FlowerBlock {
                 floor.isOf(Blocks.DIRT) ||
                 floor.isOf(Blocks.MOSS_BLOCK) ||
                 floor.isOf(Blocks.DEEPSLATE);
-
     }
 }
