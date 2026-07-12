@@ -148,8 +148,9 @@ chrysanthemum flower - related to fire (haven't chosen biome yet)
 
 
 
-wormwood void essence 
-Larkspur breeze essence 
-asphodel death essence 
-Sorrel healing essence 
-Crystal Fountain Crystal essence 
+wormwood void Essence 
+Larkspur breeze Essence 
+asphodel death Essence 
+Sorrel healing Essence 
+Crystal Fountain Crystal Essence
+Gazania Solar Essence 

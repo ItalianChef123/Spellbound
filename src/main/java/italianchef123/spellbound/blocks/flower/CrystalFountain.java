@@ -16,7 +16,6 @@ public class CrystalFountain extends FlowerBlock {
     protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
         return floor.isOf(Blocks.GRASS_BLOCK) ||
                 floor.isOf(Blocks.DIRT) ||
-                floor.isOf(Blocks.MOSS_BLOCK) ||
-                floor.isOf(Blocks.DEEPSLATE);
+                floor.isOf(Blocks.MOSS_BLOCK) ;
     }
 }

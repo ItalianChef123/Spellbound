@@ -15,5 +15,7 @@ public class ModGenerateFlowers {
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.STONY_PEAKS), GenerationStep.Feature.VEGETAL_DECORATION,ModPlacedFeatures.ASPHODEL_PLACED);
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.MEADOW), GenerationStep.Feature.VEGETAL_DECORATION,ModPlacedFeatures.LARKSPUR_PLACED);
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.STONY_SHORE), GenerationStep.Feature.VEGETAL_DECORATION, ModPlacedFeatures.WORMWOOD_PLACED);
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.SAVANNA), GenerationStep.Feature.VEGETAL_DECORATION, ModPlacedFeatures.GAZANIA_PLACED);
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.BIRCH_FOREST), GenerationStep.Feature.VEGETAL_DECORATION, ModPlacedFeatures.CHRYSANTHEMUMS_PLACED);
     }
 }

@@ -92,5 +92,19 @@ public class ModBlocks {
 
     public static final Block POTTED_CRYSTAL_FOUNTAIN = register(new FlowerPotBlock(CRYSTAL_FOUNTAIN, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque()),
             "potted_crystal_fountain", false);
+
+    public static final Block GAZANIA = register(
+            new Gazania(FabricBlockSettings.copyOf(Blocks.ALLIUM).nonOpaque().noCollision()), "gazania", true
+    );
+
+    public static final Block POTTED_GAZANIA = register(new FlowerPotBlock(GAZANIA, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque())
+            , "potted_gazania", false);
+
+    public static final Block CHRYSANTHEMUMS = register(
+            new Chrysanthemums(FabricBlockSettings.copyOf(Blocks.ALLIUM)), "chrysanthemums", true
+    );
+
+    public static final Block POTTED_CHRYSANTHEMUMS = register(new FlowerPotBlock(CHRYSANTHEMUMS, FabricBlockSettings.copyOf(Blocks.POTTED_ALLIUM).nonOpaque())
+            ,"potted_chrysanthemums", false);
 }
 
