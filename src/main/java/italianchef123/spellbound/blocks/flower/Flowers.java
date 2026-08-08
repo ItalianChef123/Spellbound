@@ -15,6 +15,8 @@ public class Flowers {
         FlowerRegistry.register(ModBlocks.LARKSPUR, ModItems.BREEZE_ESSENCE);
         FlowerRegistry.register(ModBlocks.ASPHODEL, ModItems.DEATH_ESSENCE);
         FlowerRegistry.register(ModBlocks.CRYSTAL_FOUNTAIN, ModItems.CRYSTAL_ESSENCE);
+        FlowerRegistry.register(ModBlocks.GAZANIA, ModItems.SOLAR_ESSENCE);
+        FlowerRegistry.register(ModBlocks.CHRYSANTHEMUMS, ModItems.EARTH_ESSENCE);
 
     }
 }

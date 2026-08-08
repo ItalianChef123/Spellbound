@@ -42,6 +42,7 @@
   "item.spellbound.healing_essence": "Healing Essence",
   "item.spellbound.void_essence": "Void Essence",
   "item.spellbound.crystal_essence": "Crystal Essence",
+  "item.spellbound.earth_essence": "Earth Essence",
 
   "block.spellbound.magic_workbench": "Magic Workbench",
   "block.spellbound.greenhouse": "Greenhouse",
@@ -52,7 +53,9 @@
   "block.spellbound.asphodel": "Asphodel",
   "block.spellbound.larkspur": "Larkspur",
   "block.spellbound.wormwood": "Wormwood",
-  "block.spellbound.crystalfountain": "Crystal Fountain",
+  "block.spellbound.crystal_fountain": "Crystal Fountain",
+  "block.spellbound.gazania": "Gazania",
+  "block.spellbound.chrysanthemums": "Chrysanthemums",
 
   "block.entity.greenhouse": "Greenhouse",
   "block.entity.magic_workbench": "Magic Workbench",

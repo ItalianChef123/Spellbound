@@ -23,6 +23,8 @@ public class ModModelGenerator extends FabricModelProvider {
         blockStateModelGenerator.registerTintableCross(ModBlocks.LARKSPUR, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockStateModelGenerator.registerTintableCross(ModBlocks.WORMWOOD,BlockStateModelGenerator.TintType.NOT_TINTED);
         blockStateModelGenerator.registerTintableCross(ModBlocks.CRYSTAL_FOUNTAIN, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerTintableCross(ModBlocks.GAZANIA, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerTintableCross(ModBlocks.CHRYSANTHEMUMS, BlockStateModelGenerator.TintType.NOT_TINTED);
     }
 
     @Override
@@ -36,6 +38,8 @@ public class ModModelGenerator extends FabricModelProvider {
         itemModelGenerator.register(ModItems.HEALING_ESSENCE, Models.GENERATED);
         itemModelGenerator.register(ModItems.VOID_ESSENCE, Models.GENERATED);
         itemModelGenerator.register(ModItems.CRYSTAL_ESSENCE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.SOLAR_ESSENCE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.EARTH_ESSENCE, Models.GENERATED);
 
     }
 }

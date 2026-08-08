@@ -39,6 +39,8 @@ public class ItemGroup {
             itemGroup.add(ModItems.DEATH_ESSENCE);
             itemGroup.add(ModItems.HEALING_ESSENCE);
             itemGroup.add(ModItems.CRYSTAL_ESSENCE);
+            itemGroup.add(ModItems.SOLAR_ESSENCE);
+            itemGroup.add(ModItems.EARTH_ESSENCE);
 
             itemGroup.add(ModBlocks.MAGIC_WORKBENCH);
             itemGroup.add(ModBlocks.GREENHOUSE);
@@ -51,6 +53,9 @@ public class ItemGroup {
             itemGroup.add(ModBlocks.LARKSPUR);
             itemGroup.add(ModBlocks.WORMWOOD);
             itemGroup.add(ModBlocks.CRYSTAL_FOUNTAIN);
+            itemGroup.add(ModBlocks.GAZANIA);
+            itemGroup.add(ModBlocks.CHRYSANTHEMUMS);
+
 
             itemGroup.add(ModItems.TEST_MANA_LEVELUP);
             itemGroup.add(ModItems.TEST_MANA_REGEN_LEVELUP);

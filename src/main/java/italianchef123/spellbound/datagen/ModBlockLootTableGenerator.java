@@ -22,5 +22,6 @@ public class ModBlockLootTableGenerator extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.SORREL);
         addDrop(ModBlocks.WORMWOOD);
         addDrop(ModBlocks.CRYSTAL_FOUNTAIN);
+        addDrop(ModBlocks.CHRYSANTHEMUMS);
     }
 }
