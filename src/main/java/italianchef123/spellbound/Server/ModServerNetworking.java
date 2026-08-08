@@ -2,6 +2,7 @@ package italianchef123.spellbound.Server;
 
 import italianchef123.spellbound.Items.ModItems;
 import italianchef123.spellbound.Items.Wand;
+import italianchef123.spellbound.Spells.ChainLightning;
 import italianchef123.spellbound.Spells.GraveDigger;
 import italianchef123.spellbound.util.IEntityDataSaver;
 import italianchef123.spellbound.util.PlayerTeleportData;
@@ -12,6 +13,10 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageSources;
+import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -21,10 +26,10 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.joml.Vector3f;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.UUID;
+import java.util.*;
+
+import static italianchef123.spellbound.Spells.ChainLightning.conductingEntities;
+import static italianchef123.spellbound.Spells.ChainLightning.conductingEntityPairs;
 
 public class ModServerNetworking {
     public static void initialize() {
@@ -141,6 +146,75 @@ public class ModServerNetworking {
 
                     GraveDigger.CASTING_TICKS.remove(uuid);
                 }
+            }
+        });
+
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            boolean conducted = false;
+
+            Map<Integer, Float> toAdd = new HashMap<>();
+            List<Integer> toRemove = new ArrayList<>();
+
+            for (int entityID : conductingEntities.keySet()) {
+                DamageSource magic = new DamageSources(Objects.requireNonNull(server).getRegistryManager()).create(DamageTypes.MAGIC);
+                Entity entity = server.getOverworld().getEntityById(entityID);
+                if (entity != null) {
+                    entity.damage(magic, (6.0f * conductingEntities.get(entityID)));
+                    if (entity.isOnGround()) {
+                        entity.addVelocity(new Vec3d(0, 0.5, 0));
+                    }
+                }
+
+                if (entity instanceof LivingEntity livingEntity) {
+                    for (Entity entity1 : ChainLightning.getConductingEntities(livingEntity)) {
+                        toAdd.put(entity1.getId(), conductingEntities.get(entityID) - 0.05f);
+                        Map<Integer, Integer> entities = new HashMap<>();
+                        entities.put(entityID, entity1.getId());
+                        synchronized (conductingEntityPairs) {
+                            conductingEntityPairs.put(entities, 5);
+                        }
+                    }
+                }
+
+                ChainLightning.recentlyConductedEntities.add(entity);
+                toRemove.add(entityID);
+
+                conducted = true;
+            }
+
+            conductingEntities.putAll(toAdd);
+            for (int remove : toRemove) {
+                conductingEntities.remove(remove);
+            }
+
+            synchronized (conductingEntityPairs) {
+                Map<Map<Integer, Integer>, Integer> toAddPairs = new HashMap<>();
+
+                for (Map<Integer, Integer> entities : conductingEntityPairs.keySet()) {
+                    int ticksRemaining = conductingEntityPairs.get(entities) - 1;
+
+                    int entity1ID = 0;
+                    int entity2ID = 0;
+
+                    for (int entityID1 : entities.keySet()) {
+                        entity1ID = entityID1;
+                        entity2ID = entities.get(entityID1);
+                    }
+
+                    Entity entity1 = server.getOverworld().getEntityById(entity1ID);
+                    Entity entity2 = server.getOverworld().getEntityById(entity2ID);
+
+                    if (ticksRemaining > 0 && entity1 != null && entity2 != null && entity1.isAlive() && entity2.isAlive()) {
+                        toAddPairs.put(entities, ticksRemaining);
+                    }
+                }
+
+                conductingEntityPairs.clear();
+                conductingEntityPairs.putAll(toAddPairs);
+            }
+
+            if (!conducted) {
+                ChainLightning.recentlyConductedEntities.clear();
             }
         });
     }

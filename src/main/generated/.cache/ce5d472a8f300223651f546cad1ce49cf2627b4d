@@ -1,4 +1,4 @@
-// 1.20.1	2026-07-12T15:33:40.3715488	Spellbound/Model Definitions
+// 1.20.1	2026-08-03T21:46:45.4049661	Spellbound/Model Definitions
 89c17a0ae60d64ff0842cce83ff050a10feccc83 assets\spellbound\models\block\larkspur.json
 9af6c031ba58f9ae5a1d19b30989d70d8ba76b44 assets\spellbound\blockstates\marsh_marigold.json
 be115bbd0c9deca97b61b7768e730fe68e4e34ed assets\spellbound\blockstates\sorrel.json
@@ -7,8 +7,8 @@ df1cdc41b7585e556a008dda493685a2cacab56e assets\spellbound\models\item\sorrel.js
 a2dc988860d43e8d56d83d326701589478acd700 assets\spellbound\models\item\snow_drop.json
 17b6d7df75cc3abb908518b3118538cf6ca5dbae assets\spellbound\models\item\empty_mana_crystal.json
 3f0691c50cf3aae91639967ea542fd743776c16a assets\spellbound\models\item\death_essence.json
-fb2081eb9e0911aa55d40a79fe528c3ac2c2f87c assets\spellbound\models\item\void_essence.json
 a665ab932c28a1416199565ccb39f14038cc037d assets\spellbound\models\item\scroll.json
+fb2081eb9e0911aa55d40a79fe528c3ac2c2f87c assets\spellbound\models\item\void_essence.json
 adecf859cfee07bb0dc7faf99e7ae73c9fc94d34 assets\spellbound\blockstates\larkspur.json
 4d7c7be8cebaf0f71cfdc3ad552fbbd160c53e51 assets\spellbound\models\item\full_mana_crystal.json
 660ee0f41028ce18f3404e25730c854adb14afe9 assets\spellbound\models\block\asphodel.json
@@ -20,8 +20,8 @@ d80587c0a99484ad00792f4e33f2bce801fb856c assets\spellbound\models\item\marsh_mar
 ae3d35f84dd775cd396bc245a67312764b948294 assets\spellbound\models\block\snow_drop.json
 f74a8b6ccf602798555df26141da8f96bd25cf7f assets\spellbound\models\item\healing_essence.json
 7991ddb2bf81bbd5186354c0dfffb155e0fdacab assets\spellbound\blockstates\wormwood.json
-9ac6a2d91ea2ef16a0c5e189be2a696de9ce83a0 assets\spellbound\models\block\wormwood.json
 e47757358933fbe0872a92bdc17a2c4fbb6b30b9 assets\spellbound\models\block\sorrel.json
+9ac6a2d91ea2ef16a0c5e189be2a696de9ce83a0 assets\spellbound\models\block\wormwood.json
 6981ef3b812d965989dcaadb033bc4639fcc41cd assets\spellbound\models\block\desert_rose.json
 f064dfb722d7cae985e672191963453499d05dd7 assets\spellbound\models\item\desert_rose.json
 2bbdcd83ba4bb3d82023bbcf1f39c18a3bb81b6c assets\spellbound\models\item\breeze_essence.json

@@ -16,28 +16,18 @@ public class ModAdvancementGenerator extends FabricAdvancementProvider {
 
     @Override
     public void generateAdvancement(Consumer<Advancement> consumer) {
-        generateSpellUnlockAdvancement("fireball", consumer);
-        generateSpellUnlockAdvancement("fire_breath", consumer);
-        generateSpellUnlockAdvancement("frost_breath", consumer);
-        generateSpellUnlockAdvancement("grave_digger", consumer);
-        generateSpellUnlockAdvancement("healing", consumer);
-        generateSpellUnlockAdvancement("swift_step", consumer);
-        generateSpellUnlockAdvancement("telekinesis", consumer);
-        generateSpellUnlockAdvancement("extraction", consumer);
-        generateSpellUnlockAdvancement("teleport", consumer);
-        generateSpellUnlockAdvancement("divinate", consumer);
-        generateSpellUnlockAdvancement("arcane_bulwark", consumer);
-        generateSpellMasterAdvancement("fireball", consumer);
-        generateSpellMasterAdvancement("fire_breath", consumer);
-        generateSpellMasterAdvancement("frost_breath", consumer);
-        generateSpellMasterAdvancement("grave_digger", consumer);
-        generateSpellMasterAdvancement("healing", consumer);
-        generateSpellMasterAdvancement("swift_step", consumer);
-        generateSpellMasterAdvancement("telekinesis", consumer);
-        generateSpellMasterAdvancement("teleport", consumer);
-        generateSpellMasterAdvancement("extraction", consumer);
-        generateSpellMasterAdvancement("divinate", consumer);
-        generateSpellMasterAdvancement("arcane_bulwark", consumer);
+        generateSpellAdvancements("fireball", consumer);
+        generateSpellAdvancements("fire_breath", consumer);
+        generateSpellAdvancements("frost_breath", consumer);
+        generateSpellAdvancements("grave_digger", consumer);
+        generateSpellAdvancements("healing", consumer);
+        generateSpellAdvancements("swift_step", consumer);
+        generateSpellAdvancements("telekinesis", consumer);
+        generateSpellAdvancements("extraction", consumer);
+        generateSpellAdvancements("teleport", consumer);
+        generateSpellAdvancements("divinate", consumer);
+        generateSpellAdvancements("arcane_bulwark", consumer);
+        generateSpellAdvancements("chain_lightning", consumer);
     }
 
     private void generateSpellUnlockAdvancement(String spellName, Consumer<Advancement> consumer) {
@@ -58,5 +48,10 @@ public class ModAdvancementGenerator extends FabricAdvancementProvider {
             .build(id);
 
         consumer.accept(advancement);
+    }
+
+    private void generateSpellAdvancements(String spellName, Consumer<Advancement> consumer) {
+        generateSpellUnlockAdvancement(spellName, consumer);
+        generateSpellMasterAdvancement(spellName, consumer);
     }
 }

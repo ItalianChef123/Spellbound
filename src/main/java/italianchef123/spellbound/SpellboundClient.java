@@ -6,6 +6,7 @@ import italianchef123.spellbound.entities.ModEntities;
 import italianchef123.spellbound.entities.client.ArcaneBulwarkModel;
 import italianchef123.spellbound.entities.client.ArcaneBulwarkRenderer;
 import italianchef123.spellbound.entities.client.ModModelLayers;
+import italianchef123.spellbound.rendering.LightningBoltRenderer;
 import italianchef123.spellbound.screen.screenhandlers.ModScreenHandlers;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
@@ -42,5 +43,7 @@ public class SpellboundClient implements ClientModInitializer {
 
         EntityRendererRegistry.register(ModEntities.ARCANE_BULWARK, ArcaneBulwarkRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.ARCANE_BULWARK, ArcaneBulwarkModel::getTexturedModelData);
+
+        LightningBoltRenderer.init();
     }
 }

@@ -1,0 +1,12 @@
+{
+  "name": "Chain Lightning",
+  "icon": "minecraft:writable_book",
+  "category": "spellbound:spells",
+  "advancement": "spellbound:unlock_chain_lightning",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Sends out a bolt of lightning from the caster's wand to electrocute nearby enemies. The bolt slowly diminishes as it passes between enemies. $(br) $(li) Mana Cost: 1MP $(li) Power Level: 1"
+    }
+  ]
+}
