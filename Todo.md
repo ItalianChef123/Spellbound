@@ -13,6 +13,7 @@
 - [x] Finish Teleport Spell
 - [x] Finish Mage's Tome
 - [ ] Add more flowers and functionality to them - Diamond
+- [ ] Add crafting recipes - Diamond 
 - [x] Finish Scroll
 - [ ] Finish Greenhouse - Diamond
 - [x] Finish Magic Workbench

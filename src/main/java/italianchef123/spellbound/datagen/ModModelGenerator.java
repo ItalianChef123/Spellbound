@@ -40,6 +40,7 @@ public class ModModelGenerator extends FabricModelProvider {
         itemModelGenerator.register(ModItems.CRYSTAL_ESSENCE, Models.GENERATED);
         itemModelGenerator.register(ModItems.SOLAR_ESSENCE, Models.GENERATED);
         itemModelGenerator.register(ModItems.EARTH_ESSENCE, Models.GENERATED);
-
+        itemModelGenerator.register(ModItems.ENDER_ESSENCE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.LIGHTNING_ESSENCE, Models.GENERATED);
     }
 }

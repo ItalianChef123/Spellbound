@@ -41,6 +41,9 @@ public class ItemGroup {
             itemGroup.add(ModItems.CRYSTAL_ESSENCE);
             itemGroup.add(ModItems.SOLAR_ESSENCE);
             itemGroup.add(ModItems.EARTH_ESSENCE);
+            itemGroup.add(ModItems.ENDER_ESSENCE);
+            itemGroup.add(ModItems.LIGHTNING_ESSENCE);
+
 
             itemGroup.add(ModBlocks.MAGIC_WORKBENCH);
             itemGroup.add(ModBlocks.GREENHOUSE);
