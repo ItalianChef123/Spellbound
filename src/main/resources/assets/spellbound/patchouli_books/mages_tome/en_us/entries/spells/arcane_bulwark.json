@@ -1,4 +1,4 @@
-{
+  {
   "name": "Arcane Bulwark",
   "icon": "minecraft:writable_book",
   "category": "spellbound:spells",
@@ -7,6 +7,17 @@
     {
       "type": "patchouli:text",
       "text": "Conjures a magical barrier in front of the user, reflecting all incoming projectiles. $(br) $(li) Mana Cost: 20MP $(li) Power Level: 4"
+    },
+    {
+      "type": "spellbound:magic_workbench_template",
+      "item1": "spellbound:crystal_essence",
+      "item2": "spellbound:ender_essence",
+      "item3": "spellbound:void_essence",
+      "item4": "spellbound:earth_essence",
+      "item5": "minecraft:air",
+      "item6": "minecraft:air",
+      "item7": "minecraft:air",
+      "item8": "minecraft:air"
     }
   ]
 }

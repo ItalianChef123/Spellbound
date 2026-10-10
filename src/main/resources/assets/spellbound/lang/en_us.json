@@ -43,6 +43,9 @@
   "item.spellbound.void_essence": "Void Essence",
   "item.spellbound.crystal_essence": "Crystal Essence",
   "item.spellbound.earth_essence": "Earth Essence",
+  "item.spellbound.solar_essence": "Solar Essence",
+  "item.spellbound.ender_essence": "Ender Essence",
+  "item.spellbound.lightning_essence": "Lightning Essence",
 
   "block.spellbound.magic_workbench": "Magic Workbench",
   "block.spellbound.greenhouse": "Greenhouse",

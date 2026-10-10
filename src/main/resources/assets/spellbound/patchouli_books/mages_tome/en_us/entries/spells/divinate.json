@@ -7,6 +7,17 @@
     {
       "type": "patchouli:text",
       "text": "Reveals the location of all surrounding mobs. $(br) $(li) Mana Cost: 1MP $(li) Power Level: 1"
+    },
+    {
+      "type": "spellbound:magic_workbench_template",
+      "item1": "spellbound:crystal_essence",
+      "item2": "spellbound:void_essence",
+      "item3": "spellbound:ender_essence",
+      "item4": "minecraft:air",
+      "item5": "minecraft:air",
+      "item6": "minecraft:air",
+      "item7": "minecraft:air",
+      "item8": "minecraft:air"
     }
   ]
 }

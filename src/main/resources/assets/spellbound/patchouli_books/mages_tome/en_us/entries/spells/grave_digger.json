@@ -7,6 +7,17 @@
     {
       "type": "patchouli:text",
       "text": "Pushes a targeted enemy underground, into their early grave. $(br) $(li) Mana Cost: 50MP $(li) Power Level: 4"
+    },
+    {
+      "type": "spellbound:magic_workbench_template",
+      "item1": "spellbound:earth_essence",
+      "item2": "spellbound:earth_essence",
+      "item3": "spellbound:death_essence",
+      "item4": "minecraft:air",
+      "item5": "minecraft:air",
+      "item6": "minecraft:air",
+      "item7": "minecraft:air",
+      "item8": "minecraft:air"
     }
   ]
 }

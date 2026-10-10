@@ -1,8 +1,10 @@
 {
   "type": "spellbound:magic_workbench",
   "ingredients": [
-    { "item": "minecraft:blaze_powder" },
-    { "item": "minecraft:ender_pearl" }
+    {"item": "spellbound:solar_essence"},
+    {"item": "spellbound:solar_essence"},
+    {"item": "spellbound:breeze_essence"},
+    {"item": "spellbound:earth_essence"}
   ],
   "spellId": "spellbound:fireball"
 }

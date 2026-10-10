@@ -7,6 +7,17 @@
     {
       "type": "patchouli:text",
       "text": "Transports the user to a pre-defined location. $(br) $(li) Mana Cost: 50MP $(li) Power Level: 5"
+    },
+    {
+      "type": "spellbound:magic_workbench_template",
+      "item1": "spellbound:ender_essence",
+      "item2": "spellbound:breeze_essence",
+      "item3": "spellbound:void_essence",
+      "item4": "spellbound:lightning_essence",
+      "item5": "minecraft:air",
+      "item6": "minecraft:air",
+      "item7": "minecraft:air",
+      "item8": "minecraft:air"
     }
   ]
 }

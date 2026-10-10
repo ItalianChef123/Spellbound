@@ -1,0 +1,8 @@
+{
+  "type": "spellbound:magic_workbench",
+  "ingredients": [
+    {"item": "spellbound:breeze_essence"},
+    {"item": "spellbound:crystal_essence"}
+  ],
+  "spellId": "spellbound:swift_step"
+}

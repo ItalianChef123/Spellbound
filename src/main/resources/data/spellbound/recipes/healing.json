@@ -1,0 +1,8 @@
+{
+  "type": "spellbound:magic_workbench",
+  "ingredients": [
+    {"item": "spellbound:healing_essence"},
+    {"item": "spellbound:crystal_essence"}
+  ],
+  "spellId": "spellbound:healing"
+}

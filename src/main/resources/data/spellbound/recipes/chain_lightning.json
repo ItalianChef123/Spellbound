@@ -1,0 +1,9 @@
+{
+  "type": "spellbound:magic_workbench",
+  "ingredients": [
+    {"item": "spellbound:lightning_essence"},
+    {"item": "spellbound:lightning_essence"},
+    {"item": "spellbound:void_essence"}
+  ],
+  "spellId": "spellbound:chain_lightning"
+}

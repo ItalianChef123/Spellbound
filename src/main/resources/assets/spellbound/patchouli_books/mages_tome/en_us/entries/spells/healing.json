@@ -7,6 +7,17 @@
     {
       "type": "patchouli:text",
       "text": "Provides a small amount of instant healing. $(br) $(li) Mana Cost: 25MP $(li) Power Level: 1"
+    },
+    {
+      "type": "spellbound:magic_workbench_template",
+      "item1": "spellbound:healing_essence",
+      "item2": "spellbound:crystal_essence",
+      "item3": "minecraft:air",
+      "item4": "minecraft:air",
+      "item5": "minecraft:air",
+      "item6": "minecraft:air",
+      "item7": "minecraft:air",
+      "item8": "minecraft:air"
     }
   ]
 }

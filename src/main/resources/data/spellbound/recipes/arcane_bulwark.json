@@ -1,0 +1,10 @@
+{
+  "type": "spellbound:magic_workbench",
+  "ingredients": [
+    {"item": "spellbound:crystal_essence"},
+    {"item": "spellbound:ender_essence"},
+    {"item": "spellbound:void_essene"},
+    {"item": "spellbound:earth_essence"}
+  ],
+  "spellId": "spellbound:arcane_bulwark"
+}

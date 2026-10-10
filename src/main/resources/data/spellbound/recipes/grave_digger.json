@@ -1,0 +1,9 @@
+{
+  "type": "spellbound:magic_workbench",
+  "ingredients": [
+    {"item": "spellbound:earth_essence"},
+    {"item": "spellbound:earth_essence"},
+    {"item": "spellbound:death_essence"}
+  ],
+  "spellId": "spellbound:grave_digger"
+}

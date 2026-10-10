@@ -7,6 +7,17 @@
     {
       "type": "patchouli:text",
       "text": "Sends out a bolt of lightning from the caster's wand to electrocute nearby enemies. The bolt slowly diminishes as it passes between enemies. $(br) $(li) Mana Cost: 1MP $(li) Power Level: 1"
+    },
+    {
+      "type": "spellbound:magic_workbench_template",
+      "item1": "spellbound:lightning_essence",
+      "item2": "spellbound:lightning_essence",
+      "item3": "spellbound:void_essence",
+      "item4": "minecraft:air",
+      "item5": "minecraft:air",
+      "item6": "minecraft:air",
+      "item7": "minecraft:air",
+      "item8": "minecraft:air"
     }
   ]
 }
